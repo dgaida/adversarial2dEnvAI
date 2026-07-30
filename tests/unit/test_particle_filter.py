@@ -60,7 +60,7 @@ def test_particle_filter_update_color():
     env = CustomGridEnv()
     pf = ParticleFilter(rows=env.rows, cols=env.cols, num_particles=3)
     pf.particles = [[0, 0], [0, 1], [0, 2]]  # [0,0] is Green (2), [0,1] is Red (1)
-    pf.weights = np.array([1.0/3, 1.0/3, 1.0/3])
+    pf.weights = np.array([1.0 / 3, 1.0 / 3, 1.0 / 3])
 
     # Measurement is Green (2)
     pf.update({"color_measurement": 2}, "color", env.grid, [])
@@ -86,16 +86,11 @@ def test_particle_filter_update_cnn():
     env.grid[0, 2]["items"] = []
 
     pf.particles = [[0, 0], [0, 1], [0, 2]]
-    pf.weights = np.array([1.0/3, 1.0/3, 1.0/3])
+    pf.weights = np.array([1.0 / 3, 1.0 / 3, 1.0 / 3])
 
     cnn_class_names = ["dog", "flower", "background"]
     # Measurement cnn_probs maps to dog high prob (e.g. [0.9, 0.05, 0.05])
-    pf.update(
-        {"cnn_probs": [0.9, 0.05, 0.05]},
-        "cnn",
-        env.grid,
-        cnn_class_names
-    )
+    pf.update({"cnn_probs": [0.9, 0.05, 0.05]}, "cnn", env.grid, cnn_class_names)
     # Dog particle [0,0] should have highest weight
     assert pf.weights[0] > pf.weights[1]
     assert pf.weights[0] > pf.weights[2]

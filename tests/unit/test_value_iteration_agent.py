@@ -32,13 +32,16 @@ def test_value_iteration_agent_get_action():
     # Should probably stay (0) or some default
     assert action == 0
 
+
 def test_value_iteration_agent_no_env():
     # 1. self.env is None, get_action should return 0, _find_goal should return None
     import gymnasium as gym
+
     action_space = gym.spaces.Discrete(4)
     agent = ValueIterationAgent(action_space, env=None)
     assert agent._find_goal() is None
     assert agent.get_action({}) == 0
+
 
 def test_value_iteration_agent_get_value():
     env = CustomGridEnv(deterministic=True, use_ghost=False)
@@ -57,6 +60,7 @@ def test_value_iteration_agent_get_value():
     val2 = agent.get_value((0, 2))
     assert val2 == val
 
+
 def test_value_iteration_agent_get_value_no_goal():
     env = CustomGridEnv(deterministic=True, use_ghost=False)
     # Clear goals
@@ -68,6 +72,7 @@ def test_value_iteration_agent_get_value_no_goal():
     assert agent._find_goal() is None
     # self.V remains None, get_value should return 0.0
     assert agent.get_value((0, 2)) == 0.0
+
 
 def test_value_iteration_agent_perceived_pos():
     env = CustomGridEnv(deterministic=True, use_ghost=False)
