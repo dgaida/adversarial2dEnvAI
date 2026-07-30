@@ -49,3 +49,48 @@ def test_q_learning_action():
 
     obs = {"agent_pos": [2, 2]}
     assert agent.get_action(obs) == 1
+
+
+def test_q_learning_action_perceived_pos():
+    action_space = gym.spaces.Discrete(4)
+    agent = QLearningAgent(action_space, epsilon=0.0)
+    agent.perceived_agent_pos = (1, 1)
+    agent.q_table[(1, 1)] = np.array([0, 0, 10, 0])
+
+    obs = {"agent_pos": [2, 2]}  # different from perceived
+    assert agent.get_action(obs) == 2
+
+
+def test_q_learning_action_env_pos():
+    class DummyEnv:
+        def __init__(self):
+            self.agent_pos = [3, 3]
+
+    action_space = gym.spaces.Discrete(4)
+    env = DummyEnv()
+    agent = QLearningAgent(action_space, env=env, epsilon=0.0)
+    agent.q_table[(3, 3)] = np.array([100, 0, 0, 0])
+
+    obs = {"agent_pos": [2, 2]}  # different
+    assert agent.get_action(obs) == 0
+
+
+def test_q_learning_action_epsilon_exploration():
+    action_space = gym.spaces.Discrete(4)
+    # 100% exploration
+    agent = QLearningAgent(action_space, epsilon=1.0)
+    obs = {"agent_pos": [2, 2]}
+    actions = [agent.get_action(obs) for _ in range(100)]
+    assert any(a != 0 for a in actions)
+
+
+def test_q_learning_update_done():
+    action_space = gym.spaces.Discrete(4)
+    agent = QLearningAgent(action_space, alpha=1.0)
+    state = (0, 0)
+    action = 1
+    reward = 5.0
+    next_state = (0, 1)
+
+    agent.update(state, action, reward, next_state, done=True)
+    assert agent.q_table[state][action] == 5.0
