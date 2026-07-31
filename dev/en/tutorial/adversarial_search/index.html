@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -37,7 +37,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -1905,9 +1905,9 @@
 <h3 id="consequences-for-strategy">Consequences for Strategy<a class="headerlink" href="#consequences-for-strategy" title="Permanent link">&para;</a></h3>
 <p>The non-cycling nature of the grid has several strategic implications for adversarial search:</p>
 <ul>
-<li><strong>Cornering</strong>: Since the grid has fixed boundaries, the ghost (if using Minimax) can effectively trap the agent in a corner or against a wall. The agent, in turn, must avoid being pinned where its movement options are limited.</li>
-<li><strong>Boundary Collisions</strong>: When simulating future moves, the agents recognize that actions leading "out of bounds" will result in the entity remaining in its current cell. This is crucial for accurate value estimation in both algorithms.</li>
-<li><strong>Simplified Distance</strong>: Heuristics like Manhattan distance or BFS-based shortest path are more straightforward as they don't need to account for modular arithmetic or wrap-around paths.</li>
+<li><strong>Cornering</strong>: Since the grid has fixed boundaries, the ghost (if using Minimax) can effectively trap the agent in a corner or against a wall. The agent, in turn, must avoid being pinned where its movement options are limited.  </li>
+<li><strong>Boundary Collisions</strong>: When simulating future moves, the agents recognize that actions leading "out of bounds" will result in the entity remaining in its current cell. This is crucial for accurate value estimation in both algorithms.  </li>
+<li><strong>Simplified Distance</strong>: Heuristics like Manhattan distance or BFS-based shortest path are more straightforward as they don't need to account for modular arithmetic or wrap-around paths.  </li>
 </ul>
 <h2 id="comparison">Comparison<a class="headerlink" href="#comparison" title="Permanent link">&para;</a></h2>
 <table>
@@ -1932,11 +1932,11 @@
 </tbody>
 </table>
 <h2 id="heuristic-function">Heuristic Function<a class="headerlink" href="#heuristic-function" title="Permanent link">&para;</a></h2>
-<p>Both agents use an internal heuristic function:
-- <strong>Goal reached</strong>: +10,000
-- <strong>Caught by ghost</strong>: -10,000
-- <strong>Distance to goal</strong>: Penalizes large distances.
-- <strong>Distance to ghost</strong>: Rewards safety buffers.</p>
+<p>Both agents use an internal heuristic function:<br />
+- <strong>Goal reached</strong>: +10,000<br />
+- <strong>Caught by ghost</strong>: -10,000<br />
+- <strong>Distance to goal</strong>: Penalizes large distances.<br />
+- <strong>Distance to ghost</strong>: Rewards safety buffers.  </p>
 <h3 id="interactive-demo">Interactive Demo<a class="headerlink" href="#interactive-demo" title="Permanent link">&para;</a></h3>
 <p>Use the <code>Colab_GUI_Demo</code> notebook to compare the agents live:
 <a href="https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Colab_GUI_Demo.ipynb"><img alt="Open In Colab" src="../../../assets/colab-badge.svg" /></a></p>
@@ -1944,9 +1944,9 @@
 <a href="https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Adversarial_Search_Demo.ipynb"><img alt="Open In Colab" src="../../../assets/colab-badge.svg" /></a></p>
 <h3 id="exercises-for-students">Exercises for Students:<a class="headerlink" href="#exercises-for-students" title="Permanent link">&para;</a></h3>
 <ol>
-<li><strong>Comparison</strong>: Set the search depth to 3 and compare the survival rates of Minimax and Expectimax against a <code>ChaseGhostAgent</code>.</li>
-<li><strong>Ghost Behavior</strong>: Change the ghost's behavior to <code>Minimax</code>. Which agent (Minimax vs. Expectimax) performs better now?</li>
-<li><strong>Visibility</strong>: Enable "Estimated State" in the GUI. How does the uncertainty of localization (Particle Filter) affect the quality of the adversarial agents' moves?</li>
+<li><strong>Comparison</strong>: Set the search depth to 3 and compare the survival rates of Minimax and Expectimax against a <code>ChaseGhostAgent</code>.  </li>
+<li><strong>Ghost Behavior</strong>: Change the ghost's behavior to <code>Minimax</code>. Which agent (Minimax vs. Expectimax) performs better now?  </li>
+<li><strong>Visibility</strong>: Enable "Estimated State" in the GUI. How does the uncertainty of localization (Particle Filter) affect the quality of the adversarial agents' moves?  </li>
 </ol>
 
 
@@ -2008,7 +2008,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>
