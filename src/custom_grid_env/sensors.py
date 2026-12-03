@@ -81,7 +81,9 @@ class VisionSensor:
         Raises:
             ValueError: If the model's output size does not match ``class_names``.
         """
-        model = tf.keras.models.load_model(model_path)
+        # Only used for predictions: without compiling, Keras does not restore the
+        # optimizer state and does not warn about skipping it.
+        model = tf.keras.models.load_model(model_path, compile=False)
         num_outputs = model.output_shape[-1]
         if num_outputs != len(self.class_names):
             raise ValueError(
