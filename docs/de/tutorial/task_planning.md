@@ -11,7 +11,7 @@ Der Prozess der Aufgabenplanung besteht aus drei Hauptschritten:
 
 ## API-Key einrichten
 
-Für die Zielidentifikation braucht der `TaskPlanner` einen API-Key, standardmäßig für Groq (mit kostenlosem Kontingent). Wie du einen Key erstellst, steht in der [Anleitung von llm_client](https://dgaida.github.io/llm_client/latest/tutorials/rag-chatbot/#groq-api-key-erstellen). Hinterlegen kannst du ihn auf drei Wegen:  
+Für die Zielidentifikation braucht der `TaskPlanner` einen API-Key, standardmäßig für Groq (mit kostenlosem Kontingent). Wie du einen Key erstellst, steht in der [Anleitung von llm_client](https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#groq-api-key-erstellen). Hinterlegen kannst du ihn auf drei Wegen:  
 
 - **Google Colab**: als Secret mit dem Namen `GROQ_API_KEY` (Schlüssel-Symbol in der linken Leiste, Notebook-Zugriff erlauben).  
 - **Datei `secrets.env`** in dem Ordner, in dem Python läuft (bei Jupyter der Ordner des Notebooks), mit der Zeile `GROQ_API_KEY=dein_key`. Die Datei steht in `.gitignore`, damit der Key nicht versehentlich in Git landet.  

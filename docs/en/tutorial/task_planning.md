@@ -11,7 +11,7 @@ The task planning process consists of three main steps:
 
 ## Setting up the API Key
 
-For target identification, the `TaskPlanner` needs an API key, by default for Groq (with a free tier). How to create a key is described in the [llm_client guide](https://dgaida.github.io/llm_client/latest/tutorials/rag-chatbot/#groq-api-key-erstellen). You can store it in three ways:  
+For target identification, the `TaskPlanner` needs an API key, by default for Groq (with a free tier). How to create a key is described in the [llm_client guide](https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#groq-api-key-erstellen). You can store it in three ways:  
 
 - **Google Colab**: as a secret named `GROQ_API_KEY` (key icon in the left sidebar, allow notebook access).  
 - **File `secrets.env`** in the folder Python runs in (for Jupyter, the notebook's folder), with the line `GROQ_API_KEY=your_key`. The file is listed in `.gitignore` so that the key does not end up in Git by accident.  
