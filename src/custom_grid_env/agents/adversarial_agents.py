@@ -49,7 +49,12 @@ class AdversarialAgent(BaseAgent):
         return list(self.env.ghost_pos)
 
     def _get_goal_pos(self) -> List[int]:
-        """Returns the goal position."""
+        """Returns the goal position used by the distance heuristic.
+
+        If several cells are goals, the first one in row-major order is used
+        (in the default grid (3, 1) "Ziel", not (3, 4) "Stopp"). Reaching any
+        goal still counts as terminal in the search.
+        """
         for r in range(self.env.rows):
             for c in range(self.env.cols):
                 if self.env.grid[r, c]["is_goal"]:
@@ -270,7 +275,13 @@ class MinimaxAgent(AdversarialAgent):
 
 
 class ExpectimaxAgent(AdversarialAgent):
-    """Agent that uses Expectimax algorithm."""
+    """Agent that uses Expectimax algorithm.
+
+    Chance nodes model two things: the agent's slip outcomes, weighted by the
+    environment's slip probabilities, and the ghost, which is assumed to pick
+    each of its four actions uniformly at random. The default ChaseGhostAgent
+    moves toward the agent instead, so Expectimax underestimates it.
+    """
 
     def get_value(self, agent_pos: List[int], ghost_pos: List[int]) -> float:
         """Calculates the state value using expectimax.

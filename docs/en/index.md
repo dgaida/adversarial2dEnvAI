@@ -3,7 +3,7 @@
 ![CustomGrid Environment](../Umgebung.png)
 
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://dgaida.github.io/adversarial2dEnvAI/)
-[![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Python](https://img.shields.io/badge/python-3.10--3.13-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![interrogate](../assets/interrogate.svg)](metrics.md)
 
@@ -28,7 +28,7 @@ A key challenge is the integration of multiple modules—such as **Speech-to-Tex
 *   **Interactive Visualization**:  
     *   Rich Pygame-based renderer.  
     *   Interactive Google Colab GUI with real-time 2D probability distribution.  
-*   **Customizable Ghost AI**: Switch between shortest-path chasing, random movement, and minimax.  
+*   **Customizable Ghost AI**: Switch between a greedy chasing ghost, random movement, and minimax.  
 
 ## 📓 Interactive Notebooks
 

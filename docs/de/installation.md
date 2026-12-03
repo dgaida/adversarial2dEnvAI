@@ -4,7 +4,13 @@ In diesem Abschnitt wird erklärt, wie du die `custom_grid_env` Bibliothek auf d
 
 ## Voraussetzungen
 
-Stelle sicher, dass du Python 3.8 oder neuer installiert hast. Es wird empfohlen, eine virtuelle Umgebung zu verwenden.
+Du brauchst **Python 3.10 bis 3.13**, empfohlen ist **Python 3.12**. Python 3.14 wird noch nicht unterstützt, weil `pygame` dafür noch keine fertigen Pakete anbietet (siehe [Fehlerbehebung](troubleshooting.md)). Es wird empfohlen, eine virtuelle Umgebung zu verwenden.
+
+Deine Python-Version prüfst du mit:
+
+```bash
+python --version
+```
 
 ## Installation vom Quellcode
 

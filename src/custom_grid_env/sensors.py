@@ -9,32 +9,54 @@ from .logger import get_logger
 
 logger = get_logger(__name__)
 
+#: Pre-trained model shipped with the package.
+DEFAULT_MODEL_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "cnn_tutorial", "model.keras"
+)
+
 
 class VisionSensor:
-    """Handles CNN-based vision for item classification."""
+    """Handles CNN-based vision for item classification.
+
+    Attributes:
+        model (tf.keras.Model, optional): The loaded CNN, or None if vision is disabled.
+        class_names (List[str]): Class names in the order of the model's outputs.
+    """
 
     def __init__(self, model_path: Optional[str] = None):
         """Initializes the VisionSensor.
 
-        Args:
-            model_path (str, optional): Path to the trained .keras model.
-        """
-        if model_path is None:
-            # Default path relative to this file
-            base_dir = os.path.dirname(os.path.abspath(__file__))
-            model_path = os.path.join(base_dir, "cnn_tutorial", "model.keras")
+        Without ``model_path`` the pre-trained model shipped with the package is
+        used; if it is missing or cannot be loaded, vision is disabled with a log
+        message. An explicitly given model must exist and be valid, otherwise an
+        error is raised, so a wrong path is not silently ignored.
 
+        Args:
+            model_path (str, optional): Path to a trained .keras model. Its output
+                layer must have one unit per entry of ``class_names``, in the same
+                order (dog, flower, background).
+
+        Raises:
+            FileNotFoundError: If ``model_path`` is given but does not exist.
+            ValueError: If the model's output size does not match ``class_names``.
+                Other errors from loading an explicitly given model are passed on.
+        """
+        self.class_names = ["dog", "flower", "background"]
         self.model = None
-        if os.path.exists(model_path):
+
+        if model_path is not None:
+            if not os.path.exists(model_path):
+                raise FileNotFoundError(f"CNN model not found: {model_path}")
+            self.model = self._load_model(model_path)
+        elif os.path.exists(DEFAULT_MODEL_PATH):
             try:
-                self.model = tf.keras.models.load_model(model_path)
-                logger.info(f"Loaded CNN model from {model_path}")
+                self.model = self._load_model(DEFAULT_MODEL_PATH)
             except Exception as e:
                 logger.error(f"Failed to load CNN model: {e}")
         else:
-            logger.warning(f"CNN model not found at {model_path}. Vision disabled.")
-
-        self.class_names = ["dog", "flower", "background"]
+            logger.warning(
+                f"CNN model not found at {DEFAULT_MODEL_PATH}. Vision disabled."
+            )
 
         # Define colors for drawing
         self.colors = {
@@ -46,6 +68,28 @@ class VisionSensor:
             "dark_gray": (64, 64, 64),
             "black": (0, 0, 0),
         }
+
+    def _load_model(self, model_path: str) -> tf.keras.Model:
+        """Loads a Keras model and checks that it fits ``class_names``.
+
+        Args:
+            model_path (str): Path to the .keras model.
+
+        Returns:
+            tf.keras.Model: The loaded model.
+
+        Raises:
+            ValueError: If the model's output size does not match ``class_names``.
+        """
+        model = tf.keras.models.load_model(model_path)
+        num_outputs = model.output_shape[-1]
+        if num_outputs != len(self.class_names):
+            raise ValueError(
+                f"CNN model {model_path} has {num_outputs} outputs, expected "
+                f"{len(self.class_names)} for the classes {self.class_names}."
+            )
+        logger.info(f"Loaded CNN model from {model_path}")
+        return model
 
     def predict(self, cell: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """Returns the CNN prediction for a given cell.

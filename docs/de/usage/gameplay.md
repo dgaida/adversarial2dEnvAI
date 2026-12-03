@@ -21,7 +21,7 @@ Sie können verschiedene Agenten-Typen verwenden, um das Gitter zu navigieren:
 
 Das Verhalten des Gespensts kann über den `AgentInterface` oder die GUI angepasst werden. Folgende Implementierungen stehen zur Verfügung:
 
-- **ChaseGhostAgent (Standard)**: Der Geist berechnet den kürzesten Pfad zum Agenten (unter Berücksichtigung von Wänden) und bewegt sich einen Schritt in diese Richtung.  
+- **ChaseGhostAgent (Standard)**: Der Geist geht *gierig* (greedy) auf den Agenten zu: Er bevorzugt die Achse (Zeile oder Spalte) mit dem größeren Abstand und weicht auf die andere Achse aus, wenn eine Wand im Weg ist. Er plant keinen Pfad und kann deshalb hinter Wänden hängen bleiben. Steht der Agent z. B. auf (0,0), pendelt ein Geist auf (0,1) zwischen (0,1) und (0,2) hin und her.  
 - **RandomGhostAgent**: Der Geist wählt in jedem Zug zufällig eine der vier möglichen Aktionen aus.  
 - **MinimaxAgent (als Geist)**: Der Geist kann ebenfalls Minimax verwenden, um den Agenten aktiv in die Enge zu treiben.  
 

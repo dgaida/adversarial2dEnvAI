@@ -23,7 +23,7 @@ Before we can train a model, we need data. We use `src/custom_grid_env/cnn_tutor
 ### How it works:  
 - **Diverse Backgrounds**: To make the model robust, we generate items on white, red crosshatched, and green crosshatched backgrounds.  
 - **Randomness**: We add slight random offsets to the position of the dog or flower in each image.  
-- **Output**: Images are saved in the `data/dog/` and `data/flower/` directories.  
+- **Output**: Images are saved in the `data/dog/`, `data/flower/`, and `data/background/` directories. The `background` class contains empty cells and cells with notes or text.  
 
 To generate the data, run:
 ```bash
@@ -50,6 +50,8 @@ To start training, run:
 python src/custom_grid_env/cnn_tutorial/train.py
 ```
 
+The script saves the trained model as `model.keras` in the current directory. Use `--output <path>` to choose a different location.
+
 ## 3. Evaluating Performance
 
 After training, the script saves two plots in the `results/` directory:  
@@ -58,13 +60,23 @@ After training, the script saves two plots in the `results/` directory:
 
 ## 4. Integration in the Environment
 
-The trained model is saved as `model.keras`. The `PygameRenderer` in `src/custom_grid_env/renderer.py` automatically looks for this file.
+The prediction is made by the `VisionSensor` in `src/custom_grid_env/sensors.py`. The `AgentInterface` calls it in every step as long as the particle filter is active (`use_particle_filter=True`, the default):  
+1. The sensor draws the current cell (background colour and, if present, a dog or flower) into a 64x64 pixel image.  
+2. It passes this image to the CNN.  
+3. The CNN provides probabilities for all three classes (`dog`, `flower`, `background`). They are stored in `info["cnn_probs"]`, the most likely class in `info["cnn_prediction"]`.  
+4. The particle filter uses the probabilities as a measurement (sensor mode `cnn` or `both`), and the renderer shows the prediction in the info panel.  
 
-The renderer performs the prediction at each step:  
-1. Captures a 64x64 pixel "snapshot" of the current cell.  
-2. Passes it to the CNN.  
-3. The CNN provides probabilities for all three classes (`dog`, `flower`, `background`).  
-4. The class with the highest probability is displayed as the prediction in the info panel.  
+### Using Your Own Model
+
+By default, the environment uses the pre-trained model shipped with the package. Pass your own trained model with `vision_model_path`:
+
+```python
+from custom_grid_env.interface import AgentInterface
+
+interface = AgentInterface(vision_model_path="model.keras")
+```
+
+The model must have exactly three outputs in the order `dog`, `flower`, `background`. If the file does not exist or the number of outputs does not match, `AgentInterface` stops with an error instead of silently running without your model.
 
 ---
 

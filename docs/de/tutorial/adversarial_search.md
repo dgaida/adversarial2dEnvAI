@@ -26,6 +26,12 @@ In stochastischen Umgebungen (wie CustomGrid mit Rutschwahrscheinlichkeit) ist M
 ### Wahrscheinlichkeiten
 Expectimax berechnet den gewichteten Durchschnitt der Werte aller möglichen Nachfolgezustände basierend auf der Rutschwahrscheinlichkeit.
 
+In unserer Implementierung modellieren die Erwartungswert-Knoten zwei Zufallsquellen:  
+- **Rutschen des Agenten**: Die möglichen Ausgänge einer Aktion werden mit `slip_probability` und `slip_type` der Umgebung gewichtet.  
+- **Zug des Geistes**: Der Geist wird als **gleichverteilt zufällig** angenommen, jede seiner vier Aktionen hat die Wahrscheinlichkeit 1/4.  
+
+Der Standardgeist (`ChaseGhostAgent`) läuft aber gezielt auf den Agenten zu. Expectimax rechnet also mit einem schwächeren Gegner, als er tatsächlich ist.
+
 ```python
 from custom_grid_env.agents.adversarial_agents import ExpectimaxAgent
 

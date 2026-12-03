@@ -1,3 +1,4 @@
+import pytest
 import gymnasium as gym
 import numpy as np
 from custom_grid_env.agents.q_learning_agent import QLearningAgent
@@ -94,3 +95,13 @@ def test_q_learning_update_done():
 
     agent.update(state, action, reward, next_state, done=True)
     assert agent.q_table[state][action] == 5.0
+
+
+def test_q_learning_action_without_position_raises():
+    # Regression: the Q-learning notebook created the agent without env and the
+    # environment's observation has no "agent_pos", which raised a bare KeyError.
+    action_space = gym.spaces.Discrete(4)
+    agent = QLearningAgent(action_space, epsilon=0.0)
+
+    with pytest.raises(ValueError, match="env=interface.env"):
+        agent.get_action({"current_cell": {}})

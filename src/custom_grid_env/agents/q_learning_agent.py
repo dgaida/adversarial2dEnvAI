@@ -44,15 +44,25 @@ class QLearningAgent(BaseAgent):
 
         Returns:
             int: The action to take.
+
+        Raises:
+            ValueError: If the agent's position is unknown (no ``env``, no
+                ``perceived_agent_pos`` and no ``agent_pos`` key in the observation;
+                observations from the environment never contain this key).
         """
         # Determine current position
         if self.perceived_agent_pos is not None:
             state = tuple(self.perceived_agent_pos)
         elif self.env is not None:
             state = tuple(self.env.agent_pos)
-        else:
+        elif "agent_pos" in observation:
             # Fallback for training without env reference
             state = tuple(observation["agent_pos"])
+        else:
+            raise ValueError(
+                "QLearningAgent cannot determine the agent's position. Create it with "
+                "QLearningAgent(action_space, env=interface.env)."
+            )
 
         if np.random.random() < self.epsilon:
             return int(self.action_space.sample())
