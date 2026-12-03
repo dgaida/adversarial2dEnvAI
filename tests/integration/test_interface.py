@@ -1,9 +1,11 @@
 import shutil
 
+import numpy as np
 import pytest
 
 from custom_grid_env.interface import AgentInterface
 from custom_grid_env.agents.adversarial_agents import MinimaxAgent
+from custom_grid_env.agents.random_ghost_agent import RandomGhostAgent
 from custom_grid_env.agents.random_player_agent import RandomPlayerAgent
 from custom_grid_env import sensors
 from custom_grid_env.sensors import DEFAULT_MODEL_PATH
@@ -68,3 +70,41 @@ def test_interface_vision_model_path(monkeypatch, tmp_path):
 def test_interface_vision_model_path_missing_raises(tmp_path):
     with pytest.raises(FileNotFoundError):
         AgentInterface(render=False, vision_model_path=str(tmp_path / "missing.keras"))
+
+
+def _play(seed, episodes=2, steps=12):
+    """Plays random episodes and records everything that depends on randomness."""
+    interface = AgentInterface(
+        render=False,
+        slip_probability=0.4,
+        ghost_agent_class=RandomGhostAgent,
+        pf_num_particles=50,
+    )
+    player = RandomPlayerAgent(interface.get_action_space())
+    trace = []
+    for episode in range(episodes):
+        # Only the first reset is seeded; later episodes continue the streams.
+        obs = interface.reset(seed=seed if episode == 0 else None)
+        for _ in range(steps):
+            if interface.is_terminated():
+                break
+            np.random.seed(episode)  # the global NumPy state must not matter
+            obs, reward, done, info = interface.step(player.get_action(obs))
+            trace.append(
+                (
+                    list(interface.env.agent_pos),
+                    list(interface.env.ghost_pos),
+                    reward,
+                    info["actual_action"],
+                    info["estimated_pos"]["cell_pos"],
+                    [list(p) for p in interface.pf.get_particles()],
+                )
+            )
+    interface.close()
+    return trace
+
+
+def test_reset_seed_makes_runs_reproducible():
+    first = _play(seed=7)
+    assert first == _play(seed=7)
+    assert first != _play(seed=8)

@@ -1,5 +1,6 @@
 """High-level interface for agents to interact with the CustomGrid environment."""
 
+import numpy as np
 import pygame
 import gymnasium as gym
 from typing import Optional, Tuple, Dict, Any, Type
@@ -109,6 +110,12 @@ class AgentInterface:
     def reset(self, seed: Optional[int] = None) -> Dict[str, Any]:
         """Resets the environment for a new episode.
 
+        A seed makes the whole run reproducible: it seeds the environment
+        (slipping, color sensor), the particle filter and
+        ``env.action_space.sample()``, which the random agents use. Later calls
+        without a seed continue the seeded random streams, so a sequence of
+        episodes is reproducible as well when only the first reset gets a seed.
+
         Args:
             seed (int, optional): Random seed for reproducibility.
 
@@ -122,12 +129,21 @@ class AgentInterface:
         self.episode_steps = 0
         self.last_info = info
 
+        pf_rng = self.pf.rng if self.pf else None
+        if seed is not None:
+            # Independent random streams derived from the seed; the environment
+            # itself uses the seed directly.
+            pf_seed, action_seed = np.random.SeedSequence(seed).spawn(2)
+            pf_rng = np.random.default_rng(pf_seed)
+            self.env.action_space.seed(int(action_seed.generate_state(1)[0]))
+
         if self.pf:
             # Re-initialize PF with original particle count
             self.pf = ParticleFilter(
                 rows=self.env.rows,
                 cols=self.env.cols,
                 num_particles=self.pf.num_particles,
+                rng=pf_rng,
             )
             # Initial update with reset measurement
             self._update_pf(info)

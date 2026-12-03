@@ -34,3 +34,31 @@ interface = AgentInterface(
     pf_num_particles=500
 )
 ```
+
+## Reproduzierbare Läufe (Seed)
+
+Mit einem Seed in `reset()` läuft ein Experiment jedes Mal gleich ab. Das hilft, Ergebnisse zu vergleichen oder einen Fehler nachzustellen:
+
+```python
+interface = AgentInterface(render=False)
+obs = interface.reset(seed=42)
+```
+
+Der Seed steuert:  
+
+- das Rutschen und den Farbsensor der Umgebung,  
+- den Partikelfilter (Startpartikel, Bewegungsmodell, Resampling),  
+- `action_space.sample()`, das `RandomPlayerAgent` und `RandomGhostAgent` nutzen.  
+
+Weitere `reset()`-Aufrufe ohne Seed setzen die Zufallsfolgen fort. Ein Training über viele Episoden ist also reproduzierbar, wenn nur der erste `reset()` einen Seed bekommt.
+
+Der `QLearningAgent` hat einen eigenen Zufallsgenerator für die Exploration. Ihn setzt du mit `seed`:
+
+```python
+from custom_grid_env.agents.q_learning_agent import QLearningAgent
+
+agent = QLearningAgent(interface.get_action_space(), env=interface.env, seed=42)
+```
+
+!!! note
+    Umgebung, Partikelfilter und Agenten verwenden nicht den globalen Zufallszustand von NumPy. `np.random.seed()` hat auf sie daher keinen Einfluss; nutze die Seeds oben.

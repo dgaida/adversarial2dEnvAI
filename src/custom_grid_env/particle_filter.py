@@ -1,32 +1,47 @@
 """A particle filter for agent localization in the CustomGrid environment."""
 
 import numpy as np
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 
 from .actions import ACTION_DELTAS, PERPENDICULAR, Action
 
 
 class ParticleFilter:
-    """A particle filter for agent localization in the CustomGrid environment."""
+    """A particle filter for agent localization in the CustomGrid environment.
 
-    def __init__(self, rows: int, cols: int, num_particles: int = 200):
+    Attributes:
+        rng (np.random.Generator): Random number generator used for the initial
+            particles, the motion model and resampling.
+    """
+
+    def __init__(
+        self,
+        rows: int,
+        cols: int,
+        num_particles: int = 200,
+        rng: Optional[np.random.Generator] = None,
+    ):
         """Initializes the ParticleFilter.
 
         Args:
             rows (int): Number of rows in the grid.
             cols (int): Number of columns in the grid.
             num_particles (int): Number of particles.
+            rng (np.random.Generator, optional): Random number generator. Pass a
+                seeded one (``np.random.default_rng(seed)``) for reproducible
+                results. Defaults to a new, unseeded generator.
         """
         self.rows = rows
         self.cols = cols
         self.num_particles = num_particles
+        self.rng = rng if rng is not None else np.random.default_rng()
         self.particles = []
         self.weights = np.ones(num_particles) / num_particles
 
         # Initialize particles randomly across the grid
         for _ in range(num_particles):
-            r = np.random.randint(0, rows)
-            c = np.random.randint(0, cols)
+            r = int(self.rng.integers(0, rows))
+            c = int(self.rng.integers(0, cols))
             self.particles.append([r, c])
 
     def predict(
@@ -45,9 +60,9 @@ class ParticleFilter:
         for r, c in self.particles:
             # Determine actual actions for this particle
             actual_actions = []
-            if np.random.random() < slip_prob:
+            if self.rng.random() < slip_prob:
                 if slip_type == "longitudinal":
-                    if np.random.random() < 0.5:
+                    if self.rng.random() < 0.5:
                         # Stay in place (0 steps)
                         actual_actions = []
                     else:
@@ -55,7 +70,7 @@ class ParticleFilter:
                         actual_actions = [action, action]
                 else:
                     # Perpendicular
-                    actual_actions = [np.random.choice(PERPENDICULAR[action])]
+                    actual_actions = [self.rng.choice(PERPENDICULAR[action])]
             else:
                 actual_actions = [action]
 
@@ -136,8 +151,8 @@ class ParticleFilter:
 
     def resample(self):
         """Resamples particles based on their weights using importance sampling."""
-        indices = np.random.choice(
-            range(self.num_particles), size=self.num_particles, p=self.weights
+        indices = self.rng.choice(
+            self.num_particles, size=self.num_particles, p=self.weights
         )
         self.particles = [self.particles[i] for i in indices]
         self.weights = np.ones(self.num_particles) / self.num_particles

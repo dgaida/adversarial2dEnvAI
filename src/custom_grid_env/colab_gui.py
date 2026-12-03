@@ -906,6 +906,7 @@ class PFColabGUI(ColabGUI):
                 rows=self.interface.env.rows,
                 cols=self.interface.env.cols,
                 num_particles=new_count,
+                rng=self.interface.pf.rng,
             )
         self._update_display()
 

@@ -27,8 +27,9 @@ class PygameRenderer:
         self.cols = cols
         self.render_mode = render_mode
         self.render_fps = render_fps
-
-        # Load CNN model if available
+        # Own generator for the particle jitter, so that drawing does not change
+        # the global NumPy random state.
+        self._jitter_rng = np.random.default_rng()
 
         # Pygame setup constants
         self.cell_size = 100
@@ -642,8 +643,8 @@ class PygameRenderer:
         """
         for row, col in particles:
             # Add some jitter to distribute particles within the cell
-            jitter_x = np.random.randint(-40, 40)
-            jitter_y = np.random.randint(-40, 40)
+            jitter_x = int(self._jitter_rng.integers(-40, 40))
+            jitter_y = int(self._jitter_rng.integers(-40, 40))
             x = col * self.cell_size + self.cell_size // 2 + jitter_x
             y = row * self.cell_size + self.cell_size // 2 + jitter_y
             pygame.draw.circle(self.screen, self.colors["black"], (x, y), 2)

@@ -105,3 +105,14 @@ def test_q_learning_action_without_position_raises():
 
     with pytest.raises(ValueError, match="env=interface.env"):
         agent.get_action({"current_cell": {}})
+
+
+def test_q_learning_seed_makes_exploration_reproducible():
+    def actions(seed):
+        agent = QLearningAgent(gym.spaces.Discrete(4), epsilon=0.5, seed=seed)
+        np.random.seed(seed + 1)  # the global NumPy state must not matter
+        return [agent.get_action({"agent_pos": [0, 0]}) for _ in range(50)]
+
+    assert actions(0) == actions(0)
+    assert actions(0) != actions(1)
+    assert set(actions(0)) == {0, 1, 2, 3}

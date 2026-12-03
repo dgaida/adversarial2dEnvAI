@@ -129,3 +129,24 @@ def test_particle_filter_resample():
     pf.resample()
     for p in pf.particles:
         assert p == [1, 1]
+
+
+def _run_filter(seed):
+    env = CustomGridEnv(slip_probability=0.3)
+    env.reset(seed=0)
+    pf = ParticleFilter(
+        rows=env.rows, cols=env.cols, num_particles=50, rng=np.random.default_rng(seed)
+    )
+    states = [list(map(list, pf.particles))]
+    for action in [1, 2, 2, 3]:
+        pf.predict(action, env.slip_probability, "perpendicular", env._is_move_valid)
+        pf.weights = np.linspace(1.0, 2.0, pf.num_particles)
+        pf.weights /= pf.weights.sum()
+        pf.resample()
+        states.append(list(map(list, pf.particles)))
+    return states
+
+
+def test_particle_filter_rng_is_reproducible():
+    assert _run_filter(seed=3) == _run_filter(seed=3)
+    assert _run_filter(seed=3) != _run_filter(seed=4)
