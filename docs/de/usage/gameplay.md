@@ -11,7 +11,7 @@ Jeder Aufruf von `interface.step(action)` verarbeitet beide Züge und gibt den r
 
 ## Agenten-Verhalten
 
-Sie können verschiedene Agenten-Typen verwenden, um das Gitter zu navigieren:
+Du kannst verschiedene Agenten-Typen verwenden, um das Gitter zu navigieren:
 
 - **RandomPlayerAgent**: Wählt in jedem Zug zufällig eine der vier möglichen Aktionen aus.  
 - **MinimaxAgent**: Nutzt den Minimax-Algorithmus mit Alpha-Beta-Pruning, um optimale Züge unter Berücksichtigung des Geistes zu finden.  

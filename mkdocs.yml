@@ -101,13 +101,13 @@ nav:
   - Home: index.md
   - Getting Started: getting-started.md
   - Installation: installation.md
-  - Tutorials:
-      - CNN Training: tutorial/cnn.md
-      - Particle Filter: tutorial/particle_filter.md
-      - Adversarial Search: tutorial/adversarial_search.md
-      - Task Planning: tutorial/task_planning.md
+  - Tutorials:  # in the order of the learning path in getting-started.md
       - Value Iteration: tutorial/value_iteration.md
       - Q-Learning: tutorial/q_learning.md
+      - Adversarial Search: tutorial/adversarial_search.md
+      - CNN Training: tutorial/cnn.md
+      - Particle Filter: tutorial/particle_filter.md
+      - Task Planning: tutorial/task_planning.md
   - Usage:
       - Environment: usage/environment.md
       - Gameplay: usage/gameplay.md

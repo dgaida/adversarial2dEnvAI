@@ -93,14 +93,16 @@ interface.close()
 
 | Notebook | Description | Link |
 | :--- | :--- | :--- |
-| **Interactive GUI** | Full dashboard with sensors and PF visualization. | [![Open In Colab](docs/assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Colab_GUI_Demo.ipynb) |
 | **Environment Demo** | Basic programmatic interaction and API walkthrough. | [![Open In Colab](docs/assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Environment_Demo.ipynb) |
+| **Value Iteration** | Step-by-step dynamic programming tutorial. | [![Open In Colab](docs/assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Value_Iteration.ipynb) |
+| **Q-Learning** | Model-free RL: training and visualization of the Q-values. | [![Open In Colab](docs/assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Q_Learning.ipynb) |
+| **Adversarial Search** | Minimax and Expectimax against the ghost, combined with particle filter localization. | [![Open In Colab](docs/assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Adversarial_Search_Demo.ipynb) |
 | **CNN Training** | Tutorial on training the vision model. | [![Open In Colab](docs/assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/CNN_Training.ipynb) |
+| **Particle Filter** | Localization with the particle filter, without ghost and with a goal of your choice. | [![Open In Colab](docs/assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Particle_Filter_Demo.ipynb) |
+| **Interactive GUI** | Full dashboard with sensors, PF visualization and LLM task planning. | [![Open In Colab](docs/assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Colab_GUI_Demo.ipynb) |
 
 ---
 
-| **Value Iteration** | Step-by-step DP tutorial and training. | [![Open In Colab](docs/assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Value_Iteration.ipynb) |
-| **Q-Learning** | Model-free RL training and visualization. | [![Open In Colab](docs/assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Q_Learning.ipynb) |
 ## 📖 Documentation
 
 Visit our [Documentation Site](https://dgaida.github.io/adversarial2dEnvAI/) for:  

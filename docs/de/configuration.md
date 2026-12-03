@@ -18,6 +18,9 @@ Beim Initialisieren des `AgentInterface` können folgende Parameter übergeben w
 | `pf_num_particles` | int | `200` | Anzahl der Partikel im Filter. |
 | `pf_sensor_mode` | str | `"both"` | Sensormodus für den PF ("color", "cnn" oder "both"). |
 | `show_particles` | bool | `True` | Ob Partikel im Renderer angezeigt werden sollen. |
+| `color_sensor_quality` | float | `0.8` | Wahrscheinlichkeit, mit der der Farbsensor die richtige Farbe misst (siehe [Lokalisierung](usage/localization.md)). |
+| `deterministic` | bool | `False` | Schaltet das Rutschen ab: Der Agent bewegt sich immer wie beabsichtigt. Partikelfilter und `ExpectimaxAgent` rechnen trotzdem mit `slip_probability`; setze diese für ein passendes Modell auf `0.0`. |
+| `use_ghost` | bool | `True` | Ob der Geist mitspielt. Bei `False` zieht nur der Agent und kann nicht gefangen werden. |
 | `vision_model_path` | str | `None` | Pfad zu einem eigenen CNN-Modell (`.keras`). Standardmäßig wird das mitgelieferte, vortrainierte Modell genutzt. |
 
 ## Beispiel Konfiguration

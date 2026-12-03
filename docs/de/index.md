@@ -28,17 +28,21 @@ Eine zentrale Herausforderung ist die Integration mehrerer Module – wie **Spee
 *   **Interaktive Visualisierung**:  
     *   Umfangreicher Pygame-basierter Renderer.  
     *   Interaktive Google Colab GUI mit Echtzeit-2D-Wahrscheinlichkeitsverteilung.  
-*   **Anpassbare Geister-KI**: Wechseln Sie zwischen einem gierig verfolgenden Geist (Chase), Zufallsbewegung und Minimax.  
+*   **Anpassbare Geister-KI**: Wechsle zwischen einem gierig verfolgenden Geist (Chase), Zufallsbewegung und Minimax.  
 
 ## 📓 Interaktive Notebooks
 
-Erleben Sie die Umgebung direkt in Ihrem Browser:
+Probiere die Umgebung direkt in deinem Browser aus:
 
 | Notebook | Beschreibung | Link |
 | :--- | :--- | :--- |
-| **Interaktive GUI** | Vollständiges Dashboard mit Sensoren und PF-Visualisierung. | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Colab_GUI_Demo.ipynb) |
 | **Umgebungs-Demo** | Grundlegende programmatische Interaktion und API-Durchgang. | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Environment_Demo.ipynb) |
+| **Value Iteration** | Schritt-für-Schritt-Tutorial zu Dynamic Programming. | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Value_Iteration.ipynb) |
+| **Q-Learning** | Modellfreies RL: Training und Visualisierung der Q-Werte. | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Q_Learning.ipynb) |
+| **Adversariale Suche** | Minimax und Expectimax gegen den Geist, kombiniert mit Lokalisierung durch den Partikelfilter. | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Adversarial_Search_Demo.ipynb) |
 | **CNN-Training** | Tutorial zum Trainieren des Vision-Modells. | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/CNN_Training.ipynb) |
+| **Partikelfilter** | Lokalisierung mit dem Partikelfilter, ohne Geist und mit frei wählbarem Ziel. | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Particle_Filter_Demo.ipynb) |
+| **Interaktive GUI** | Vollständiges Dashboard mit Sensoren, PF-Visualisierung und Task Planning per LLM. | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Colab_GUI_Demo.ipynb) |
 
 ## 🚀 Schnellstart
 

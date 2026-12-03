@@ -13,7 +13,7 @@ Der Prozess besteht aus drei Hauptschritten:
 
 ### Interaktives Lernen
 
-Sie können dieses Tutorial interaktiv mit Google Colab verfolgen:
+Du kannst dieses Tutorial interaktiv mit Google Colab verfolgen:
 [![Open In Colab](../../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/CNN_Training.ipynb)
 
 ## 1. Datengenerierung
@@ -25,7 +25,7 @@ Bevor wir ein Modell trainieren können, benötigen wir Daten. Wir nutzen `src/c
 - **Zufälligkeit**: Wir fügen kleine zufällige Verschiebungen der Position des Hundes oder der Blume hinzu.  
 - **Ausgabe**: Die Bilder werden in den Verzeichnissen `data/dog/`, `data/flower/` und `data/background/` gespeichert. Die Klasse `background` enthält leere Felder sowie Felder mit Noten oder Text.  
 
-Um die Daten zu generieren, führen Sie folgenden Befehl aus:
+Um die Daten zu generieren, führe folgenden Befehl aus:
 ```bash
 python src/custom_grid_env/cnn_tutorial/data_generation.py
 ```
@@ -45,12 +45,12 @@ Am Ende nutzen wir eine 'softmax'-Aktivierung, um Wahrscheinlichkeiten für jede
 - **Normalisierung**: Wir teilen die Pixelwerte (0-255) durch 255, um sie auf den Bereich [0, 1] zu skalieren. Dies hilft dem neuronalen Netz, schneller zu lernen.  
 - **Train/Validation Split**: Wir behalten 20% der Daten zurück, um das Modell mit Bildern zu testen, die es während des Trainings nicht gesehen hat. Dies zeigt uns, ob das Modell "überfittet" (auswendig lernt) oder tatsächlich verallgemeinert.  
 
-Um das Training zu starten, führen Sie aus:
+Um das Training zu starten, führe aus:
 ```bash
 python src/custom_grid_env/cnn_tutorial/train.py
 ```
 
-Das Skript speichert das trainierte Modell als `model.keras` im aktuellen Verzeichnis. Mit `--output <pfad>` wählen Sie einen anderen Speicherort.
+Das Skript speichert das trainierte Modell als `model.keras` im aktuellen Verzeichnis. Mit `--output <pfad>` wählst du einen anderen Speicherort.
 
 ## 3. Bewertung der Ergebnisse
 
@@ -68,7 +68,7 @@ Die Vorhersage übernimmt der `VisionSensor` in `src/custom_grid_env/sensors.py`
 
 ### Eigenes Modell verwenden
 
-Ohne weitere Angabe nutzt die Umgebung das vortrainierte Modell, das mit dem Paket ausgeliefert wird. Ihr selbst trainiertes Modell übergeben Sie mit `vision_model_path`:
+Ohne weitere Angabe nutzt die Umgebung das vortrainierte Modell, das mit dem Paket ausgeliefert wird. Dein selbst trainiertes Modell übergibst du mit `vision_model_path`:
 
 ```python
 from custom_grid_env.interface import AgentInterface
@@ -76,11 +76,11 @@ from custom_grid_env.interface import AgentInterface
 interface = AgentInterface(vision_model_path="model.keras")
 ```
 
-Das Modell muss genau drei Ausgaben in der Reihenfolge `dog`, `flower`, `background` haben. Existiert die Datei nicht oder passt die Anzahl der Ausgaben nicht, bricht das `AgentInterface` mit einer Fehlermeldung ab, statt still ohne Ihr Modell weiterzulaufen.
+Das Modell muss genau drei Ausgaben in der Reihenfolge `dog`, `flower`, `background` haben. Existiert die Datei nicht oder passt die Anzahl der Ausgaben nicht, bricht das `AgentInterface` mit einer Fehlermeldung ab, statt still ohne dein Modell weiterzulaufen.
 
 ---
 
 ### Übungen für Studierende:  
-1. **Daten anpassen**: Ändern Sie `line_spacing` in `data_generation.py` und beobachten Sie die Auswirkungen auf das Training.  
+1. **Daten anpassen**: Ändere `line_spacing` in `data_generation.py` und beobachte die Auswirkungen auf das Training.  
 2. **Modell experimentieren**: Füge eine weitere `Conv2D`-Schicht in `train.py` hinzu und vergleiche die Genauigkeit.  
-3. **Hyperparameter**: Ändern Sie die Anzahl der `epochs` oder die `batch_size` und analysieren Sie die Trainingskurven.  
+3. **Hyperparameter**: Ändere die Anzahl der `epochs` oder die `batch_size` und analysiere die Trainingskurven.  

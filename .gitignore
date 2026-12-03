@@ -8,6 +8,8 @@ dist/
 build/
 *.egg-info/
 .env
+# API keys for the Task Planning LLM (read by llm_client)
+secrets.env
 .venv
 venv/
 ENV/
