@@ -5,6 +5,7 @@ import re
 import numpy as np
 from typing import List, Tuple
 from llm_client import LLMClient
+from .actions import Action
 from .env import CustomGridEnv
 from .logger import get_logger
 
@@ -167,7 +168,7 @@ class TaskPlanner:
                         continue
 
                     action_values = []
-                    for action in range(4):
+                    for action in Action:
                         next_pos = self.env._move_entity([r, c], action)
                         reward = -1.0  # Step penalty
                         action_values.append(
@@ -181,7 +182,7 @@ class TaskPlanner:
                 break
         return V
 
-    def get_optimal_action(self, current_pos: Tuple[int, int], V: np.ndarray) -> int:
+    def get_optimal_action(self, current_pos: Tuple[int, int], V: np.ndarray) -> Action:
         """Determines the best action from current_pos based on value function V.
 
         Args:
@@ -189,19 +190,17 @@ class TaskPlanner:
             V (np.ndarray): Value function.
 
         Returns:
-            int: Best action (0-3).
+            Action: Best action.
         """
         action_values = []
-        for action in range(4):
+        for action in Action:
             next_pos = self.env._move_entity(list(current_pos), action)
             # If we are already at the goal, any action might be returned.
             # But the goal itself should have the highest value.
             action_values.append(V[next_pos[0], next_pos[1]])
 
-        # Prefer actions that actually change position if possible,
-        # but here we just take the max value.
-        best_action = int(np.argmax(action_values))
-        return best_action
+        # On ties np.argmax takes the first action in the order of Action.
+        return Action(int(np.argmax(action_values)))
 
     def solve_tsp(
         self, start_pos: Tuple[int, int], targets: List[Tuple[int, int]]

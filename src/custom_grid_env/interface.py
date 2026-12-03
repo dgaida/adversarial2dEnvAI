@@ -186,10 +186,15 @@ class AgentInterface:
         """Takes a step in the environment (agent moves, then ghost moves automatically).
 
         Args:
-            action (int): Agent action (0=left, 1=down, 2=right, 3=up).
+            action (int): Agent action, an ``Action`` or its int value
+                (0=left, 1=down, 2=right, 3=up).
 
         Returns:
             tuple: (observation, reward, done, info)
+
+        Raises:
+            RuntimeError: If the episode has already ended.
+            ValueError: If ``action`` is not a valid ``Action``.
         """
         if self.terminated or self.truncated:
             raise RuntimeError(

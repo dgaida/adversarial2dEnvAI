@@ -3,6 +3,8 @@
 import numpy as np
 from typing import List, Dict, Any
 
+from .actions import ACTION_DELTAS, PERPENDICULAR, Action
+
 
 class ParticleFilter:
     """A particle filter for agent localization in the CustomGrid environment."""
@@ -33,18 +35,12 @@ class ParticleFilter:
         """Moves particles based on the agent's action and slip probability.
 
         Args:
-            action (int): The intended action.
+            action (int): The intended action (an ``Action`` or its int value).
             slip_prob (float): Probability of slipping.
             slip_type (str): Type of slipping ("perpendicular" or "longitudinal").
             env_is_move_valid_fn (callable): Function to check if a move is valid.
         """
-        perpendicular = {
-            0: [1, 3],
-            1: [0, 2],
-            2: [1, 3],
-            3: [0, 2],
-        }
-
+        action = Action(action)
         new_particles = []
         for r, c in self.particles:
             # Determine actual actions for this particle
@@ -59,21 +55,14 @@ class ParticleFilter:
                         actual_actions = [action, action]
                 else:
                     # Perpendicular
-                    actual_actions = [np.random.choice(perpendicular[action])]
+                    actual_actions = [np.random.choice(PERPENDICULAR[action])]
             else:
                 actual_actions = [action]
 
             curr_r, curr_c = r, c
             for act in actual_actions:
-                new_r, new_c = curr_r, curr_c
-                if act == 0:
-                    new_c = curr_c - 1
-                elif act == 1:
-                    new_r = curr_r + 1
-                elif act == 2:
-                    new_c = curr_c + 1
-                elif act == 3:
-                    new_r = curr_r - 1
+                d_r, d_c = ACTION_DELTAS[act]
+                new_r, new_c = curr_r + d_r, curr_c + d_c
 
                 if env_is_move_valid_fn([curr_r, curr_c], [new_r, new_c]):
                     curr_r, curr_c = new_r, new_c

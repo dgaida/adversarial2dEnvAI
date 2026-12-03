@@ -1,5 +1,6 @@
 """Ghost agent that chases the player."""
 
+from ..actions import Action
 from .base_agent import BaseAgent
 
 
@@ -13,14 +14,14 @@ class ChaseGhostAgent(BaseAgent):
     original built-in ghost behavior.
     """
 
-    def get_action(self, observation: dict) -> int:
+    def get_action(self, observation: dict) -> Action:
         """Choose action to move toward the agent.
 
         Args:
             observation (dict): Ghost's observation with 'agent_relative_pos'.
 
         Returns:
-            int: Action (0=left, 1=down, 2=right, 3=up).
+            Action: The chosen action.
         """
         agent_relative = observation["agent_relative_pos"]
         row_diff = agent_relative[0]  # Positive = agent is below ghost
@@ -32,30 +33,30 @@ class ChaseGhostAgent(BaseAgent):
         if abs(row_diff) >= abs(col_diff):
             # Try vertical first
             if row_diff > 0 and neighbors["down"]["accessible"]:
-                return 1  # down
+                return Action.DOWN
             elif row_diff < 0 and neighbors["up"]["accessible"]:
-                return 3  # up
+                return Action.UP
             # Fall back to horizontal
             if col_diff > 0 and neighbors["right"]["accessible"]:
-                return 2  # right
+                return Action.RIGHT
             elif col_diff < 0 and neighbors["left"]["accessible"]:
-                return 0  # left
+                return Action.LEFT
         else:
             # Try horizontal first
             if col_diff > 0 and neighbors["right"]["accessible"]:
-                return 2  # right
+                return Action.RIGHT
             elif col_diff < 0 and neighbors["left"]["accessible"]:
-                return 0  # left
+                return Action.LEFT
             # Fall back to vertical
             if row_diff > 0 and neighbors["down"]["accessible"]:
-                return 1  # down
+                return Action.DOWN
             elif row_diff < 0 and neighbors["up"]["accessible"]:
-                return 3  # up
+                return Action.UP
 
         # If no good move, try any accessible direction
-        for action, direction in [(3, "up"), (2, "right"), (1, "down"), (0, "left")]:
-            if neighbors[direction]["accessible"]:
+        for action in (Action.UP, Action.RIGHT, Action.DOWN, Action.LEFT):
+            if neighbors[action.name.lower()]["accessible"]:
                 return action
 
-        # No move possible, stay in place
-        return 0
+        # Every direction is blocked, so any action keeps the ghost in place.
+        return Action.LEFT

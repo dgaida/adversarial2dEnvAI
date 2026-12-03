@@ -16,6 +16,9 @@ Die Beobachtung ist ein verschachteltes Dictionary:
 | `is_goal` | int | 1 wenn Zielzelle, sonst 0 |
 | `accessible` | int | 1 wenn begehbar, 0 wenn durch Wand oder Rand blockiert |
 
+!!! note "`colour` und `color`"
+    Beobachtung und Gitter verwenden die britische Schreibweise `colour` (z. B. `obs["current_cell"]["colour"]`, `env.grid[r, c]["colour"]`). Der Farbsensor verwendet die amerikanische Schreibweise `color` (`color_sensor_quality`, `info["color_measurement"]`). Gemeint ist beides Mal dasselbe; die Namen bleiben aus Kompatibilitätsgründen unverändert.
+
 ## Info Dictionary
 
 Zusätzlich zu den Beobachtungen gibt das Environment ein `info` Dictionary zurück, das folgende zusätzliche Informationen enthalten kann:

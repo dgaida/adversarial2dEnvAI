@@ -16,6 +16,9 @@ The observation is a nested dictionary:
 | `is_goal` | int | 1 if goal cell, else 0 |
 | `accessible` | int | 1 if traversable, 0 if blocked by wall or boundary |
 
+!!! note "`colour` and `color`"
+    The observation and the grid use the British spelling `colour` (e.g. `obs["current_cell"]["colour"]`, `env.grid[r, c]["colour"]`). The color sensor uses the American spelling `color` (`color_sensor_quality`, `info["color_measurement"]`). Both mean the same; the names are kept for compatibility.
+
 ## Info Dictionary
 
 In addition to the observations, the environment returns an `info` dictionary that may contain the following additional information:

@@ -29,12 +29,24 @@ The behavior of the ghost can be adjusted via the `AgentInterface` or the GUI. T
 
 Both the agent and the ghost use the same action space:
 
-| Action | Direction | Effect             |
-|--------|-----------|--------------------|
-| 0      | Left      | Column - 1 |
-| 1      | Down      | Row + 1    |
-| 2      | Right     | Column + 1 |
-| 3      | Up        | Row - 1    |
+| Action | Constant       | Direction | Effect     |
+|--------|----------------|-----------|------------|
+| 0      | `Action.LEFT`  | Left      | Column - 1 |
+| 1      | `Action.DOWN`  | Down      | Row + 1    |
+| 2      | `Action.RIGHT` | Right     | Column + 1 |
+| 3      | `Action.UP`    | Up        | Row - 1    |
+
+`Action` is an `IntEnum`, i.e. a number with a name. You can use the constants or the numbers, both are equivalent:
+
+```python
+from custom_grid_env import Action, AgentInterface
+
+interface = AgentInterface(render=False)
+obs = interface.reset()
+obs, reward, done, info = interface.step(Action.RIGHT)  # same as interface.step(2)
+```
+
+An invalid action (e.g. `4`) raises a `ValueError`.
 
 ## Grid Boundaries
 
