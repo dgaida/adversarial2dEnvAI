@@ -55,5 +55,5 @@ The filter assumes a **stochastic motion model** matching the environment's slip
 
 ### Measurement Uncertainty
 The filter assumes the following **likelihood models**:  
-- **Color Sensor**: $p(z_{\text{color}} | s) = 0.8$ if the measured color $z$ matches the map color at state $s$, and $0.1$ otherwise.  
-- **CNN**: $p(z_{\text{cnn}} | s) = \text{CNN\_prob}(\text{class at } s)$. The filter assumes that the probability output by the CNN for the true class at a location is the likelihood of that location.  
+- **Color Sensor**: $p(z_{\text{color}} | s) = q$ if the measured color $z$ matches the map color at state $s$, and $(1 - q) / 2$ otherwise. Here $q$ is the parameter `color_sensor_quality` (default 0.8, which makes the second value 0.1).  
+- **CNN**: $p(z_{\text{cnn}} | s) = P_{\text{CNN}}(\text{class at } s)$. The filter assumes that the probability output by the CNN for the true class at a location is the likelihood of that location.  

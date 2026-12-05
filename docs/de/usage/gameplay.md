@@ -11,7 +11,7 @@ Jeder Aufruf von `interface.step(action)` verarbeitet beide Züge und gibt den r
 
 ## Agenten-Verhalten
 
-Sie können verschiedene Agenten-Typen verwenden, um das Gitter zu navigieren:
+Du kannst verschiedene Agenten-Typen verwenden, um das Gitter zu navigieren:
 
 - **RandomPlayerAgent**: Wählt in jedem Zug zufällig eine der vier möglichen Aktionen aus.  
 - **MinimaxAgent**: Nutzt den Minimax-Algorithmus mit Alpha-Beta-Pruning, um optimale Züge unter Berücksichtigung des Geistes zu finden.  
@@ -29,12 +29,24 @@ Das Verhalten des Gespensts kann über den `AgentInterface` oder die GUI angepas
 
 Sowohl der Agent als auch der Geist nutzen denselben Aktionsraum:
 
-| Aktion | Richtung | Effekt             |
-|--------|-----------|--------------------|
-| 0      | Links      | Spalte - 1 |
-| 1      | Runter     | Zeile + 1    |
-| 2      | Rechts     | Spalte + 1 |
-| 3      | Hoch        | Zeile - 1    |
+| Aktion | Konstante      | Richtung | Effekt     |
+|--------|----------------|----------|------------|
+| 0      | `Action.LEFT`  | Links    | Spalte - 1 |
+| 1      | `Action.DOWN`  | Runter   | Zeile + 1  |
+| 2      | `Action.RIGHT` | Rechts   | Spalte + 1 |
+| 3      | `Action.UP`    | Hoch     | Zeile - 1  |
+
+`Action` ist ein `IntEnum`, also eine Zahl mit Namen. Du kannst die Konstanten oder die Zahlen verwenden, beides ist gleichwertig:
+
+```python
+from custom_grid_env import Action, AgentInterface
+
+interface = AgentInterface(render=False)
+obs = interface.reset()
+obs, reward, done, info = interface.step(Action.RIGHT)  # wie interface.step(2)
+```
+
+Eine ungültige Aktion (z. B. `4`) löst einen `ValueError` aus.
 
 ## Gitter-Grenzen
 

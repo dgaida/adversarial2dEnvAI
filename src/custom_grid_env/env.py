@@ -3,6 +3,7 @@
 import gymnasium as gym
 import numpy as np
 from typing import Optional, Tuple, Dict, Any, List
+from .actions import ACTION_DELTAS, PERPENDICULAR, Action
 from .renderer import PygameRenderer
 from .logger import get_logger
 
@@ -64,7 +65,7 @@ class CustomGridEnv(gym.Env):
             {
                 "current_cell": gym.spaces.Dict(
                     {
-                        "colour": gym.spaces.Discrete(3),  # 0=none, 1=red, 2=green
+                        "colour": gym.spaces.Discrete(3),  # 0=white, 1=red, 2=green
                         "has_item": gym.spaces.MultiBinary(3),  # [dog, flower, notes]
                         "is_goal": gym.spaces.Discrete(2),
                         "text": gym.spaces.Text(max_length=10),
@@ -105,7 +106,7 @@ class CustomGridEnv(gym.Env):
             }
         )
 
-        self.action_space = gym.spaces.Discrete(4)  # 0: left, 1: down, 2: right, 3: up
+        self.action_space = gym.spaces.Discrete(len(Action))  # see Action
 
         self.grid = np.empty((self.rows, self.cols), dtype=object)
         self._setup_grid()
@@ -322,22 +323,17 @@ class CustomGridEnv(gym.Env):
 
         Args:
             current_pos (list): Current [row, col] position.
-            action (int): Action to take.
+            action (int): Action to take (an ``Action`` or its int value).
 
         Returns:
             list: New [row, col] position.
+
+        Raises:
+            ValueError: If ``action`` is not a valid ``Action``.
         """
         row, col = current_pos
-        new_row, new_col = row, col
-
-        if action == 0:
-            new_col = col - 1
-        elif action == 1:
-            new_row = row + 1
-        elif action == 2:
-            new_col = col + 1
-        elif action == 3:
-            new_row = row - 1
+        d_row, d_col = ACTION_DELTAS[Action(action)]
+        new_row, new_col = row + d_row, col + d_col
 
         move_valid = True
 
@@ -417,7 +413,7 @@ class CustomGridEnv(gym.Env):
         """Moves the ghost with an externally provided action.
 
         Args:
-            ghost_action (int): Action for ghost (0=left, 1=down, 2=right, 3=up).
+            ghost_action (int): Action for the ghost (an ``Action`` or its int value).
         """
         self.ghost_pos = self._move_entity(self.ghost_pos, ghost_action)
 
@@ -514,16 +510,9 @@ class CustomGridEnv(gym.Env):
                 return [intended_action], False
         else:
             # Default to perpendicular
-            perpendicular = {
-                0: [1, 3],
-                1: [0, 2],
-                2: [1, 3],
-                3: [0, 2],
-            }
-
             if self.np_random.random() < self.slip_probability:
-                actual_action = int(
-                    self.np_random.choice(perpendicular[intended_action])
+                actual_action = Action(
+                    self.np_random.choice(PERPENDICULAR[intended_action])
                 )
                 return [actual_action], True
 
@@ -535,11 +524,17 @@ class CustomGridEnv(gym.Env):
         """Executes one step in the environment.
 
         Args:
-            action (int): Action for current entity.
+            action (int): Action for current entity (an ``Action`` or its int
+                value: 0=left, 1=down, 2=right, 3=up).
 
         Returns:
             tuple: (observation, reward, terminated, truncated, info)
+
+        Raises:
+            ValueError: If ``action`` is not a valid ``Action``.
         """
+        # Checked first so that an invalid action does not change any state.
+        action = Action(action)
         logger.debug(f"step(action={action}) called. current_turn={self.current_turn}")
 
         # Preserve certain keys across info.clear() if needed
@@ -572,7 +567,6 @@ class CustomGridEnv(gym.Env):
 
         reward = 0.0
         terminated = False
-        action_names = {0: "left", 1: "down", 2: "right", 3: "up"}
 
         if self.current_turn == 0:
             self.step_count += 1
@@ -582,9 +576,9 @@ class CustomGridEnv(gym.Env):
                 logger.debug(f"Agent moved to {self.agent_pos} via action {act}")
 
             info["slipped"] = slipped
-            info["intended_action"] = action_names[action]
+            info["intended_action"] = action.name.lower()
             info["actual_action"] = (
-                ", ".join([action_names[a] for a in actual_actions])
+                ", ".join([a.name.lower() for a in actual_actions])
                 if actual_actions
                 else "stay"
             )

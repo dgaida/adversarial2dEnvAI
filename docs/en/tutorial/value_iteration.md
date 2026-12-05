@@ -1,6 +1,6 @@
 # Value Iteration Tutorial
 
-Value Iteration is a classic dynamic programming algorithm used to find the optimal value function ^*$. In this project, we use it for precise path planning.
+Value Iteration is a classic dynamic programming algorithm used to find the optimal value function $v^*$. In this project, we use it for precise path planning.
 
 ## Concept
 

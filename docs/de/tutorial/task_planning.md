@@ -9,6 +9,16 @@ Der Prozess der Aufgabenplanung besteht aus drei Hauptschritten:
 2. **Reihenfolge-Optimierung**  : Ein TSP-Solver (Traveling Salesperson Problem) bestimmt die kürzeste Route, um alle Ziele zu besuchen.  
 3. **Pfadplanung**  : Value Iteration berechnet die optimalen Bewegungen, um jedes Ziel nacheinander zu erreichen.  
 
+## API-Key einrichten
+
+Für die Zielidentifikation braucht der `TaskPlanner` einen API-Key, standardmäßig für Groq (mit kostenlosem Kontingent). Wie du einen Key erstellst, steht in der [Anleitung von llm_client](https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#groq-api-key-erstellen). Hinterlegen kannst du ihn auf drei Wegen:  
+
+- **Google Colab**: als Secret mit dem Namen `GROQ_API_KEY` (Schlüssel-Symbol in der linken Leiste, Notebook-Zugriff erlauben).  
+- **Datei `secrets.env`** in dem Ordner, in dem Python läuft (bei Jupyter der Ordner des Notebooks), mit der Zeile `GROQ_API_KEY=dein_key`. Die Datei steht in `.gitignore`, damit der Key nicht versehentlich in Git landet.  
+- **Umgebungsvariable** `GROQ_API_KEY`, z. B. `export GROQ_API_KEY=dein_key` (Linux/macOS) oder `$env:GROQ_API_KEY="dein_key"` (PowerShell).  
+
+Ohne Key schlägt nur die Zielidentifikation aus Text fehl; TSP-Solver und Value Iteration brauchen keinen Key.
+
 ## 1. Zielidentifikation mit LLMs
 
 Die Klasse `TaskPlanner` nutzt ein LLM (standardmäßig über Groq), um Benutzeranweisungen wie *"Besuche erst den Hund und dann die Blumen"* zu interpretieren.
@@ -54,6 +64,6 @@ In der `ColabGUI` ist dieser Prozess in zwei Schritte unterteilt:
 2. **Execute**  : Der Agent arbeitet die Liste der Ziele nacheinander ab, wobei der Fortschritt in Echtzeit in der GUI markiert wird.  
 
 ### Übung für Studierende  
-1. **Mehrdeutigkeit**  : Geben Sie eine unklare Anweisung ein (z. B. "Gehe zu etwas Schönem"). Wie reagiert das LLM basierend auf der Grid-Beschreibung?  
-2. **Komplexität**  : Erstellen Sie eine Aufgabe mit 4-5 Zielen. Beobachten Sie, wie der TSP-Solver die Reihenfolge im Vergleich zur Nennung im Text ändert.  
-3. **Hindernisse**  : Platzieren Sie Wände so, dass ein direkter Weg blockiert ist (wie das geht, steht unter [Wände ändern](../usage/environment.md#wande-andern)). Verifizieren Sie, dass die Value Iteration dennoch den optimalen Umweg findet.  
+1. **Mehrdeutigkeit**  : Gib eine unklare Anweisung ein (z. B. "Gehe zu etwas Schönem"). Wie reagiert das LLM basierend auf der Grid-Beschreibung?  
+2. **Komplexität**  : Erstelle eine Aufgabe mit 4-5 Zielen. Beobachte, wie der TSP-Solver die Reihenfolge im Vergleich zur Nennung im Text ändert.  
+3. **Hindernisse**  : Platziere Wände so, dass ein direkter Weg blockiert ist (wie das geht, steht unter [Wände ändern](../usage/environment.md#wande-andern)). Überprüfe, ob die Value Iteration dennoch den optimalen Umweg findet.  

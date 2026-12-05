@@ -14,6 +14,7 @@ class QLearningAgent(BaseAgent):
         alpha (float): Learning rate.
         gamma (float): Discount factor.
         epsilon (float): Exploration rate.
+        rng (np.random.Generator): Random number generator for exploration.
     """
 
     def __init__(
@@ -22,12 +23,25 @@ class QLearningAgent(BaseAgent):
         alpha: float = 0.1,
         gamma: float = 0.9,
         epsilon: float = 0.1,
+        seed: Optional[int] = None,
         **kwargs: Any,
     ):
+        """Initializes the QLearningAgent.
+
+        Args:
+            action_space (gym.spaces.Space): The action space of the environment.
+            alpha (float): Learning rate. Defaults to 0.1.
+            gamma (float): Discount factor. Defaults to 0.9.
+            epsilon (float): Exploration rate. Defaults to 0.1.
+            seed (int, optional): Seed for the exploration, for reproducible
+                training. Defaults to None (different random choices every run).
+            **kwargs: Passed on to ``BaseAgent`` (e.g. ``env``).
+        """
         super().__init__(action_space, **kwargs)
         self.alpha = alpha
         self.gamma = gamma
         self.epsilon = epsilon
+        self.rng = np.random.default_rng(seed)
         self.q_table = {}  # Map (row, col) -> np.zeros(action_space.n)
 
     def _get_q_values(self, state: Tuple[int, int]) -> np.ndarray:
@@ -64,8 +78,8 @@ class QLearningAgent(BaseAgent):
                 "QLearningAgent(action_space, env=interface.env)."
             )
 
-        if np.random.random() < self.epsilon:
-            return int(self.action_space.sample())
+        if self.rng.random() < self.epsilon:
+            return int(self.rng.integers(self.action_space.n))
 
         q_values = self._get_q_values(state)
         return int(np.argmax(q_values))

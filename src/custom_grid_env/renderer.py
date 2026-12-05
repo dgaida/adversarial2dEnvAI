@@ -3,6 +3,7 @@
 import pygame
 import numpy as np
 from typing import Optional, Tuple, Dict, Any, List
+from .actions import Action
 from .logger import get_logger
 
 logger = get_logger(__name__)
@@ -26,8 +27,9 @@ class PygameRenderer:
         self.cols = cols
         self.render_mode = render_mode
         self.render_fps = render_fps
-
-        # Load CNN model if available
+        # Own generator for the particle jitter, so that drawing does not change
+        # the global NumPy random state.
+        self._jitter_rng = np.random.default_rng()
 
         # Pygame setup constants
         self.cell_size = 100
@@ -154,19 +156,20 @@ class PygameRenderer:
             val_text = self.small_font.render(f"{max_q:.0f}", True, self.colors["blue"])
             val_rect = val_text.get_rect()
 
-            if best_action == 0:  # Left
+            # Draw the value at the cell edge the best action points to.
+            if best_action == Action.LEFT:
                 pos = (x + 8, y + self.cell_size // 2 - val_rect.height // 2)
-            elif best_action == 1:  # Down
+            elif best_action == Action.DOWN:
                 pos = (
                     x + self.cell_size // 2 - val_rect.width // 2,
                     y + self.cell_size - val_rect.height - 8,
                 )
-            elif best_action == 2:  # Right
+            elif best_action == Action.RIGHT:
                 pos = (
                     x + self.cell_size - val_rect.width - 8,
                     y + self.cell_size // 2 - val_rect.height // 2,
                 )
-            else:  # Up
+            else:  # Action.UP
                 pos = (x + self.cell_size // 2 - val_rect.width // 2, y + 8)
 
             surface.blit(val_text, pos)
@@ -640,8 +643,8 @@ class PygameRenderer:
         """
         for row, col in particles:
             # Add some jitter to distribute particles within the cell
-            jitter_x = np.random.randint(-40, 40)
-            jitter_y = np.random.randint(-40, 40)
+            jitter_x = int(self._jitter_rng.integers(-40, 40))
+            jitter_y = int(self._jitter_rng.integers(-40, 40))
             x = col * self.cell_size + self.cell_size // 2 + jitter_x
             y = row * self.cell_size + self.cell_size // 2 + jitter_y
             pygame.draw.circle(self.screen, self.colors["black"], (x, y), 2)

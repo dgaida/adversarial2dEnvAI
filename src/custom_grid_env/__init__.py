@@ -6,6 +6,7 @@ along with utilities for rendering, particle filtering, and AI agent interfaces.
 
 import importlib.metadata as _metadata
 
+from .actions import Action
 from .env import CustomGridEnv
 from .interface import AgentInterface
 from .agents.base_agent import Agent
@@ -17,4 +18,4 @@ try:
 except _metadata.PackageNotFoundError:  # pragma: no cover
     __version__ = "0.0.0+unknown"
 
-__all__ = ["CustomGridEnv", "AgentInterface", "Agent", "__version__"]
+__all__ = ["Action", "CustomGridEnv", "AgentInterface", "Agent", "__version__"]

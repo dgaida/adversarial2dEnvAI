@@ -8,7 +8,7 @@ Unlike Value Iteration, Q-Learning does not require knowledge of the environment
 
 $$Q(s, a) \leftarrow Q(s, a) + \alpha [r + \gamma \max_{a'} Q(s', a') - Q(s, a)]$$
 
-- **Exploration vs. Exploitation**: With the epsilon-greedy strategy, the agent sometimes chooses random actions ($\epsilon$) to discover new things, and mostly the best-known action (-\epsilon$).  
+- **Exploration vs. Exploitation**: With the epsilon-greedy strategy, the agent chooses a random action with probability $\epsilon$ to discover new things, and otherwise (with probability $1-\epsilon$) the best-known action.  
 
 ## Interactive Notebook
 

@@ -9,6 +9,16 @@ The task planning process consists of three main steps:
 2. **Sequence Optimization**  : A TSP (Traveling Salesperson Problem) solver determines the shortest route to visit all targets.  
 3. **Path Planning**  : Value Iteration calculates the optimal moves to reach each target sequentially.  
 
+## Setting up the API Key
+
+For target identification, the `TaskPlanner` needs an API key, by default for Groq (with a free tier). How to create a key is described in the [llm_client guide](https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#groq-api-key-erstellen). You can store it in three ways:  
+
+- **Google Colab**: as a secret named `GROQ_API_KEY` (key icon in the left sidebar, allow notebook access).  
+- **File `secrets.env`** in the folder Python runs in (for Jupyter, the notebook's folder), with the line `GROQ_API_KEY=your_key`. The file is listed in `.gitignore` so that the key does not end up in Git by accident.  
+- **Environment variable** `GROQ_API_KEY`, e.g. `export GROQ_API_KEY=your_key` (Linux/macOS) or `$env:GROQ_API_KEY="your_key"` (PowerShell).  
+
+Without a key, only target identification from text fails; the TSP solver and Value Iteration do not need a key.
+
 ## 1. Target Identification with LLMs
 
 The `TaskPlanner` class uses an LLM (defaulting via Groq) to interpret user instructions such as *"Visit the dog first, then the flowers"*.

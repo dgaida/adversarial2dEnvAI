@@ -3,6 +3,7 @@
 from typing import Dict, Any, Tuple, Optional
 import numpy as np
 import gymnasium as gym
+from ..actions import Action
 from .base_agent import BaseAgent
 
 
@@ -64,7 +65,7 @@ class ValueIterationAgent(BaseAgent):
             int: The best action.
         """
         if self.env is None:
-            return 0
+            return Action.LEFT
 
         # Determine current position
         if self.perceived_agent_pos is not None:
@@ -74,7 +75,8 @@ class ValueIterationAgent(BaseAgent):
 
         goal_pos = self._find_goal()
         if goal_pos is None or current_pos == goal_pos:
-            return 0  # Stay or default action
+            # Nothing to plan; the episode ends on the goal anyway.
+            return Action.LEFT
 
         if goal_pos != self._last_goal:
             from ..planner import TaskPlanner

@@ -37,7 +37,7 @@ Wände blockieren die Bewegung zwischen Zellen in beide Richtungen.
 
 ### Wände ändern
 
-Die Wände sind zwei boolesche NumPy-Arrays der Form `(4, 5)`. Sie können sie nach dem Erzeugen der Umgebung direkt ändern. `reset()` setzt sie nicht zurück:
+Die Wände sind zwei boolesche NumPy-Arrays der Form `(4, 5)`. Du kannst sie nach dem Erzeugen der Umgebung direkt ändern. `reset()` setzt sie nicht zurück:
 
 ```python
 from custom_grid_env.interface import AgentInterface
@@ -51,7 +51,7 @@ env.walls_vertical[1, 2] = False    # Wand zwischen (1,2) und (1,3) entfernen
 obs = interface.reset()
 ```
 
-Bewegung, Partikelfilter, Abstandsberechnung und Darstellung lesen die Wände bei jedem Aufruf neu aus und berücksichtigen Änderungen sofort. Ein `ValueIterationAgent` berechnet seine Werte dagegen nur neu, wenn sich das Ziel ändert: Erzeugen Sie ihn nach einer Wandänderung neu.
+Bewegung, Partikelfilter, Abstandsberechnung und Darstellung lesen die Wände bei jedem Aufruf neu aus und berücksichtigen Änderungen sofort. Ein `ValueIterationAgent` berechnet seine Werte dagegen nur neu, wenn sich das Ziel ändert: Erzeuge ihn nach einer Wandänderung neu.
 
 ## Aufgabenplanung (Task Planning)
 
@@ -60,4 +60,4 @@ Die Umgebung ist eng mit dem `TaskPlanner` verzahnt, um komplexe Missionen zu er
 - **LLM-Integration**: Extraktion von Zielen aus natürlicher Sprache.  
 - **Optimierung**: TSP-Solver für effiziente Routen und Value Iteration für die Pfadfindung.  
 
-Weitere Details finden Sie im [Task Planning Tutorial](../tutorial/task_planning.md).
+Weitere Details findest du im [Task Planning Tutorial](../tutorial/task_planning.md).

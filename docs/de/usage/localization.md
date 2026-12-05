@@ -55,5 +55,5 @@ Der Filter geht von einem **stochastischen Bewegungsmodell** aus, das der Rutsch
 
 ### Messunsicherheit (Measurement Uncertainty)
 Der Filter verwendet folgende **Likelihood-Modelle**:  
-- **Farbsensor**: $p(z_{\text{color}} | s) = \text{color\_sensor\_quality}$, wenn die gemessene Farbe $z$ mit der Kartenfarbe am Zustand $s$ übereinstimmt, andernfalls $(1 - \text{color\_sensor\_quality}) / 2$.  
-- **CNN**: $p(z_{\text{cnn}} | s) = \text{CNN\_prob}(\text{Klasse an Stelle } s)$. Der Filter nimmt an, dass die vom CNN ausgegebene Wahrscheinlichkeit für die wahre Klasse an einem Ort die Likelihood dieses Ortes ist.  
+- **Farbsensor**: $p(z_{\text{color}} | s) = q$, wenn die gemessene Farbe $z$ mit der Kartenfarbe am Zustand $s$ übereinstimmt, andernfalls $(1 - q) / 2$. Dabei ist $q$ der Parameter `color_sensor_quality` (Standard 0.8, der zweite Wert ist dann 0.1).  
+- **CNN**: $p(z_{\text{cnn}} | s) = P_{\text{CNN}}(\text{Klasse an Stelle } s)$. Der Filter nimmt an, dass die vom CNN ausgegebene Wahrscheinlichkeit für die wahre Klasse an einem Ort die Likelihood dieses Ortes ist.  

@@ -2,6 +2,7 @@
 
 import gymnasium as gym
 from typing import Dict, Any, List, Tuple
+from ..actions import PERPENDICULAR, Action
 from .base_agent import BaseAgent
 
 
@@ -147,7 +148,7 @@ class AdversarialAgent(BaseAgent):
         outcomes = []
         if slip_type == "longitudinal":
             # Stay: prob/2
-            outcomes.append((self.env._move_entity(agent_pos, -1), prob / 2.0))
+            outcomes.append((list(agent_pos), prob / 2.0))
             # Move 1: 1 - prob
             outcomes.append((self.env._move_entity(agent_pos, action), 1.0 - prob))
             # Move 2: prob/2
@@ -155,11 +156,10 @@ class AdversarialAgent(BaseAgent):
             pos2 = self.env._move_entity(pos2, action)
             outcomes.append((pos2, prob / 2.0))
         elif slip_type == "perpendicular":
-            perpendicular = {0: [1, 3], 1: [0, 2], 2: [1, 3], 3: [0, 2]}
             # Intended: 1 - prob
             outcomes.append((self.env._move_entity(agent_pos, action), 1.0 - prob))
             # Sides: prob/2 each
-            for side in perpendicular[action]:
+            for side in PERPENDICULAR[action]:
                 outcomes.append((self.env._move_entity(agent_pos, side), prob / 2.0))
         else:
             outcomes.append((self.env._move_entity(agent_pos, action), 1.0))
@@ -202,11 +202,11 @@ class MinimaxAgent(AdversarialAgent):
         alpha = -float("inf")
         beta = float("inf")
 
-        actions = [0, 1, 2, 3]
+        actions = list(Action)
 
         if not is_ghost:
             best_score = -float("inf")
-            best_action = 0
+            best_action = Action.LEFT
             for action in actions:
                 new_ap, new_gp, term, info = self._get_next_state(
                     agent_pos, ghost_pos, 0, action
@@ -218,7 +218,7 @@ class MinimaxAgent(AdversarialAgent):
                 alpha = max(alpha, best_score)
         else:
             best_score = float("inf")
-            best_action = 0
+            best_action = Action.LEFT
             for action in actions:
                 new_ap, new_gp, term, info = self._get_next_state(
                     agent_pos, ghost_pos, 1, action
@@ -237,7 +237,7 @@ class MinimaxAgent(AdversarialAgent):
             return self._heuristic(agent_pos, ghost_pos, terminated, info)
 
         v = -float("inf")
-        for action in [0, 1, 2, 3]:
+        for action in Action:
             new_ap, new_gp, term, info_next = self._get_next_state(
                 agent_pos, ghost_pos, 0, action
             )
@@ -258,7 +258,7 @@ class MinimaxAgent(AdversarialAgent):
             return self._heuristic(agent_pos, ghost_pos, terminated, info)
 
         v = float("inf")
-        for action in [0, 1, 2, 3]:
+        for action in Action:
             new_ap, new_gp, term, info_next = self._get_next_state(
                 agent_pos, ghost_pos, 1, action
             )
@@ -309,11 +309,11 @@ class ExpectimaxAgent(AdversarialAgent):
 
         is_ghost = "agent_relative_pos" in observation
 
-        actions = [0, 1, 2, 3]
+        actions = list(Action)
 
         if not is_ghost:
             best_score = -float("inf")
-            best_action = 0
+            best_action = Action.LEFT
             for action in actions:
                 outcomes = self._get_agent_outcomes(agent_pos, action)
                 score = 0
@@ -336,7 +336,7 @@ class ExpectimaxAgent(AdversarialAgent):
                     best_action = action
         else:
             best_score = float("inf")
-            best_action = 0
+            best_action = Action.LEFT
             for action in actions:
                 new_ap, new_gp, term, info = self._get_next_state(
                     agent_pos, ghost_pos, 1, action
@@ -353,7 +353,7 @@ class ExpectimaxAgent(AdversarialAgent):
             return self._heuristic(agent_pos, ghost_pos, terminated, info)
 
         v = -float("inf")
-        for action in [0, 1, 2, 3]:
+        for action in Action:
             outcomes = self._get_agent_outcomes(agent_pos, action)
             score = 0
             for next_ap, prob in outcomes:
@@ -377,7 +377,7 @@ class ExpectimaxAgent(AdversarialAgent):
             return self._heuristic(agent_pos, ghost_pos, terminated, info)
 
         v = 0
-        actions = [0, 1, 2, 3]
+        actions = list(Action)
         for action in actions:
             new_ap, new_gp, term, info_next = self._get_next_state(
                 agent_pos, ghost_pos, 1, action
