@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -37,10 +37,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -840,6 +840,17 @@
   
     <nav class="md-nav" aria-label="4. Integration in the Environment">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-your-own-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using Your Own Model
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#exercises-for-students" class="md-nav__link">
@@ -1785,6 +1796,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#using-your-own-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using Your Own Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#exercises-for-students" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1850,7 +1872,7 @@
 <ul>
 <li><strong>Diverse Backgrounds</strong>: To make the model robust, we generate items on white, red crosshatched, and green crosshatched backgrounds.  </li>
 <li><strong>Randomness</strong>: We add slight random offsets to the position of the dog or flower in each image.  </li>
-<li><strong>Output</strong>: Images are saved in the <code>data/dog/</code> and <code>data/flower/</code> directories.  </li>
+<li><strong>Output</strong>: Images are saved in the <code>data/dog/</code>, <code>data/flower/</code>, and <code>data/background/</code> directories. The <code>background</code> class contains empty cells and cells with notes or text.  </li>
 </ul>
 <p>To generate the data, run:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>src/custom_grid_env/cnn_tutorial/data_generation.py
@@ -1871,17 +1893,24 @@ We use a 'softmax' activation at the end to get probabilities for each class (do
 <p>To start training, run:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>src/custom_grid_env/cnn_tutorial/train.py
 </code></pre></div></p>
+<p>The script saves the trained model as <code>model.keras</code> in the current directory. Use <code>--output &lt;path&gt;</code> to choose a different location.</p>
 <h2 id="3-evaluating-performance">3. Evaluating Performance<a class="headerlink" href="#3-evaluating-performance" title="Permanent link">&para;</a></h2>
 <p>After training, the script saves two plots in the <code>results/</code> directory:<br />
 - <strong>training_metrics.png</strong>: Shows how Accuracy and Loss changed over time. Ideally, Accuracy should go up and Loss should go down.<br />
 - <strong>confusion_matrix.png</strong>: Shows where the model made mistakes (e.g., how many flowers were misclassified as dogs).  </p>
 <h2 id="4-integration-in-the-environment">4. Integration in the Environment<a class="headerlink" href="#4-integration-in-the-environment" title="Permanent link">&para;</a></h2>
-<p>The trained model is saved as <code>model.keras</code>. The <code>PygameRenderer</code> in <code>src/custom_grid_env/renderer.py</code> automatically looks for this file.</p>
-<p>The renderer performs the prediction at each step:<br />
-1. Captures a 64x64 pixel "snapshot" of the current cell.<br />
-2. Passes it to the CNN.<br />
-3. The CNN provides probabilities for all three classes (<code>dog</code>, <code>flower</code>, <code>background</code>).<br />
-4. The class with the highest probability is displayed as the prediction in the info panel.  </p>
+<p>The prediction is made by the <code>VisionSensor</code> in <code>src/custom_grid_env/sensors.py</code>. The <code>AgentInterface</code> calls it in every step as long as the particle filter is active (<code>use_particle_filter=True</code>, the default):<br />
+1. The sensor draws the current cell (background colour and, if present, a dog or flower) into a 64x64 pixel image.<br />
+2. It passes this image to the CNN.<br />
+3. The CNN provides probabilities for all three classes (<code>dog</code>, <code>flower</code>, <code>background</code>). They are stored in <code>info["cnn_probs"]</code>, the most likely class in <code>info["cnn_prediction"]</code>.<br />
+4. The particle filter uses the probabilities as a measurement (sensor mode <code>cnn</code> or <code>both</code>), and the renderer shows the prediction in the info panel.  </p>
+<h3 id="using-your-own-model">Using Your Own Model<a class="headerlink" href="#using-your-own-model" title="Permanent link">&para;</a></h3>
+<p>By default, the environment uses the pre-trained model shipped with the package. Pass your own trained model with <code>vision_model_path</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">custom_grid_env.interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentInterface</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">interface</span> <span class="o">=</span> <span class="n">AgentInterface</span><span class="p">(</span><span class="n">vision_model_path</span><span class="o">=</span><span class="s2">"model.keras"</span><span class="p">)</span>
+</code></pre></div>
+<p>The model must have exactly three outputs in the order <code>dog</code>, <code>flower</code>, <code>background</code>. If the file does not exist or the number of outputs does not match, <code>AgentInterface</code> stops with an error instead of silently running without your model.</p>
 <hr />
 <h3 id="exercises-for-students">Exercises for Students:<a class="headerlink" href="#exercises-for-students" title="Permanent link">&para;</a></h3>
 <ol>
@@ -1946,10 +1975,10 @@ We use a 'softmax' activation at the end to get probabilities for each class (do
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

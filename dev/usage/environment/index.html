@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -37,10 +37,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -984,6 +984,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#start-und-ziele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start und Ziele
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#wande" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -991,6 +1002,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Wände">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wande-andern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wände ändern
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1619,6 +1647,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#start-und-ziele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start und Ziele
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#wande" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1626,6 +1665,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Wände">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wande-andern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wände ändern
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1684,13 +1740,35 @@
 - <strong>Weiß</strong>: Standardfarbe.  </p>
 <h2 id="gegenstande">Gegenstände<a class="headerlink" href="#gegenstande" title="Permanent link">&para;</a></h2>
 <p>In der Welt sind verschiedene Gegenstände verteilt:<br />
-- <strong>Hund (dog)</strong>: Wird von einem CNN klassifiziert, wenn der Agent das Feld betritt.<br />
-- <strong>Blume (flower)</strong>: Wird von einem CNN klassifiziert, wenn der Agent das Feld betritt.<br />
+- <strong>Hund (dog)</strong>: Wird vom CNN-Sensor erkannt, wenn der Agent auf dem Feld steht (siehe <a href="../observations/">Beobachtungen</a>).<br />
+- <strong>Blume (flower)</strong>: Wird vom CNN-Sensor erkannt, wenn der Agent auf dem Feld steht (siehe <a href="../observations/">Beobachtungen</a>).<br />
 - <strong>Noten (notes)</strong>: Werden in der Beobachtung (Observation) angezeigt.  </p>
+<h2 id="start-und-ziele">Start und Ziele<a class="headerlink" href="#start-und-ziele" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Start</strong> (0,2): Startfeld des Agenten.  </li>
+<li><strong>Ziele</strong>: Im Standard-Gitter gibt es <strong>zwei</strong> Zielfelder, (3,1) „Ziel“ und (3,4) „Stopp“. Betritt der Agent eines davon, endet die Episode mit +100.  </li>
+<li><strong>Geist</strong>: Er startet auf (3,4), also auf einem Zielfeld. Betritt der Agent ein Feld, auf dem der Geist steht, gilt er als gefangen (−50), auch wenn es ein Zielfeld ist.  </li>
+<li><strong>Agenten mit Zielwissen</strong>: <code>MinimaxAgent</code>, <code>ExpectimaxAgent</code> (Distanz-Heuristik) und <code>ValueIterationAgent</code> steuern das <strong>erste</strong> Zielfeld in zeilenweiser Reihenfolge an, also (3,1). In der Suche zählt das Erreichen jedes Zielfelds trotzdem als Endzustand.  </li>
+<li><strong>Ziel ändern</strong>: <code>env.set_goal((zeile, spalte))</code> macht genau dieses Feld zum einzigen Ziel.  </li>
+</ul>
 <h2 id="wande">Wände<a class="headerlink" href="#wande" title="Permanent link">&para;</a></h2>
-<p>Wände blockieren die Bewegung zwischen Zellen.<br />
-- <strong>Horizontale Wände</strong>: Blockieren Auf/Ab Bewegungen.<br />
-- <strong>Vertikale Wände</strong>: Blockieren Links/Rechts Bewegungen.  </p>
+<p>Wände blockieren die Bewegung zwischen Zellen in beide Richtungen.<br />
+- <strong>Horizontale Wände</strong> blockieren Auf/Ab-Bewegungen. <code>env.walls_horizontal[r, c] = True</code> bedeutet: Wand <strong>unterhalb</strong> von Feld (r, c), also zwischen (r, c) und (r+1, c).<br />
+- <strong>Vertikale Wände</strong> blockieren Links/Rechts-Bewegungen. <code>env.walls_vertical[r, c] = True</code> bedeutet: Wand <strong>rechts</strong> von Feld (r, c), also zwischen (r, c) und (r, c+1).<br />
+- Der Rand des Gitters wirkt immer wie eine Wand.  </p>
+<h3 id="wande-andern">Wände ändern<a class="headerlink" href="#wande-andern" title="Permanent link">&para;</a></h3>
+<p>Die Wände sind zwei boolesche NumPy-Arrays der Form <code>(4, 5)</code>. Sie können sie nach dem Erzeugen der Umgebung direkt ändern. <code>reset()</code> setzt sie nicht zurück:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">custom_grid_env.interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentInterface</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">interface</span> <span class="o">=</span> <span class="n">AgentInterface</span><span class="p">(</span><span class="n">render</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">env</span> <span class="o">=</span> <span class="n">interface</span><span class="o">.</span><span class="n">env</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">env</span><span class="o">.</span><span class="n">walls_horizontal</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>   <span class="c1"># Wand zwischen (2,0) und (3,0)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">env</span><span class="o">.</span><span class="n">walls_vertical</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>    <span class="c1"># Wand zwischen (1,2) und (1,3) entfernen</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">obs</span> <span class="o">=</span> <span class="n">interface</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+</code></pre></div>
+<p>Bewegung, Partikelfilter, Abstandsberechnung und Darstellung lesen die Wände bei jedem Aufruf neu aus und berücksichtigen Änderungen sofort. Ein <code>ValueIterationAgent</code> berechnet seine Werte dagegen nur neu, wenn sich das Ziel ändert: Erzeugen Sie ihn nach einer Wandänderung neu.</p>
 <h2 id="aufgabenplanung-task-planning">Aufgabenplanung (Task Planning)<a class="headerlink" href="#aufgabenplanung-task-planning" title="Permanent link">&para;</a></h2>
 <p>Die Umgebung ist eng mit dem <code>TaskPlanner</code> verzahnt, um komplexe Missionen zu ermöglichen. Der <code>TaskPlanner</code> nutzt:<br />
 - <strong>Grid-Beschreibungen</strong>: Automatisch generierte Texte über den Zustand der Welt.<br />
@@ -1754,10 +1832,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

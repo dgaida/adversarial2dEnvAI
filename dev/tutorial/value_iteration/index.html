@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -37,10 +37,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -842,6 +842,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Konzept">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vereinfachungen-in-der-implementierung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vereinfachungen in der Implementierung
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1572,6 +1589,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Konzept">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vereinfachungen-in-der-implementierung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vereinfachungen in der Implementierung
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1639,6 +1673,13 @@ $$V(s) \leftarrow \max_a \sum_{s', r} p(s', r | s, a) [r + \gamma V(s')]$$</p>
 - <strong>Ziel</strong>: Hoher positiver Wert (100).<br />
 - <strong>Normaler Schritt</strong>: Kleiner negativer Wert (-1).<br />
 - <strong>Hindernisse/Wände</strong>: Verhindern Bewegung (Zustandswert bleibt niedrig).  </p>
+<h3 id="vereinfachungen-in-der-implementierung">Vereinfachungen in der Implementierung<a class="headerlink" href="#vereinfachungen-in-der-implementierung" title="Permanent link">&para;</a></h3>
+<p>Die Funktion <code>TaskPlanner.value_iteration()</code> in <code>planner.py</code> rechnet bewusst mit einem vereinfachten Modell. Das solltest du kennen, wenn du sie mit der allgemeinen Bellman-Gleichung oben vergleichst:<br />
+- <strong>Deterministische Übergänge</strong>: Rutschen wird ignoriert. Jede Aktion führt mit Wahrscheinlichkeit 1 zum Nachbarfeld (oder bei einer Wand zum selben Feld). Die Summe über $s'$ fällt damit weg: $V(s) \leftarrow \max_a \left[-1 + \gamma V(s')\right]$ mit $\gamma = 0.9$.<br />
+- <strong>Zielwert statt Zielbelohnung</strong>: Der Wert des Zielfelds wird fest auf $V(\text{Ziel}) = 100$ gesetzt. In der Lehrbuch-Formulierung bekäme man stattdessen beim Betreten des Ziels die Belohnung +100, und der Endzustand hätte den Wert 0. Die Zahlenwerte unterscheiden sich dadurch, die beste Aktion in jedem Feld ist aber dieselbe. Achtung: In der Lehrbuch-Variante muss man die Aktion über $r + \gamma V(s')$ wählen, also mit Belohnung; hier genügt der größte Wert $V(s')$ des Nachbarfelds.<br />
+- <strong>Kein Geist</strong>: Der Geist kommt im Modell nicht vor.<br />
+- <strong>Nur ein Ziel</strong>: Nur das übergebene Zielfeld ist ein Endzustand. Ein weiteres Zielfeld wie (3,4) „Stopp“ ist für die Value Iteration ein normales Feld, beendet in der echten Umgebung aber die Episode.  </p>
+<p>Unter diesen Annahmen führt die gierige Wahl der Aktion mit dem höchsten Nachfolgerwert immer auf einem kürzesten Weg zum Ziel. Bei <code>slip_probability &gt; 0</code> ist die Strategie für die echte, stochastische Umgebung allerdings nicht garantiert optimal.</p>
 <h2 id="interaktives-notebook">Interaktives Notebook<a class="headerlink" href="#interaktives-notebook" title="Permanent link">&para;</a></h2>
 <p>Du kannst den Algorithmus Schritt für Schritt in unserem interaktiven Jupyter Notebook nachvollziehen und trainieren:</p>
 <p><a href="https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Value_Iteration.ipynb"><img alt="Open In Colab" src="../../assets/colab-badge.svg" /></a></p>
@@ -1703,10 +1744,10 @@ $$V(s) \leftarrow \max_a \sum_{s', r} p(s', r | s, a) [r + \gamma V(s')]$$</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

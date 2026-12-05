@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -37,10 +37,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1467,6 +1467,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#installation-bricht-beim-bauen-von-pygame-ab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation bricht beim Bauen von pygame ab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pygame-fenster-offnet-sich-nicht" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1539,6 +1550,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#installation-bricht-beim-bauen-von-pygame-ab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation bricht beim Bauen von pygame ab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#pygame-fenster-offnet-sich-nicht" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1584,6 +1606,14 @@
 
 <h1 id="fehlerbehebung">Fehlerbehebung<a class="headerlink" href="#fehlerbehebung" title="Permanent link">&para;</a></h1>
 <p>Hier findest du Lösungen für häufige Probleme.</p>
+<h2 id="installation-bricht-beim-bauen-von-pygame-ab">Installation bricht beim Bauen von pygame ab<a class="headerlink" href="#installation-bricht-beim-bauen-von-pygame-ab" title="Permanent link">&para;</a></h2>
+<p>Meldungen wie <code>Unable to run "sdl-config"</code> oder <code>Failed to build pygame</code> bedeuten, dass für deine Python-Version kein fertiges pygame-Paket existiert und pip versucht, pygame selbst zu kompilieren. Das passiert aktuell mit <strong>Python 3.14</strong>. Mit der aktuellen Version dieses Pakets bricht pip stattdessen schon vorher mit der Meldung <code>requires a different Python</code> ab.</p>
+<p>Lösung: Installiere <strong>Python 3.12</strong> (oder 3.10 bis 3.13), lege damit eine neue virtuelle Umgebung an und installiere das Paket erneut:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate<span class="w">   </span><span class="c1"># Windows: .venv\Scripts\activate</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</code></pre></div>
+<p>Mit Anaconda: <code>conda env create -f environment.yml</code> legt automatisch eine Umgebung mit Python 3.12 an.</p>
 <h2 id="pygame-fenster-offnet-sich-nicht">Pygame Fenster öffnet sich nicht<a class="headerlink" href="#pygame-fenster-offnet-sich-nicht" title="Permanent link">&para;</a></h2>
 <p>Stelle sicher, dass <code>render=True</code> im <code>AgentInterface</code> gesetzt ist und Pygame korrekt installiert wurde.</p>
 
@@ -1643,10 +1673,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "In Zwischenablage kopiert", "clipboard.copy": "In Zwischenablage kopieren", "search.result.more.one": "1 weiteres Suchergebnis auf dieser Seite", "search.result.more.other": "# weitere Suchergebnisse auf dieser Seite", "search.result.none": "Keine Suchergebnisse", "search.result.one": "1 Suchergebnis", "search.result.other": "# Suchergebnisse", "search.result.placeholder": "Suchbegriff eingeben", "search.result.term.missing": "Es fehlt", "select.version": "Version ausw\u00e4hlen"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -37,10 +37,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -986,6 +986,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#start-and-goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start and Goals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#walls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -993,6 +1004,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Walls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changing-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing walls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1621,6 +1649,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#start-and-goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start and Goals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#walls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1628,6 +1667,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Walls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#changing-walls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing walls
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1686,13 +1742,35 @@
 - <strong>White</strong>: Default colour.  </p>
 <h2 id="items">Items<a class="headerlink" href="#items" title="Permanent link">&para;</a></h2>
 <p>Various items are distributed throughout the world:<br />
-- <strong>Dog</strong>: Classified by a CNN when the agent enters the cell.<br />
-- <strong>Flower</strong>: Classified by a CNN when the agent enters the cell.<br />
+- <strong>Dog</strong>: Recognised by the CNN sensor while the agent is on the cell (see <a href="../observations/">Observations</a>).<br />
+- <strong>Flower</strong>: Recognised by the CNN sensor while the agent is on the cell (see <a href="../observations/">Observations</a>).<br />
 - <strong>Notes</strong>: Displayed in the observations.  </p>
+<h2 id="start-and-goals">Start and Goals<a class="headerlink" href="#start-and-goals" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Start</strong> (0,2): The agent's starting cell.  </li>
+<li><strong>Goals</strong>: The default grid has <strong>two</strong> goal cells, (3,1) "Ziel" and (3,4) "Stopp". If the agent enters either of them, the episode ends with +100.  </li>
+<li><strong>Ghost</strong>: It starts on (3,4), i.e. on a goal cell. If the agent enters the cell the ghost is on, it is caught (−50), even on a goal cell.  </li>
+<li><strong>Agents that use the goal</strong>: <code>MinimaxAgent</code>, <code>ExpectimaxAgent</code> (distance heuristic) and <code>ValueIterationAgent</code> head for the <strong>first</strong> goal cell in row-major order, i.e. (3,1). In the search, reaching any goal cell still counts as a terminal state.  </li>
+<li><strong>Changing the goal</strong>: <code>env.set_goal((row, col))</code> makes exactly this cell the only goal.  </li>
+</ul>
 <h2 id="walls">Walls<a class="headerlink" href="#walls" title="Permanent link">&para;</a></h2>
-<p>Walls block movement between cells.<br />
-- <strong>Horizontal Walls</strong>: Block Up/Down movements.<br />
-- <strong>Vertical Walls</strong>: Block Left/Right movements.  </p>
+<p>Walls block movement between cells in both directions.<br />
+- <strong>Horizontal walls</strong> block up/down movements. <code>env.walls_horizontal[r, c] = True</code> means: wall <strong>below</strong> cell (r, c), i.e. between (r, c) and (r+1, c).<br />
+- <strong>Vertical walls</strong> block left/right movements. <code>env.walls_vertical[r, c] = True</code> means: wall <strong>to the right of</strong> cell (r, c), i.e. between (r, c) and (r, c+1).<br />
+- The border of the grid always acts as a wall.  </p>
+<h3 id="changing-walls">Changing walls<a class="headerlink" href="#changing-walls" title="Permanent link">&para;</a></h3>
+<p>The walls are two boolean NumPy arrays of shape <code>(4, 5)</code>. You can change them directly after creating the environment; <code>reset()</code> does not restore them:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">custom_grid_env.interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentInterface</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">interface</span> <span class="o">=</span> <span class="n">AgentInterface</span><span class="p">(</span><span class="n">render</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">env</span> <span class="o">=</span> <span class="n">interface</span><span class="o">.</span><span class="n">env</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">env</span><span class="o">.</span><span class="n">walls_horizontal</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>   <span class="c1"># wall between (2,0) and (3,0)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">env</span><span class="o">.</span><span class="n">walls_vertical</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>    <span class="c1"># remove the wall between (1,2) and (1,3)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">obs</span> <span class="o">=</span> <span class="n">interface</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+</code></pre></div>
+<p>Movement, particle filter, distance calculation and rendering read the walls on every call, so changes take effect immediately. A <code>ValueIterationAgent</code>, however, only recomputes its values when the goal changes: create a new one after changing walls.</p>
 <h2 id="task-planning">Task Planning<a class="headerlink" href="#task-planning" title="Permanent link">&para;</a></h2>
 <p>The environment is tightly integrated with the <code>TaskPlanner</code> to enable complex missions. The <code>TaskPlanner</code> utilizes:<br />
 - <strong>Grid Descriptions</strong>: Automatically generated texts about the world state.<br />
@@ -1756,10 +1834,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

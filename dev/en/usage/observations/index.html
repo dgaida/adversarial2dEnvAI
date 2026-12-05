@@ -29,7 +29,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -37,10 +37,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1669,7 +1669,8 @@
 <h2 id="info-dictionary">Info Dictionary<a class="headerlink" href="#info-dictionary" title="Permanent link">&para;</a></h2>
 <p>In addition to the observations, the environment returns an <code>info</code> dictionary that may contain the following additional information:</p>
 <ul>
-<li><code>cnn_prediction</code>: A tuple <code>(class_name, probability)</code> if the agent is on a cell with a dog or flower and a trained model is loaded.  </li>
+<li><code>cnn_prediction</code>: A tuple <code>(class_name, probability)</code> with the CNN's prediction for the current cell (<code>dog</code>, <code>flower</code>, or <code>background</code>). It is computed in <strong>every step</strong>, also on cells without an item, but <strong>only if the particle filter is active</strong> (<code>use_particle_filter=True</code>, the default) and a model is loaded.  </li>
+<li><code>cnn_probs</code>: The probabilities of all three classes in the order <code>[dog, flower, background]</code> (same conditions as <code>cnn_prediction</code>).  </li>
 <li><code>color_measurement</code>: A noisy measurement of the ground color (0=white, 1=red, 2=green). The sensor is 80% accurate.  </li>
 <li><code>intended_action</code>: The action intended by the agent.  </li>
 <li><code>actual_action</code>: The action actually performed (may differ if slipping occurs).  </li>
@@ -1731,10 +1732,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
