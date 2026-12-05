@@ -11,17 +11,33 @@ The task planning process consists of three main steps:
 
 ## Setting up the API Key
 
-For target identification, the `TaskPlanner` needs an API key, by default for Groq (with a free tier). How to create a key is described in the [llm_client guide](https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#groq-api-key-erstellen). You can store it in three ways:  
+For target identification, the `TaskPlanner` uses **GPT-5.5 via [KI Connect](https://chat.kiconnect.nrw/app)** by default, which you can use with your university account. You need a KI Connect API key for it. How to create one is described in the [llm_client guide: KI Connect API Key erstellen](https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#ki-connect-api-key-erstellen). You can store it in three ways:  
 
-- **Google Colab**: as a secret named `GROQ_API_KEY` (key icon in the left sidebar, allow notebook access).  
-- **File `secrets.env`** in the folder Python runs in (for Jupyter, the notebook's folder), with the line `GROQ_API_KEY=your_key`. The file is listed in `.gitignore` so that the key does not end up in Git by accident.  
-- **Environment variable** `GROQ_API_KEY`, e.g. `export GROQ_API_KEY=your_key` (Linux/macOS) or `$env:GROQ_API_KEY="your_key"` (PowerShell).  
+- **Google Colab**: as a secret named `KICONNECT_API_KEY` (key icon in the left sidebar, allow notebook access).  
+- **File `secrets.env`** in the folder Python runs in (for Jupyter, the notebook's folder), with the line `KICONNECT_API_KEY=your_key`. The file is listed in `.gitignore` so that the key does not end up in Git by accident.  
+- **Environment variable** `KICONNECT_API_KEY`, e.g. `export KICONNECT_API_KEY=your_key` (Linux/macOS) or `$env:KICONNECT_API_KEY="your_key"` (PowerShell).  
 
 Without a key, only target identification from text fails; the TSP solver and Value Iteration do not need a key.
 
+### Choosing another provider or model
+
+You pass the provider and the model when you create the GUI (or the `TaskPlanner`):
+
+```python
+from custom_grid_env.colab_gui import ColabGUI
+
+gui = ColabGUI(api_choice="kiconnect", llm="openai-gpt5.5")  # default
+gui = ColabGUI(api_choice="kiconnect", llm="openai-gpt5.4-mini")  # faster
+gui = ColabGUI(api_choice="groq", llm="openai/gpt-oss-120b")  # needs GROQ_API_KEY
+```
+
+- `api_choice` is one of the providers of [llm_client](https://github.com/dgaida/llm_client): `"kiconnect"`, `"groq"`, `"openai"`, `"gemini"`, `"anthropic"` or `"ollama"`. The key is named accordingly, e.g. `GROQ_API_KEY`.  
+- `llm` is the model name as the provider lists it. If the model does not exist, the planner does **not** pick a substitute but reports it in the GUI; the available models are then listed in the log output above it.  
+- At the top of the *Task Planning* section, the GUI shows which LLM is active or why none is available.  
+
 ## 1. Target Identification with LLMs
 
-The `TaskPlanner` class uses an LLM (defaulting via Groq) to interpret user instructions such as *"Visit the dog first, then the flowers"*.
+The `TaskPlanner` class uses an LLM (by default GPT-5.5 via KI Connect) to interpret user instructions such as *"Visit the dog first, then the flowers"*.
 
 ### Grid Description
 To let the LLM know where objects are located, the environment generates a text description of the current grid (`get_grid_description()`). Items are mapped as follows:  

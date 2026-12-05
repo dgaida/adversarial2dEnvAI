@@ -43,5 +43,8 @@ A window only appears if `render=True` is set (the default) and the computer has
 - **WSL**: Windows only appear with WSLg, which is included in current WSL versions. If necessary, update WSL in Windows with `wsl --update`.  
 - **Error `No available video device`** (older pygame versions): Set `os.environ["SDL_VIDEODRIVER"] = "dummy"` before creating the `AgentInterface`. Drawing then happens without a window and `interface.env.render()` still returns the image.  
 
-## Task Planning: "LLMClient not initialized"
-The messages `GROQ_API_KEY not found for groq provider` and `LLMClient not initialized` mean that no API key for the language model was found. How to create and store a key is described in the [Task Planning tutorial](tutorial/task_planning.md#setting-up-the-api-key).
+## Task Planning: LLM error messages
+- **`KICONNECT_API_KEY not found`**: No API key for the language model was found. How to create a key is described in the [llm_client guide](https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#ki-connect-api-key-erstellen); how to store it, in the [Task Planning tutorial](tutorial/task_planning.md#setting-up-the-api-key). In Colab, allow the notebook to access the secret after creating it and run the GUI cell again.  
+- **`The API key seems to be invalid`** (HTTP 401): The key was found but rejected by the provider, e.g. because it was copied incompletely or deleted. Create a new key following the [guide](https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#ki-connect-api-key-erstellen) and replace the secret.  
+- **`The LLM returned an empty answer`**: The model did not return an answer, usually a temporary problem. Click *Plan* again.  
+- **`Model '…' is not available via '…'`**: The given model name does not exist (any more) at this provider. The available models are listed in the log output directly above. Pass one of them, e.g. `ColabGUI(llm="openai-gpt5.4-mini")`; see [Choosing another provider or model](tutorial/task_planning.md#choosing-another-provider-or-model).  

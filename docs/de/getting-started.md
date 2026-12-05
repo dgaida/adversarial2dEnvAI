@@ -49,4 +49,4 @@ Die Themen bauen aufeinander auf. Wenn du neu einsteigst, arbeite sie in dieser 
 | 6 | Partikelfilter: die Position des Agenten schätzen | [Tutorial](tutorial/particle_filter.md), [Lokalisierung](usage/localization.md) | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Particle_Filter_Demo.ipynb) |
 | 7 | Task Planning: Aufgaben in natürlicher Sprache | [Tutorial](tutorial/task_planning.md) | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Colab_GUI_Demo.ipynb) |
 
-Das Notebook aus Schritt 7 (interaktive GUI) vereint alle Themen in einem Dashboard. Zum Ausprobieren eignet es sich jederzeit; nur das Task Planning braucht einen [API-Key](tutorial/task_planning.md#api-key-einrichten).
+Das Notebook aus Schritt 7 (interaktive GUI) vereint alle Themen in einem Dashboard. Zum Ausprobieren eignet es sich jederzeit; nur das Task Planning braucht einen [API-Key für KI Connect](tutorial/task_planning.md#api-key-einrichten).

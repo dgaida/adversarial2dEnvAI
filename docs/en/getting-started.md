@@ -49,4 +49,4 @@ The topics build on each other. If you are new, work through them in this order:
 | 6 | Particle filter: estimating the agent's position | [Tutorial](tutorial/particle_filter.md), [Localization](usage/localization.md) | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Particle_Filter_Demo.ipynb) |
 | 7 | Task planning: tasks in natural language | [Tutorial](tutorial/task_planning.md) | [![Open In Colab](../assets/colab-badge.svg)](https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Colab_GUI_Demo.ipynb) |
 
-The notebook from step 7 (interactive GUI) combines all topics in one dashboard. It is good for trying things out at any time; only task planning needs an [API key](tutorial/task_planning.md#setting-up-the-api-key).
+The notebook from step 7 (interactive GUI) combines all topics in one dashboard. It is good for trying things out at any time; only task planning needs a [KI Connect API key](tutorial/task_planning.md#setting-up-the-api-key).
