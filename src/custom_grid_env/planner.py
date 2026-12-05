@@ -3,48 +3,128 @@
 import json
 import re
 import numpy as np
-from typing import List, Tuple
-from llm_client import LLMClient
+from typing import Any, List, Optional, Tuple
+from llm_client import APIKeyNotFoundError, LLMClient
 from .actions import Action
 from .env import CustomGridEnv
 from .logger import get_logger
 
 logger = get_logger(__name__)
 
+#: LLM provider used by default (KI Connect, via the university account).
+DEFAULT_API_CHOICE = "kiconnect"
+#: Model used by default; the name as KI Connect lists it.
+DEFAULT_LLM = "openai-gpt5.5"
+#: Guide that explains how to create a KI Connect API key.
+API_KEY_GUIDE_URL = (
+    "https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/"
+    "#ki-connect-api-key-erstellen"
+)
+
+
+def _is_auth_error(error: BaseException) -> bool:
+    """Tells whether an error (or its cause) is an HTTP 401/403 from the provider.
+
+    Args:
+        error (BaseException): The exception raised by ``llm_client``.
+
+    Returns:
+        bool: ``True`` if the provider rejected the API key.
+    """
+    while error is not None:
+        if getattr(error, "status_code", None) in (401, 403):
+            return True
+        error = error.__cause__
+    return False
+
 
 class TaskPlanner:
-    """Handles task interpretation using LLM and optimal path planning."""
+    """Handles task interpretation using LLM and optimal path planning.
 
-    def __init__(self, env: CustomGridEnv, **kwargs):
+    Attributes:
+        env (CustomGridEnv): The environment the planner works on.
+        llm_client (Optional[LLMClient]): The language model client, or ``None``
+            if the LLM is disabled or could not be set up.
+        llm_error (Optional[str]): Why the LLM is unavailable, or ``None``.
+    """
+
+    def __init__(
+        self,
+        env: CustomGridEnv,
+        use_llm: bool = True,
+        api_choice: str = DEFAULT_API_CHOICE,
+        llm: str = DEFAULT_LLM,
+        temperature: float = 1.0,
+        max_tokens: int = 2048,
+        **llm_kwargs: Any,
+    ) -> None:
         """Initializes the TaskPlanner.
 
         Args:
             env (CustomGridEnv): The environment instance.
-            **kwargs: Additional arguments for LLMClient.
+            use_llm (bool): Whether to set up the language model. Pass ``False``
+                if only the TSP solver and Value Iteration are needed.
+            api_choice (str): LLM provider as understood by ``llm_client``, e.g.
+                ``"kiconnect"``, ``"groq"``, ``"openai"`` or ``"gemini"``.
+            llm (str): Model name as listed by that provider.
+            temperature (float): Sampling temperature. GPT-5 models on KI Connect
+                only accept 1.0; lower values suit other models better.
+            max_tokens (int): Token budget for the answer. Reasoning models count
+                their hidden reasoning against it, so keep it generous.
+            **llm_kwargs: Further keyword arguments for ``LLMClient``, e.g.
+                ``secrets_path``.
         """
         self.env = env
-        self.llm_client = None
+        self.llm_client: Optional[LLMClient] = None
+        self.llm_error: Optional[str] = None
+        self.api_choice = api_choice
+        self.llm = llm
 
-        # Default settings if not provided in kwargs
-        use_llm = kwargs.pop("use_llm", True)
+        if not use_llm:
+            self.llm_error = "LLM disabled (use_llm=False)."
+            return
 
-        if use_llm:
-            llm = kwargs.pop("llm", "qwen/qwen3-32b")
-            api_choice = kwargs.pop("api_choice", "groq")
-            # Increase max_tokens by 100 from default (512 -> 612)
-            max_tokens = kwargs.pop("max_tokens", 612)
+        try:
+            client = LLMClient(
+                llm=llm,
+                api_choice=api_choice,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                **llm_kwargs,
+            )
+        except Exception as e:
+            self.llm_error = (
+                f"Could not set up the LLM '{llm}' via '{api_choice}': "
+                f"{str(e).rstrip('.')}."
+            )
+            if isinstance(e, APIKeyNotFoundError):
+                self.llm_error += f" How to create an API key: {API_KEY_GUIDE_URL}"
+            logger.warning(self.llm_error)
+            return
 
-            # In tests, we might not have API keys, so we might want to skip LLM initialization
-            # or use a mock. But for now, we try to initialize it.
-            try:
-                self.llm_client = LLMClient(
-                    llm=llm, api_choice=api_choice, max_tokens=max_tokens, **kwargs
-                )
-            except Exception as e:
-                logger.warning(
-                    f"Could not initialize LLMClient: {e}. Some features may not work."
-                )
-                self.llm_client = None
+        # llm_client silently switches to an arbitrary model if the requested one
+        # does not exist. Such a substitute often produces unusable plans, so we
+        # refuse it and ask for an explicit model instead.
+        if client.llm != llm:
+            self.llm_error = (
+                f"Model '{llm}' is not available via '{api_choice}' "
+                f"(llm_client would have used '{client.llm}'). Pass an available "
+                "model with llm=...; the log above lists them."
+            )
+            logger.warning(self.llm_error)
+            return
+
+        self.llm_client = client
+        logger.info(f"Task planning uses {self.llm_description}.")
+
+    @property
+    def llm_description(self) -> str:
+        """Returns a short, human-readable description of the configured LLM.
+
+        Returns:
+            str: Provider and model, e.g. ``"openai-gpt5.5 via kiconnect"``.
+        """
+        return f"{self.llm} via {self.api_choice}"
 
     def identify_targets(
         self, task_description: str
@@ -55,16 +135,21 @@ class TaskPlanner:
             task_description (str): The task description.
 
         Returns:
-            Tuple[List[Tuple[int, int]], str]: List of (row, col) coordinates and raw response.
+            Tuple[List[Tuple[int, int]], str]: List of (row, col) coordinates and
+                the text to show the user: the raw LLM response, or an
+                explanation of what went wrong.
         """
         if self.llm_client is None:
-            logger.error("LLMClient not initialized. Cannot identify targets.")
-            return [], "LLMClient not initialized."
+            message = f"LLMClient not initialized. {self.llm_error or ''}".strip()
+            logger.error(message)
+            return [], message
+
+        if not task_description.strip():
+            return [], "Please enter a task first."
 
         grid_desc = self.env.get_grid_description()
 
         system_prompt = (
-            "Du bist ein hilfreicher Assistent, der Navigationsaufgaben in einem 4x5 Grid interpretiert. "
             "Du bist ein hilfreicher Assistent, der Navigationsaufgaben in einem 4x5 Grid interpretiert. Deine einzige Aufgabe ist es, die Koordinaten der im Text genannten Felder zu identifizieren. Ein nachgelagerter TSP-Solver wird die optimale Reihenfolge berechnen, daher musst du die Felder lediglich in der Reihenfolge ihrer Nennung auflisten. Plane KEINE optimale Tour und ändere NICHT die Reihenfolge der Felder. Gib die Koordinaten genau in der Reihenfolge zurück, in der sie in der Aufgabenstellung erscheinen. Versuche NICHT, den Pfad zu optimieren oder den Ausgangsort einzubeziehen, sofern er nicht explizit als zu besuchendes Feld genannt wurde. "
             "Hier ist die Beschreibung des Grids:\n"
             f"{grid_desc}\n"
@@ -83,58 +168,100 @@ class TaskPlanner:
 
         try:
             response = self.llm_client.chat_completion(messages)
-            logger.debug(f"Raw LLM response: {response}")
-
-            # Remove <think>...</think> blocks
-            clean_response = re.sub(
-                r"<think>.*?</think>", "", response, flags=re.DOTALL
-            )
-            # Remove anything before the last </think> tag if it still exists (e.g. truncated response)
-            if "</think>" in clean_response:
-                clean_response = clean_response.split("</think>")[-1]
-            # Remove any unclosed <think> tag at the beginning
-            if "<think>" in clean_response:
-                clean_response = clean_response.split("<think>")[-1]
-
-            # Extract JSON array using regex for robustness
-            # Look for [[x, y], [a, b]] pattern
-            match = re.search(r"\[\s*\[.*\]\s*\]", clean_response, re.DOTALL)
-            if match:
-                clean_response = match.group(0)
-            else:
-                # Fallback to markdown blocks if regex for array fails
-                clean_response = clean_response.strip()
-                if "```json" in clean_response:
-                    json_match = re.search(
-                        r"```json\s*(.*?)\s*```", clean_response, re.DOTALL
-                    )
-                    if json_match:
-                        clean_response = json_match.group(1)
-                elif "```" in clean_response:
-                    code_match = re.search(
-                        r"```\s*(.*?)\s*```", clean_response, re.DOTALL
-                    )
-                    if code_match:
-                        clean_response = code_match.group(1)
-
-            # If after all cleaning it still doesn't look like a JSON array,
-            # don't even try to parse it to avoid noisy error logs
-            if not clean_response.strip().startswith("["):
-                logger.warning(
-                    f"No JSON array found in LLM response: {clean_response[:100]}..."
-                )
-                return [], response
-
-            targets = json.loads(clean_response)
-            return [tuple(t) for t in targets], response
         except Exception as e:
-            logger.error(f"Error identifying targets: {e}")
-            logger.error(
-                f"Response that failed: {response if 'response' in locals() else 'N/A'}"
+            message = f"LLM request failed: {e}"
+            if _is_auth_error(e):
+                message += (
+                    f"\nThe API key seems to be invalid. How to create one: "
+                    f"{API_KEY_GUIDE_URL}"
+                )
+            logger.error(message)
+            return [], message
+        logger.debug(f"Raw LLM response: {response}")
+
+        if not response or not response.strip():
+            message = (
+                "The LLM returned an empty answer. Please try again; reasoning "
+                "models may also need a larger max_tokens."
             )
-            if "clean_response" in locals():
-                logger.error(f"Cleaned response that failed: {clean_response}")
-            return [], response if "response" in locals() else str(e)
+            logger.warning(message)
+            return [], message
+
+        json_text = self._extract_json_array(response)
+        if json_text is None:
+            logger.warning(f"No JSON array found in LLM response: {response[:100]}...")
+            return [], response
+
+        try:
+            parsed = json.loads(json_text)
+        except json.JSONDecodeError as e:
+            logger.error(f"Could not parse LLM response as JSON: {e}: {json_text}")
+            return [], response
+
+        targets, invalid = self._validate_targets(parsed)
+        if invalid:
+            note = f"Ignored entries that are not cells of the grid: {invalid}"
+            logger.warning(note)
+            response = f"{response}\n\n({note})"
+        return targets, response
+
+    @staticmethod
+    def _extract_json_array(response: str) -> Optional[str]:
+        """Extracts the JSON array of coordinates from a raw LLM response.
+
+        Removes ``<think>`` blocks (also truncated ones), then looks for a
+        ``[[...]]`` pattern and falls back to Markdown code blocks.
+
+        Args:
+            response (str): The raw LLM response.
+
+        Returns:
+            Optional[str]: The text of the JSON array, or ``None`` if there is none.
+        """
+        clean = re.sub(r"<think>.*?</think>", "", response, flags=re.DOTALL)
+        # Remove anything before a leftover </think> (e.g. truncated response)
+        if "</think>" in clean:
+            clean = clean.split("</think>")[-1]
+        # Remove an unclosed <think> tag at the beginning
+        if "<think>" in clean:
+            clean = clean.split("<think>")[-1]
+
+        match = re.search(r"\[\s*\[.*\]\s*\]", clean, re.DOTALL)
+        if match:
+            return match.group(0)
+
+        clean = clean.strip()
+        code_match = re.search(r"```(?:json)?\s*(.*?)\s*```", clean, re.DOTALL)
+        if code_match:
+            clean = code_match.group(1)
+        return clean if clean.startswith("[") else None
+
+    def _validate_targets(self, parsed: Any) -> Tuple[List[Tuple[int, int]], List[Any]]:
+        """Keeps only entries that are valid (row, col) cells of the grid.
+
+        Args:
+            parsed (Any): The parsed JSON value returned by the LLM.
+
+        Returns:
+            Tuple[List[Tuple[int, int]], List[Any]]: The valid cells and the
+                rejected entries.
+        """
+        if not isinstance(parsed, list):
+            return [], [parsed]
+        valid: List[Tuple[int, int]] = []
+        invalid: List[Any] = []
+        for entry in parsed:
+            if (
+                isinstance(entry, (list, tuple))
+                and len(entry) == 2
+                and all(isinstance(v, int) and not isinstance(v, bool) for v in entry)
+                and 0 <= entry[0] < self.env.rows
+                and 0 <= entry[1] < self.env.cols
+            ):
+                valid.append((entry[0], entry[1]))
+            else:
+                invalid.append(entry)
+        return valid, invalid
 
     def value_iteration(
         self, goal_pos: Tuple[int, int], theta: float = 0.0001
