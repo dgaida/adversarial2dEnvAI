@@ -43,7 +43,7 @@ Ein Fenster erscheint nur, wenn `render=True` gesetzt ist (Standard) und der Rec
 - **WSL**: Fenster erscheinen nur mit WSLg, das in aktuellen WSL-Versionen enthalten ist. Aktualisiere WSL gegebenenfalls in Windows mit `wsl --update`.  
 - **Fehler `No available video device`** (ältere pygame-Versionen): Setze vor dem Erzeugen des `AgentInterface` `os.environ["SDL_VIDEODRIVER"] = "dummy"`. Dann wird ohne Fenster gezeichnet und `interface.env.render()` liefert weiterhin das Bild.  
 
-## Task Planning: Fehlermeldungen zum LLM
+## Task Planning: Fehlermeldungen zum LLM  
 - **`KICONNECT_API_KEY not found`**: Es wurde kein API-Key für das Sprachmodell gefunden. Wie du einen Key anlegst, steht in der [Anleitung von llm_client](https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#ki-connect-api-key-erstellen); wie du ihn hinterlegst, im [Task-Planning-Tutorial](tutorial/task_planning.md#api-key-einrichten). In Colab musst du dem Notebook nach dem Anlegen des Secrets den Zugriff erlauben und die GUI-Zelle neu ausführen.  
 - **`The API key seems to be invalid`** (HTTP 401): Der Key wurde gefunden, aber vom Anbieter abgelehnt, etwa weil er unvollständig kopiert oder gelöscht wurde. Erstelle nach der [Anleitung](https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#ki-connect-api-key-erstellen) einen neuen Key und ersetze das Secret.  
 - **`The LLM returned an empty answer`**: Das Modell hat keine Antwort geliefert, meist ein vorübergehendes Problem. Klicke erneut auf *Plan*.  
