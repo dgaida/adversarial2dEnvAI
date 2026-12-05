@@ -883,6 +883,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Setting up the API Key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-another-provider-or-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing another provider or model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1691,6 +1708,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Setting up the API Key">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-another-provider-or-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing another provider or model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1851,15 +1885,28 @@
 2. <strong>Sequence Optimization</strong>  : A TSP (Traveling Salesperson Problem) solver determines the shortest route to visit all targets.<br />
 3. <strong>Path Planning</strong>  : Value Iteration calculates the optimal moves to reach each target sequentially.  </p>
 <h2 id="setting-up-the-api-key">Setting up the API Key<a class="headerlink" href="#setting-up-the-api-key" title="Permanent link">&para;</a></h2>
-<p>For target identification, the <code>TaskPlanner</code> needs an API key, by default for Groq (with a free tier). How to create a key is described in the <a href="https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#groq-api-key-erstellen">llm_client guide</a>. You can store it in three ways:  </p>
+<p>For target identification, the <code>TaskPlanner</code> uses <strong>GPT-5.5 via <a href="https://chat.kiconnect.nrw/app">KI Connect</a></strong> by default, which you can use with your university account. You need a KI Connect API key for it. How to create one is described in the <a href="https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#ki-connect-api-key-erstellen">llm_client guide: KI Connect API Key erstellen</a>. You can store it in three ways:  </p>
 <ul>
-<li><strong>Google Colab</strong>: as a secret named <code>GROQ_API_KEY</code> (key icon in the left sidebar, allow notebook access).  </li>
-<li><strong>File <code>secrets.env</code></strong> in the folder Python runs in (for Jupyter, the notebook's folder), with the line <code>GROQ_API_KEY=your_key</code>. The file is listed in <code>.gitignore</code> so that the key does not end up in Git by accident.  </li>
-<li><strong>Environment variable</strong> <code>GROQ_API_KEY</code>, e.g. <code>export GROQ_API_KEY=your_key</code> (Linux/macOS) or <code>$env:GROQ_API_KEY="your_key"</code> (PowerShell).  </li>
+<li><strong>Google Colab</strong>: as a secret named <code>KICONNECT_API_KEY</code> (key icon in the left sidebar, allow notebook access).  </li>
+<li><strong>File <code>secrets.env</code></strong> in the folder Python runs in (for Jupyter, the notebook's folder), with the line <code>KICONNECT_API_KEY=your_key</code>. The file is listed in <code>.gitignore</code> so that the key does not end up in Git by accident.  </li>
+<li><strong>Environment variable</strong> <code>KICONNECT_API_KEY</code>, e.g. <code>export KICONNECT_API_KEY=your_key</code> (Linux/macOS) or <code>$env:KICONNECT_API_KEY="your_key"</code> (PowerShell).  </li>
 </ul>
 <p>Without a key, only target identification from text fails; the TSP solver and Value Iteration do not need a key.</p>
+<h3 id="choosing-another-provider-or-model">Choosing another provider or model<a class="headerlink" href="#choosing-another-provider-or-model" title="Permanent link">&para;</a></h3>
+<p>You pass the provider and the model when you create the GUI (or the <code>TaskPlanner</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">custom_grid_env.colab_gui</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColabGUI</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">gui</span> <span class="o">=</span> <span class="n">ColabGUI</span><span class="p">(</span><span class="n">api_choice</span><span class="o">=</span><span class="s2">"kiconnect"</span><span class="p">,</span> <span class="n">llm</span><span class="o">=</span><span class="s2">"openai-gpt5.5"</span><span class="p">)</span>  <span class="c1"># default</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">gui</span> <span class="o">=</span> <span class="n">ColabGUI</span><span class="p">(</span><span class="n">api_choice</span><span class="o">=</span><span class="s2">"kiconnect"</span><span class="p">,</span> <span class="n">llm</span><span class="o">=</span><span class="s2">"openai-gpt5.4-mini"</span><span class="p">)</span>  <span class="c1"># faster</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">gui</span> <span class="o">=</span> <span class="n">ColabGUI</span><span class="p">(</span><span class="n">api_choice</span><span class="o">=</span><span class="s2">"groq"</span><span class="p">,</span> <span class="n">llm</span><span class="o">=</span><span class="s2">"openai/gpt-oss-120b"</span><span class="p">)</span>  <span class="c1"># needs GROQ_API_KEY</span>
+</code></pre></div>
+<ul>
+<li><code>api_choice</code> is one of the providers of <a href="https://github.com/dgaida/llm_client">llm_client</a>: <code>"kiconnect"</code>, <code>"groq"</code>, <code>"openai"</code>, <code>"gemini"</code>, <code>"anthropic"</code> or <code>"ollama"</code>. The key is named accordingly, e.g. <code>GROQ_API_KEY</code>.  </li>
+<li><code>llm</code> is the model name as the provider lists it. If the model does not exist, the planner does <strong>not</strong> pick a substitute but reports it in the GUI; the available models are then listed in the log output above it.  </li>
+<li>At the top of the <em>Task Planning</em> section, the GUI shows which LLM is active or why none is available.  </li>
+</ul>
 <h2 id="1-target-identification-with-llms">1. Target Identification with LLMs<a class="headerlink" href="#1-target-identification-with-llms" title="Permanent link">&para;</a></h2>
-<p>The <code>TaskPlanner</code> class uses an LLM (defaulting via Groq) to interpret user instructions such as <em>"Visit the dog first, then the flowers"</em>.</p>
+<p>The <code>TaskPlanner</code> class uses an LLM (by default GPT-5.5 via KI Connect) to interpret user instructions such as <em>"Visit the dog first, then the flowers"</em>.</p>
 <h3 id="grid-description">Grid Description<a class="headerlink" href="#grid-description" title="Permanent link">&para;</a></h3>
 <p>To let the LLM know where objects are located, the environment generates a text description of the current grid (<code>get_grid_description()</code>). Items are mapped as follows:<br />
 - <strong>dog</strong>: "ein Bild eines Hundes" (an image of a dog)<br />

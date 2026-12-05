@@ -1513,10 +1513,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#task-planning-llmclient-not-initialized" class="md-nav__link">
+  <a href="#task-planning-llm-error-messages" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Task Planning: "LLMClient not initialized"
+        Task Planning: LLM error messages
       
     </span>
   </a>
@@ -1629,10 +1629,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#task-planning-llmclient-not-initialized" class="md-nav__link">
+  <a href="#task-planning-llm-error-messages" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Task Planning: "LLMClient not initialized"
+        Task Planning: LLM error messages
       
     </span>
   </a>
@@ -1703,8 +1703,13 @@
 <li><strong>WSL</strong>: Windows only appear with WSLg, which is included in current WSL versions. If necessary, update WSL in Windows with <code>wsl --update</code>.  </li>
 <li><strong>Error <code>No available video device</code></strong> (older pygame versions): Set <code>os.environ["SDL_VIDEODRIVER"] = "dummy"</code> before creating the <code>AgentInterface</code>. Drawing then happens without a window and <code>interface.env.render()</code> still returns the image.  </li>
 </ul>
-<h2 id="task-planning-llmclient-not-initialized">Task Planning: "LLMClient not initialized"<a class="headerlink" href="#task-planning-llmclient-not-initialized" title="Permanent link">&para;</a></h2>
-<p>The messages <code>GROQ_API_KEY not found for groq provider</code> and <code>LLMClient not initialized</code> mean that no API key for the language model was found. How to create and store a key is described in the <a href="../tutorial/task_planning/#setting-up-the-api-key">Task Planning tutorial</a>.</p>
+<h2 id="task-planning-llm-error-messages">Task Planning: LLM error messages<a class="headerlink" href="#task-planning-llm-error-messages" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>KICONNECT_API_KEY not found</code></strong>: No API key for the language model was found. How to create a key is described in the <a href="https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#ki-connect-api-key-erstellen">llm_client guide</a>; how to store it, in the <a href="../tutorial/task_planning/#setting-up-the-api-key">Task Planning tutorial</a>. In Colab, allow the notebook to access the secret after creating it and run the GUI cell again.  </li>
+<li><strong><code>The API key seems to be invalid</code></strong> (HTTP 401): The key was found but rejected by the provider, e.g. because it was copied incompletely or deleted. Create a new key following the <a href="https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#ki-connect-api-key-erstellen">guide</a> and replace the secret.  </li>
+<li><strong><code>The LLM returned an empty answer</code></strong>: The model did not return an answer, usually a temporary problem. Click <em>Plan</em> again.  </li>
+<li><strong><code>Model '…' is not available via '…'</code></strong>: The given model name does not exist (any more) at this provider. The available models are listed in the log output directly above. Pass one of them, e.g. <code>ColabGUI(llm="openai-gpt5.4-mini")</code>; see <a href="../tutorial/task_planning/#choosing-another-provider-or-model">Choosing another provider or model</a>.  </li>
+</ul>
 
 
 
