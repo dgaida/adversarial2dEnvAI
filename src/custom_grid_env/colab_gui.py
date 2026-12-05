@@ -1,6 +1,7 @@
 """GUI for the CustomGrid environment in Google Colab."""
 
 import os
+import asyncio
 import time
 import threading
 import numpy as np
@@ -316,7 +317,7 @@ class ColabGUI:
             self.executing = True
             self.paused = False
             self.pause_button.description = "Pause"
-            self._run_execution()
+            asyncio.get_event_loop().create_task(self._run_execution())
             return
 
         if self.executing:
@@ -326,15 +327,15 @@ class ColabGUI:
         self.paused = False
         self.pause_button.description = "Pause"
 
-        # Synchronous execution to avoid Matplotlib threading issues
-        self._run_execution()
+        # Asynchronous execution to keep UI responsive
+        asyncio.get_event_loop().create_task(self._run_execution())
 
     def _on_pause_click(self, b):
         """Callback for the 'Pause' button."""
         self.paused = not self.paused
         self.pause_button.description = "Resume" if self.paused else "Pause"
 
-    def _run_execution(self):
+    async def _run_execution(self):
         """Runs the execution loop."""
         try:
             for i, target in enumerate(self.planned_targets):
@@ -343,7 +344,7 @@ class ColabGUI:
 
                 # Auto-train Q-learning if agent has no knowledge of the target
                 if isinstance(self.agent, QLearningAgent):
-                    self._train_q_learning(target)
+                    await self._train_q_learning(target)
 
                 # Use current agent for execution
                 self.interface.env.set_goal(target)
@@ -356,7 +357,7 @@ class ColabGUI:
                         return
 
                     while self.paused:
-                        time.sleep(0.1)
+                        await asyncio.sleep(0.1)
                         if not self.executing:
                             return
 
@@ -377,7 +378,9 @@ class ColabGUI:
 
                     # Perform one step using current agent settings
                     self._on_next_click(None)
-                    time.sleep(0.5)  # Delay for visualization in Colab
+                    await asyncio.sleep(0.5)  # Delay for visualization in Colab
+                    if not self.executing:
+                        return
 
                     if self.interface.is_terminated():
                         stats = self.interface.get_episode_stats()
@@ -438,10 +441,10 @@ class ColabGUI:
             else:
                 next_state = tuple(self.interface.env.agent_pos)
             self.agent.update(state, action, reward, next_state, done)
-
+            self.agent.update(state, action, reward, next_state, done)
         self._update_display()
 
-    def _train_q_learning(self, target: Tuple[int, int], episodes: int = 200):
+    async def _train_q_learning(self, target: Tuple[int, int], episodes: int = 200):
         """Trains the Q-Learning agent for a specific target."""
         if not isinstance(self.agent, QLearningAgent):
             return
@@ -480,6 +483,7 @@ class ColabGUI:
                     next_state = tuple(self.interface.env.agent_pos)
                     self.agent.update(state, action, reward, next_state, done)
                     state = next_state
+                    await asyncio.sleep(0)
 
                 progress.value = ep + 1
 
@@ -489,7 +493,7 @@ class ColabGUI:
 
             clear_output(wait=True)
             print(f"Training for target {target} complete!")
-            time.sleep(1)
+            await asyncio.sleep(1)
             self._update_display()
 
     def _on_reset_click(self, b):
@@ -910,7 +914,7 @@ class PFColabGUI(ColabGUI):
             )
         self._update_display()
 
-    def _run_execution(self):
+    async def _run_execution(self):
         """Runs the execution loop."""
         try:
             target = (self.goal_row_input.value, self.goal_col_input.value)
@@ -923,7 +927,7 @@ class PFColabGUI(ColabGUI):
                     return
 
                 while self.paused:
-                    time.sleep(0.1)
+                    await asyncio.sleep(0.1)
                     if not self.executing:
                         return
 
@@ -938,7 +942,9 @@ class PFColabGUI(ColabGUI):
                     break
 
                 self._on_next_click(None)
-                time.sleep(0.5)
+                await asyncio.sleep(0.5)
+                if not self.executing:
+                    return
 
                 if self.interface.is_terminated():
                     break
