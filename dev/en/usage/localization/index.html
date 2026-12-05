@@ -324,7 +324,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../tutorial/cnn/" class="md-tabs__link">
+        <a href="../../tutorial/value_iteration/" class="md-tabs__link">
           
   
   
@@ -661,6 +661,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorial/value_iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Value Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q-Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/adversarial_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorial/cnn/" class="md-nav__link">
         
   
@@ -717,34 +801,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/adversarial_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adversarial Search
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../tutorial/task_planning/" class="md-nav__link">
         
   
@@ -753,62 +809,6 @@
     
   
     Task Planning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorial/value_iteration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Value Iteration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorial/q_learning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Q-Learning
   
 
     
@@ -1845,7 +1845,7 @@
 - <strong>Usage</strong>: The probability assigned by the CNN to the class actually present in a particle's cell is used as the likelihood for that particle.  </p>
 <h2 id="sensor-fusion">Sensor Fusion<a class="headerlink" href="#sensor-fusion" title="Permanent link">&para;</a></h2>
 <p>When using both sensors (<code>sensor_mode='both'</code>), the filter combines the measurements by assuming they are conditionally independent given the state. The joint likelihood is the product of the individual likelihoods:</p>
-<p>$$p(z_{\text{color}}, z_{\text{cnn}} | s) = p(z_{\text{color}} | s) \cdot p(z_{\text{cnn}} | s)$$</p>
+<div class="arithmatex">\[p(z_{\text{color}}, z_{\text{cnn}} | s) = p(z_{\text{color}} | s) \cdot p(z_{\text{cnn}} | s)\]</div>
 <h2 id="assumptions">Assumptions<a class="headerlink" href="#assumptions" title="Permanent link">&para;</a></h2>
 <p>The Particle Filter makes the following assumptions about the environment:</p>
 <h3 id="map-assumption">Map Assumption<a class="headerlink" href="#map-assumption" title="Permanent link">&para;</a></h3>
@@ -1857,15 +1857,15 @@
 <h3 id="movement-uncertainty">Movement Uncertainty<a class="headerlink" href="#movement-uncertainty" title="Permanent link">&para;</a></h3>
 <p>The filter assumes a <strong>stochastic motion model</strong> matching the environment's slip probability. There are two types of slipping:</p>
 <ul>
-<li><strong>Perpendicular Slipping</strong>: The agent moves in a perpendicular direction with probability $P_{\text{slip}}$ (split equally between the two perpendicular directions).  </li>
-<li><strong>Longitudinal Slipping</strong>: The agent moves in the same direction but either stays in place (moves 0 steps) or moves twice (moves 2 steps), each with probability $P_{\text{slip}} / 2$.  </li>
-<li><strong>Intended Movement</strong>: The agent moves exactly one step in the intended direction with probability $1 - P_{\text{slip}}$.  </li>
+<li><strong>Perpendicular Slipping</strong>: The agent moves in a perpendicular direction with probability <span class="arithmatex">\(P_{\text{slip}}\)</span> (split equally between the two perpendicular directions).  </li>
+<li><strong>Longitudinal Slipping</strong>: The agent moves in the same direction but either stays in place (moves 0 steps) or moves twice (moves 2 steps), each with probability <span class="arithmatex">\(P_{\text{slip}} / 2\)</span>.  </li>
+<li><strong>Intended Movement</strong>: The agent moves exactly one step in the intended direction with probability <span class="arithmatex">\(1 - P_{\text{slip}}\)</span>.  </li>
 <li><strong>Walls</strong>: If a move would lead into a wall or out of bounds, the agent (and thus the particles) remains in the current cell.  </li>
 </ul>
 <h3 id="measurement-uncertainty">Measurement Uncertainty<a class="headerlink" href="#measurement-uncertainty" title="Permanent link">&para;</a></h3>
 <p>The filter assumes the following <strong>likelihood models</strong>:<br />
-- <strong>Color Sensor</strong>: $p(z_{\text{color}} | s) = 0.8$ if the measured color $z$ matches the map color at state $s$, and $0.1$ otherwise.<br />
-- <strong>CNN</strong>: $p(z_{\text{cnn}} | s) = \text{CNN_prob}(\text{class at } s)$. The filter assumes that the probability output by the CNN for the true class at a location is the likelihood of that location.  </p>
+- <strong>Color Sensor</strong>: <span class="arithmatex">\(p(z_{\text{color}} | s) = q\)</span> if the measured color <span class="arithmatex">\(z\)</span> matches the map color at state <span class="arithmatex">\(s\)</span>, and <span class="arithmatex">\((1 - q) / 2\)</span> otherwise. Here <span class="arithmatex">\(q\)</span> is the parameter <code>color_sensor_quality</code> (default 0.8, which makes the second value 0.1).<br />
+- <strong>CNN</strong>: <span class="arithmatex">\(p(z_{\text{cnn}} | s) = P_{\text{CNN}}(\text{class at } s)\)</span>. The filter assumes that the probability output by the CNN for the true class at a location is the likelihood of that location.  </p>
 
 
 
@@ -1927,6 +1927,10 @@
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

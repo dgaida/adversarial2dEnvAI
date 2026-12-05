@@ -174,7 +174,7 @@
       </a>
 </li>
 <li class="md-tabs__item">
-<a class="md-tabs__link" href="../../tutorial/cnn/">
+<a class="md-tabs__link" href="../../tutorial/value_iteration/">
           
   
   
@@ -339,6 +339,42 @@
           </label>
 <ul class="md-nav__list" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="../../tutorial/value_iteration/">
+<span class="md-ellipsis">
+    
+  
+    Value Iteration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../tutorial/q_learning/">
+<span class="md-ellipsis">
+    
+  
+    Q-Learning
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../tutorial/adversarial_search/">
+<span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../../tutorial/cnn/">
 <span class="md-ellipsis">
     
@@ -363,47 +399,11 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="../../tutorial/adversarial_search/">
-<span class="md-ellipsis">
-    
-  
-    Adversarial Search
-  
-
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
 <a class="md-nav__link" href="../../tutorial/task_planning/">
 <span class="md-ellipsis">
     
   
     Task Planning
-  
-
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../../tutorial/value_iteration/">
-<span class="md-ellipsis">
-    
-  
-    Value Iteration
-  
-
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../../tutorial/q_learning/">
-<span class="md-ellipsis">
-    
-  
-    Q-Learning
   
 
     
@@ -936,6 +936,7 @@
 <thead>
 <tr>
 <th>Action</th>
+<th>Constant</th>
 <th>Direction</th>
 <th>Effect</th>
 </tr>
@@ -943,30 +944,42 @@
 <tbody>
 <tr>
 <td>0</td>
+<td><code>Action.LEFT</code></td>
 <td>Left</td>
 <td>Column - 1</td>
 </tr>
 <tr>
 <td>1</td>
+<td><code>Action.DOWN</code></td>
 <td>Down</td>
 <td>Row + 1</td>
 </tr>
 <tr>
 <td>2</td>
+<td><code>Action.RIGHT</code></td>
 <td>Right</td>
 <td>Column + 1</td>
 </tr>
 <tr>
 <td>3</td>
+<td><code>Action.UP</code></td>
 <td>Up</td>
 <td>Row - 1</td>
 </tr>
 </tbody>
 </table>
+<p><code>Action</code> is an <code>IntEnum</code>, i.e. a number with a name. You can use the constants or the numbers, both are equivalent:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">custom_grid_env</span><span class="w"> </span><span class="kn">import</span> <span class="n">Action</span><span class="p">,</span> <span class="n">AgentInterface</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="n">interface</span> <span class="o">=</span> <span class="n">AgentInterface</span><span class="p">(</span><span class="n">render</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="n">obs</span> <span class="o">=</span> <span class="n">interface</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="n">obs</span><span class="p">,</span> <span class="n">reward</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">interface</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">Action</span><span class="o">.</span><span class="n">RIGHT</span><span class="p">)</span>  <span class="c1"># same as interface.step(2)</span>
+</code></pre></div>
+<p>An invalid action (e.g. <code>4</code>) raises a <code>ValueError</code>.</p>
 <h2 id="grid-boundaries">Grid Boundaries<a class="headerlink" href="#grid-boundaries" title="Permanent link">¶</a></h2>
 <p>The environment is <strong>non-cycling</strong>. This means there is no "wrap-around" effect; if an agent or ghost is at the edge of the grid and moves towards the boundary, it will remain in its current cell. The boundaries of the grid effectively act as permanent walls.</p>
 <h2 id="slip-probability">Slip Probability<a class="headerlink" href="#slip-probability" title="Permanent link">¶</a></h2>
-<p>The environment includes a stochastic slip mechanic for the agent. With a configured probability $P_{\text{slip}}$, the agent moves differently than intended:</p>
+<p>The environment includes a stochastic slip mechanic for the agent. With a configured probability <span class="arithmatex">\(P_{\text{slip}}\)</span>, the agent moves differently than intended:</p>
 <ul>
 <li><strong>Perpendicular Slipping</strong>: The agent moves in a perpendicular direction (equally distributed between the two perpendicular directions).  </li>
 <li><strong>Longitudinal Slipping</strong>: The agent moves in the same direction but either stays in place or moves twice as far.  </li>
@@ -1016,6 +1029,8 @@
 </div>
 <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.action.edit", "content.action.view", "content.tabs.link", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
 <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script src="../../../javascripts/mathjax.js"></script>
+<script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
 <script type="module">import mermaid from "https://unpkg.com/mermaid@10.4.0/dist/mermaid.esm.min.mjs";
 mermaid.initialize({});</script></body>
 </html>

@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://dgaida.github.io/adversarial2dEnvAI/dev/usage/environment/">
       
       
-        <link rel="prev" href="../../tutorial/q_learning/">
+        <link rel="prev" href="../../tutorial/task_planning/">
       
       
         <link rel="next" href="../gameplay/">
@@ -322,7 +322,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../tutorial/cnn/" class="md-tabs__link">
+        <a href="../../tutorial/value_iteration/" class="md-tabs__link">
           
   
   
@@ -659,6 +659,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorial/value_iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Value Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q-Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/adversarial_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorial/cnn/" class="md-nav__link">
         
   
@@ -715,34 +799,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/adversarial_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adversarial Search
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../tutorial/task_planning/" class="md-nav__link">
         
   
@@ -751,62 +807,6 @@
     
   
     Task Planning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorial/value_iteration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Value Iteration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorial/q_learning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Q-Learning
   
 
     
@@ -1757,7 +1757,7 @@
 - <strong>Vertikale Wände</strong> blockieren Links/Rechts-Bewegungen. <code>env.walls_vertical[r, c] = True</code> bedeutet: Wand <strong>rechts</strong> von Feld (r, c), also zwischen (r, c) und (r, c+1).<br />
 - Der Rand des Gitters wirkt immer wie eine Wand.  </p>
 <h3 id="wande-andern">Wände ändern<a class="headerlink" href="#wande-andern" title="Permanent link">&para;</a></h3>
-<p>Die Wände sind zwei boolesche NumPy-Arrays der Form <code>(4, 5)</code>. Sie können sie nach dem Erzeugen der Umgebung direkt ändern. <code>reset()</code> setzt sie nicht zurück:</p>
+<p>Die Wände sind zwei boolesche NumPy-Arrays der Form <code>(4, 5)</code>. Du kannst sie nach dem Erzeugen der Umgebung direkt ändern. <code>reset()</code> setzt sie nicht zurück:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">custom_grid_env.interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentInterface</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">interface</span> <span class="o">=</span> <span class="n">AgentInterface</span><span class="p">(</span><span class="n">render</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -1768,13 +1768,13 @@
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">obs</span> <span class="o">=</span> <span class="n">interface</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
 </code></pre></div>
-<p>Bewegung, Partikelfilter, Abstandsberechnung und Darstellung lesen die Wände bei jedem Aufruf neu aus und berücksichtigen Änderungen sofort. Ein <code>ValueIterationAgent</code> berechnet seine Werte dagegen nur neu, wenn sich das Ziel ändert: Erzeugen Sie ihn nach einer Wandänderung neu.</p>
+<p>Bewegung, Partikelfilter, Abstandsberechnung und Darstellung lesen die Wände bei jedem Aufruf neu aus und berücksichtigen Änderungen sofort. Ein <code>ValueIterationAgent</code> berechnet seine Werte dagegen nur neu, wenn sich das Ziel ändert: Erzeuge ihn nach einer Wandänderung neu.</p>
 <h2 id="aufgabenplanung-task-planning">Aufgabenplanung (Task Planning)<a class="headerlink" href="#aufgabenplanung-task-planning" title="Permanent link">&para;</a></h2>
 <p>Die Umgebung ist eng mit dem <code>TaskPlanner</code> verzahnt, um komplexe Missionen zu ermöglichen. Der <code>TaskPlanner</code> nutzt:<br />
 - <strong>Grid-Beschreibungen</strong>: Automatisch generierte Texte über den Zustand der Welt.<br />
 - <strong>LLM-Integration</strong>: Extraktion von Zielen aus natürlicher Sprache.<br />
 - <strong>Optimierung</strong>: TSP-Solver für effiziente Routen und Value Iteration für die Pfadfindung.  </p>
-<p>Weitere Details finden Sie im <a href="../../tutorial/task_planning/">Task Planning Tutorial</a>.</p>
+<p>Weitere Details findest du im <a href="../../tutorial/task_planning/">Task Planning Tutorial</a>.</p>
 
 
 
@@ -1836,6 +1836,10 @@
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

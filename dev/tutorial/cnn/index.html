@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://dgaida.github.io/adversarial2dEnvAI/dev/tutorial/cnn/">
       
       
-        <link rel="prev" href="../../installation/">
+        <link rel="prev" href="../adversarial_search/">
       
       
         <link rel="next" href="../particle_filter/">
@@ -324,7 +324,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
+        <a href="../value_iteration/" class="md-tabs__link">
           
   
   
@@ -659,6 +659,90 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../value_iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Value Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q-Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adversarial_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -910,34 +994,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../adversarial_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adversarial Search
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../task_planning/" class="md-nav__link">
         
   
@@ -946,62 +1002,6 @@
     
   
     Task Planning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../value_iteration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Value Iteration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../q_learning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Q-Learning
   
 
     
@@ -1862,7 +1862,7 @@
 2. <strong>Training</strong>: Das neuronale Netz lehren, Muster zu erkennen.<br />
 3. <strong>Integration</strong>: Nutzung des trainierten Modells in der Umgebung.  </p>
 <h3 id="interaktives-lernen">Interaktives Lernen<a class="headerlink" href="#interaktives-lernen" title="Permanent link">&para;</a></h3>
-<p>Sie können dieses Tutorial interaktiv mit Google Colab verfolgen:
+<p>Du kannst dieses Tutorial interaktiv mit Google Colab verfolgen:
 <a href="https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/CNN_Training.ipynb"><img alt="Open In Colab" src="../../assets/colab-badge.svg" /></a></p>
 <h2 id="1-datengenerierung">1. Datengenerierung<a class="headerlink" href="#1-datengenerierung" title="Permanent link">&para;</a></h2>
 <p>Bevor wir ein Modell trainieren können, benötigen wir Daten. Wir nutzen <code>src/custom_grid_env/cnn_tutorial/data_generation.py</code>, um prozedural Bilder mit einer Auflösung von 64x64 Pixeln zu erstellen.</p>
@@ -1872,7 +1872,7 @@
 <li><strong>Zufälligkeit</strong>: Wir fügen kleine zufällige Verschiebungen der Position des Hundes oder der Blume hinzu.  </li>
 <li><strong>Ausgabe</strong>: Die Bilder werden in den Verzeichnissen <code>data/dog/</code>, <code>data/flower/</code> und <code>data/background/</code> gespeichert. Die Klasse <code>background</code> enthält leere Felder sowie Felder mit Noten oder Text.  </li>
 </ul>
-<p>Um die Daten zu generieren, führen Sie folgenden Befehl aus:
+<p>Um die Daten zu generieren, führe folgenden Befehl aus:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>src/custom_grid_env/cnn_tutorial/data_generation.py
 </code></pre></div></p>
 <h2 id="2-training-des-neuronalen-netzes">2. Training des neuronalen Netzes<a class="headerlink" href="#2-training-des-neuronalen-netzes" title="Permanent link">&para;</a></h2>
@@ -1888,10 +1888,10 @@ Am Ende nutzen wir eine 'softmax'-Aktivierung, um Wahrscheinlichkeiten für jede
 <li><strong>Normalisierung</strong>: Wir teilen die Pixelwerte (0-255) durch 255, um sie auf den Bereich [0, 1] zu skalieren. Dies hilft dem neuronalen Netz, schneller zu lernen.  </li>
 <li><strong>Train/Validation Split</strong>: Wir behalten 20% der Daten zurück, um das Modell mit Bildern zu testen, die es während des Trainings nicht gesehen hat. Dies zeigt uns, ob das Modell "überfittet" (auswendig lernt) oder tatsächlich verallgemeinert.  </li>
 </ul>
-<p>Um das Training zu starten, führen Sie aus:
+<p>Um das Training zu starten, führe aus:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>src/custom_grid_env/cnn_tutorial/train.py
 </code></pre></div></p>
-<p>Das Skript speichert das trainierte Modell als <code>model.keras</code> im aktuellen Verzeichnis. Mit <code>--output &lt;pfad&gt;</code> wählen Sie einen anderen Speicherort.</p>
+<p>Das Skript speichert das trainierte Modell als <code>model.keras</code> im aktuellen Verzeichnis. Mit <code>--output &lt;pfad&gt;</code> wählst du einen anderen Speicherort.</p>
 <h2 id="3-bewertung-der-ergebnisse">3. Bewertung der Ergebnisse<a class="headerlink" href="#3-bewertung-der-ergebnisse" title="Permanent link">&para;</a></h2>
 <p>Nach dem Training speichert das Skript zwei Diagramme im Verzeichnis <code>results/</code>:<br />
 - <strong>training_metrics.png</strong>: Zeigt, wie sich Genauigkeit (Accuracy) und Fehlerwert (Loss) über die Zeit verändert haben. Idealerweise sollte die Genauigkeit steigen und der Fehler sinken.<br />
@@ -1903,18 +1903,18 @@ Am Ende nutzen wir eine 'softmax'-Aktivierung, um Wahrscheinlichkeiten für jede
 3. Das CNN liefert Wahrscheinlichkeiten für alle drei Klassen (<code>dog</code>, <code>flower</code>, <code>background</code>). Sie landen in <code>info["cnn_probs"]</code>, die wahrscheinlichste Klasse in <code>info["cnn_prediction"]</code>.<br />
 4. Der Partikelfilter nutzt die Wahrscheinlichkeiten als Messung (Sensormodus <code>cnn</code> oder <code>both</code>), und der Renderer zeigt die Vorhersage im Info-Panel an.  </p>
 <h3 id="eigenes-modell-verwenden">Eigenes Modell verwenden<a class="headerlink" href="#eigenes-modell-verwenden" title="Permanent link">&para;</a></h3>
-<p>Ohne weitere Angabe nutzt die Umgebung das vortrainierte Modell, das mit dem Paket ausgeliefert wird. Ihr selbst trainiertes Modell übergeben Sie mit <code>vision_model_path</code>:</p>
+<p>Ohne weitere Angabe nutzt die Umgebung das vortrainierte Modell, das mit dem Paket ausgeliefert wird. Dein selbst trainiertes Modell übergibst du mit <code>vision_model_path</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">custom_grid_env.interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentInterface</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">interface</span> <span class="o">=</span> <span class="n">AgentInterface</span><span class="p">(</span><span class="n">vision_model_path</span><span class="o">=</span><span class="s2">"model.keras"</span><span class="p">)</span>
 </code></pre></div>
-<p>Das Modell muss genau drei Ausgaben in der Reihenfolge <code>dog</code>, <code>flower</code>, <code>background</code> haben. Existiert die Datei nicht oder passt die Anzahl der Ausgaben nicht, bricht das <code>AgentInterface</code> mit einer Fehlermeldung ab, statt still ohne Ihr Modell weiterzulaufen.</p>
+<p>Das Modell muss genau drei Ausgaben in der Reihenfolge <code>dog</code>, <code>flower</code>, <code>background</code> haben. Existiert die Datei nicht oder passt die Anzahl der Ausgaben nicht, bricht das <code>AgentInterface</code> mit einer Fehlermeldung ab, statt still ohne dein Modell weiterzulaufen.</p>
 <hr />
 <h3 id="ubungen-fur-studierende">Übungen für Studierende:<a class="headerlink" href="#ubungen-fur-studierende" title="Permanent link">&para;</a></h3>
 <ol>
-<li><strong>Daten anpassen</strong>: Ändern Sie <code>line_spacing</code> in <code>data_generation.py</code> und beobachten Sie die Auswirkungen auf das Training.  </li>
+<li><strong>Daten anpassen</strong>: Ändere <code>line_spacing</code> in <code>data_generation.py</code> und beobachte die Auswirkungen auf das Training.  </li>
 <li><strong>Modell experimentieren</strong>: Füge eine weitere <code>Conv2D</code>-Schicht in <code>train.py</code> hinzu und vergleiche die Genauigkeit.  </li>
-<li><strong>Hyperparameter</strong>: Ändern Sie die Anzahl der <code>epochs</code> oder die <code>batch_size</code> und analysieren Sie die Trainingskurven.  </li>
+<li><strong>Hyperparameter</strong>: Ändere die Anzahl der <code>epochs</code> oder die <code>batch_size</code> und analysiere die Trainingskurven.  </li>
 </ol>
 
 
@@ -1977,6 +1977,10 @@ Am Ende nutzen wir eine 'softmax'-Aktivierung, um Wahrscheinlichkeiten für jede
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

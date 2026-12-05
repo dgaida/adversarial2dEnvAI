@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://dgaida.github.io/adversarial2dEnvAI/dev/en/tutorial/task_planning/">
       
       
-        <link rel="prev" href="../adversarial_search/">
+        <link rel="prev" href="../particle_filter/">
       
       
-        <link rel="next" href="../value_iteration/">
+        <link rel="next" href="../../usage/environment/">
       
       
         
@@ -326,7 +326,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../cnn/" class="md-tabs__link">
+        <a href="../value_iteration/" class="md-tabs__link">
           
   
   
@@ -664,6 +664,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../value_iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Value Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q-Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adversarial_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../cnn/" class="md-nav__link">
         
   
@@ -700,34 +784,6 @@
     
   
     Particle Filter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../adversarial_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adversarial Search
   
 
     
@@ -812,6 +868,17 @@
     <span class="md-ellipsis">
       
         Workflow Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setting-up-the-api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setting up the API Key
       
     </span>
   </a>
@@ -939,62 +1006,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../value_iteration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Value Iteration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../q_learning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Q-Learning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1672,6 +1683,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#setting-up-the-api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setting up the API Key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-target-identification-with-llms" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1828,6 +1850,14 @@
 1. <strong>Target Identification</strong>  : An LLM (Large Language Model) extracts coordinates from a natural language description.<br />
 2. <strong>Sequence Optimization</strong>  : A TSP (Traveling Salesperson Problem) solver determines the shortest route to visit all targets.<br />
 3. <strong>Path Planning</strong>  : Value Iteration calculates the optimal moves to reach each target sequentially.  </p>
+<h2 id="setting-up-the-api-key">Setting up the API Key<a class="headerlink" href="#setting-up-the-api-key" title="Permanent link">&para;</a></h2>
+<p>For target identification, the <code>TaskPlanner</code> needs an API key, by default for Groq (with a free tier). How to create a key is described in the <a href="https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#groq-api-key-erstellen">llm_client guide</a>. You can store it in three ways:  </p>
+<ul>
+<li><strong>Google Colab</strong>: as a secret named <code>GROQ_API_KEY</code> (key icon in the left sidebar, allow notebook access).  </li>
+<li><strong>File <code>secrets.env</code></strong> in the folder Python runs in (for Jupyter, the notebook's folder), with the line <code>GROQ_API_KEY=your_key</code>. The file is listed in <code>.gitignore</code> so that the key does not end up in Git by accident.  </li>
+<li><strong>Environment variable</strong> <code>GROQ_API_KEY</code>, e.g. <code>export GROQ_API_KEY=your_key</code> (Linux/macOS) or <code>$env:GROQ_API_KEY="your_key"</code> (PowerShell).  </li>
+</ul>
+<p>Without a key, only target identification from text fails; the TSP solver and Value Iteration do not need a key.</p>
 <h2 id="1-target-identification-with-llms">1. Target Identification with LLMs<a class="headerlink" href="#1-target-identification-with-llms" title="Permanent link">&para;</a></h2>
 <p>The <code>TaskPlanner</code> class uses an LLM (defaulting via Groq) to interpret user instructions such as <em>"Visit the dog first, then the flowers"</em>.</p>
 <h3 id="grid-description">Grid Description<a class="headerlink" href="#grid-description" title="Permanent link">&para;</a></h3>
@@ -1926,6 +1956,10 @@
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

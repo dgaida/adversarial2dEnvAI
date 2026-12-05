@@ -322,7 +322,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../tutorial/cnn/" class="md-tabs__link">
+        <a href="../../tutorial/value_iteration/" class="md-tabs__link">
           
   
   
@@ -659,6 +659,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorial/value_iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Value Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q-Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/adversarial_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorial/cnn/" class="md-nav__link">
         
   
@@ -715,34 +799,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/adversarial_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adversarial Search
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../tutorial/task_planning/" class="md-nav__link">
         
   
@@ -751,62 +807,6 @@
     
   
     Task Planning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorial/value_iteration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Value Iteration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorial/q_learning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Q-Learning
   
 
     
@@ -1843,7 +1843,7 @@
 - <strong>Verwendung</strong>: Die vom CNN zugewiesene Wahrscheinlichkeit für die Klasse, die sich tatsächlich in der Zelle eines Partikels befindet, wird als Likelihood für dieses Partikel verwendet.  </p>
 <h2 id="sensor-fusion">Sensor-Fusion<a class="headerlink" href="#sensor-fusion" title="Permanent link">&para;</a></h2>
 <p>Bei Verwendung beider Sensoren (<code>sensor_mode='both'</code>) kombiniert der Filter die Messungen unter der Annahme, dass sie bei gegebenem Zustand bedingt unabhängig sind. Die Verbundwahrscheinlichkeit (Joint Likelihood) ist das Produkt der einzelnen Likelihoods:</p>
-<p>$$p(z_{\text{color}}, z_{\text{cnn}} | s) = p(z_{\text{color}} | s) \cdot p(z_{\text{cnn}} | s)$$</p>
+<div class="arithmatex">\[p(z_{\text{color}}, z_{\text{cnn}} | s) = p(z_{\text{color}} | s) \cdot p(z_{\text{cnn}} | s)\]</div>
 <h2 id="annahmen">Annahmen<a class="headerlink" href="#annahmen" title="Permanent link">&para;</a></h2>
 <p>Der Partikelfilter trifft folgende Annahmen über die Umgebung:</p>
 <h3 id="kartenannahme-map-assumption">Kartenannahme (Map Assumption)<a class="headerlink" href="#kartenannahme-map-assumption" title="Permanent link">&para;</a></h3>
@@ -1855,15 +1855,15 @@
 <h3 id="bewegungsunsicherheit-movement-uncertainty">Bewegungsunsicherheit (Movement Uncertainty)<a class="headerlink" href="#bewegungsunsicherheit-movement-uncertainty" title="Permanent link">&para;</a></h3>
 <p>Der Filter geht von einem <strong>stochastischen Bewegungsmodell</strong> aus, das der Rutschwahrscheinlichkeit der Umgebung entspricht. Es gibt zwei Arten des Rutschens:</p>
 <ul>
-<li><strong>Senkrechtes Rutschen (Perpendicular Slipping)</strong>: Der Agent bewegt sich mit einer Wahrscheinlichkeit von $P_{\text{slip}}$ in eine senkrechte Richtung (gleichmäßig auf die beiden senkrechten Richtungen verteilt).  </li>
-<li><strong>Längsrutschen (Longitudinal Slipping)</strong>: Der Agent bewegt sich in die gleiche Richtung, bleibt aber entweder stehen (0 Schritte) oder bewegt sich doppelt so weit (2 Schritte), jeweils mit einer Wahrscheinlichkeit von $P_{\text{slip}} / 2$.  </li>
-<li><strong>Beabsichtigte Bewegung</strong>: Der Agent bewegt sich mit einer Wahrscheinlichkeit von $1 - P_{\text{slip}}$ genau einen Schritt in die beabsichtigte Richtung.  </li>
+<li><strong>Senkrechtes Rutschen (Perpendicular Slipping)</strong>: Der Agent bewegt sich mit einer Wahrscheinlichkeit von <span class="arithmatex">\(P_{\text{slip}}\)</span> in eine senkrechte Richtung (gleichmäßig auf die beiden senkrechten Richtungen verteilt).  </li>
+<li><strong>Längsrutschen (Longitudinal Slipping)</strong>: Der Agent bewegt sich in die gleiche Richtung, bleibt aber entweder stehen (0 Schritte) oder bewegt sich doppelt so weit (2 Schritte), jeweils mit einer Wahrscheinlichkeit von <span class="arithmatex">\(P_{\text{slip}} / 2\)</span>.  </li>
+<li><strong>Beabsichtigte Bewegung</strong>: Der Agent bewegt sich mit einer Wahrscheinlichkeit von <span class="arithmatex">\(1 - P_{\text{slip}}\)</span> genau einen Schritt in die beabsichtigte Richtung.  </li>
 <li><strong>Wände</strong>: Wenn eine Bewegung gegen eine Wand oder aus dem Gitter heraus führen würde, bleibt der Agent (und damit auch die Partikel) in der aktuellen Zelle.  </li>
 </ul>
 <h3 id="messunsicherheit-measurement-uncertainty">Messunsicherheit (Measurement Uncertainty)<a class="headerlink" href="#messunsicherheit-measurement-uncertainty" title="Permanent link">&para;</a></h3>
 <p>Der Filter verwendet folgende <strong>Likelihood-Modelle</strong>:<br />
-- <strong>Farbsensor</strong>: $p(z_{\text{color}} | s) = \text{color_sensor_quality}$, wenn die gemessene Farbe $z$ mit der Kartenfarbe am Zustand $s$ übereinstimmt, andernfalls $(1 - \text{color_sensor_quality}) / 2$.<br />
-- <strong>CNN</strong>: $p(z_{\text{cnn}} | s) = \text{CNN_prob}(\text{Klasse an Stelle } s)$. Der Filter nimmt an, dass die vom CNN ausgegebene Wahrscheinlichkeit für die wahre Klasse an einem Ort die Likelihood dieses Ortes ist.  </p>
+- <strong>Farbsensor</strong>: <span class="arithmatex">\(p(z_{\text{color}} | s) = q\)</span>, wenn die gemessene Farbe <span class="arithmatex">\(z\)</span> mit der Kartenfarbe am Zustand <span class="arithmatex">\(s\)</span> übereinstimmt, andernfalls <span class="arithmatex">\((1 - q) / 2\)</span>. Dabei ist <span class="arithmatex">\(q\)</span> der Parameter <code>color_sensor_quality</code> (Standard 0.8, der zweite Wert ist dann 0.1).<br />
+- <strong>CNN</strong>: <span class="arithmatex">\(p(z_{\text{cnn}} | s) = P_{\text{CNN}}(\text{Klasse an Stelle } s)\)</span>. Der Filter nimmt an, dass die vom CNN ausgegebene Wahrscheinlichkeit für die wahre Klasse an einem Ort die Likelihood dieses Ortes ist.  </p>
 
 
 
@@ -1925,6 +1925,10 @@
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

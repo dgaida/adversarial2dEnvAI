@@ -322,7 +322,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../tutorial/cnn/" class="md-tabs__link">
+        <a href="../tutorial/value_iteration/" class="md-tabs__link">
           
   
   
@@ -659,6 +659,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorial/value_iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Value Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q-Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/adversarial_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorial/cnn/" class="md-nav__link">
         
   
@@ -715,34 +799,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial/adversarial_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adversarial Search
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../tutorial/task_planning/" class="md-nav__link">
         
   
@@ -751,62 +807,6 @@
     
   
     Task Planning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../tutorial/value_iteration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Value Iteration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../tutorial/q_learning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Q-Learning
   
 
     
@@ -1478,10 +1478,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pygame-fenster-offnet-sich-nicht" class="md-nav__link">
+  <a href="#viele-meldungen-von-tensorflow-beim-start" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pygame Fenster öffnet sich nicht
+        Viele Meldungen von TensorFlow beim Start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#der-start-dauert-einige-sekunden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Der Start dauert einige Sekunden
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kein-pygame-fenster-colab-wsl-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kein Pygame-Fenster (Colab, WSL, Server)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#task-planning-llmclient-not-initialized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task Planning: „LLMClient not initialized“
       
     </span>
   </a>
@@ -1561,10 +1594,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pygame-fenster-offnet-sich-nicht" class="md-nav__link">
+  <a href="#viele-meldungen-von-tensorflow-beim-start" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Pygame Fenster öffnet sich nicht
+        Viele Meldungen von TensorFlow beim Start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#der-start-dauert-einige-sekunden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Der Start dauert einige Sekunden
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kein-pygame-fenster-colab-wsl-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kein Pygame-Fenster (Colab, WSL, Server)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#task-planning-llmclient-not-initialized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task Planning: „LLMClient not initialized“
       
     </span>
   </a>
@@ -1614,8 +1680,29 @@
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
 </code></pre></div>
 <p>Mit Anaconda: <code>conda env create -f environment.yml</code> legt automatisch eine Umgebung mit Python 3.12 an.</p>
-<h2 id="pygame-fenster-offnet-sich-nicht">Pygame Fenster öffnet sich nicht<a class="headerlink" href="#pygame-fenster-offnet-sich-nicht" title="Permanent link">&para;</a></h2>
-<p>Stelle sicher, dass <code>render=True</code> im <code>AgentInterface</code> gesetzt ist und Pygame korrekt installiert wurde.</p>
+<h2 id="viele-meldungen-von-tensorflow-beim-start">Viele Meldungen von TensorFlow beim Start<a class="headerlink" href="#viele-meldungen-von-tensorflow-beim-start" title="Permanent link">&para;</a></h2>
+<p>Beim Import erscheinen Zeilen wie <code>oneDNN custom operations are on</code>, <code>This TensorFlow binary is optimized to use available CPU instructions</code> oder <code>Could not load dynamic library 'libcudart.so.12'</code>. Das sind Hinweise, keine Fehler: TensorFlow sucht eine Grafikkarte, findet keine und rechnet auf der CPU. Das CNN funktioniert trotzdem.</p>
+<p>Ausblenden kannst du sie mit zwei Umgebungsvariablen, die <strong>vor</strong> dem ersten Import gesetzt sein müssen:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"TF_CPP_MIN_LOG_LEVEL"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"3"</span>  <span class="c1"># nur noch echte Fehler anzeigen</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"TF_ENABLE_ONEDNN_OPTS"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"0"</span>  <span class="c1"># oneDNN abschalten, samt Hinweis</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">custom_grid_env.interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentInterface</span>
+</code></pre></div>
+<p>Im Notebook wirkt das nur, solange TensorFlow noch nicht geladen ist. Starte sonst den Kernel neu und führe diese Zelle zuerst aus.</p>
+<h2 id="der-start-dauert-einige-sekunden">Der Start dauert einige Sekunden<a class="headerlink" href="#der-start-dauert-einige-sekunden" title="Permanent link">&para;</a></h2>
+<p><code>import custom_grid_env</code> lädt TensorFlow für das CNN und dauert deshalb einige Sekunden. Jedes neue <code>AgentInterface</code> lädt außerdem das CNN-Modell. Das ist normal.</p>
+<p>Erzeuge das <code>AgentInterface</code> deshalb einmal und starte neue Episoden mit <code>reset()</code>, statt für jede Episode ein neues Interface anzulegen.</p>
+<h2 id="kein-pygame-fenster-colab-wsl-server">Kein Pygame-Fenster (Colab, WSL, Server)<a class="headerlink" href="#kein-pygame-fenster-colab-wsl-server" title="Permanent link">&para;</a></h2>
+<p>Ein Fenster erscheint nur, wenn <code>render=True</code> gesetzt ist (Standard) und der Rechner eine grafische Oberfläche hat.</p>
+<ul>
+<li><strong>Google Colab, SSH oder Server</strong>: Dort gibt es keinen Bildschirm. pygame zeichnet dann unsichtbar. Das aktuelle Bild bekommst du mit <code>frame = interface.env.render()</code> als NumPy-Array und zeigst es mit <code>plt.imshow(frame)</code> an, so wie in den Notebooks.  </li>
+<li><strong>WSL</strong>: Fenster erscheinen nur mit WSLg, das in aktuellen WSL-Versionen enthalten ist. Aktualisiere WSL gegebenenfalls in Windows mit <code>wsl --update</code>.  </li>
+<li><strong>Fehler <code>No available video device</code></strong> (ältere pygame-Versionen): Setze vor dem Erzeugen des <code>AgentInterface</code> <code>os.environ["SDL_VIDEODRIVER"] = "dummy"</code>. Dann wird ohne Fenster gezeichnet und <code>interface.env.render()</code> liefert weiterhin das Bild.  </li>
+</ul>
+<h2 id="task-planning-llmclient-not-initialized">Task Planning: „LLMClient not initialized“<a class="headerlink" href="#task-planning-llmclient-not-initialized" title="Permanent link">&para;</a></h2>
+<p>Die Meldungen <code>GROQ_API_KEY not found for groq provider</code> und <code>LLMClient not initialized</code> bedeuten, dass kein API-Key für das Sprachmodell gefunden wurde. Wie du einen Key anlegst und hinterlegst, steht im <a href="../tutorial/task_planning/#api-key-einrichten">Task-Planning-Tutorial</a>.</p>
 
 
 
@@ -1677,6 +1764,10 @@
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

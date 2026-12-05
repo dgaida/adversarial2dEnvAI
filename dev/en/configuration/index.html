@@ -324,7 +324,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../tutorial/cnn/" class="md-tabs__link">
+        <a href="../tutorial/value_iteration/" class="md-tabs__link">
           
   
   
@@ -661,6 +661,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../tutorial/value_iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Value Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q-Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/adversarial_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tutorial/cnn/" class="md-nav__link">
         
   
@@ -717,34 +801,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial/adversarial_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adversarial Search
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../tutorial/task_planning/" class="md-nav__link">
         
   
@@ -753,62 +809,6 @@
     
   
     Task Planning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../tutorial/value_iteration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Value Iteration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../tutorial/q_learning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Q-Learning
   
 
     
@@ -1262,6 +1262,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#reproducible-runs-seed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducible Runs (Seed)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1573,6 +1584,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#reproducible-runs-seed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproducible Runs (Seed)
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1681,6 +1703,24 @@
 <td>Whether to show particles in the renderer.</td>
 </tr>
 <tr>
+<td><code>color_sensor_quality</code></td>
+<td>float</td>
+<td><code>0.8</code></td>
+<td>Probability that the color sensor measures the correct color (see <a href="../usage/localization/">Localization</a>).</td>
+</tr>
+<tr>
+<td><code>deterministic</code></td>
+<td>bool</td>
+<td><code>False</code></td>
+<td>Turns slipping off: the agent always moves as intended. The particle filter and <code>ExpectimaxAgent</code> still use <code>slip_probability</code>; set it to <code>0.0</code> for a matching model.</td>
+</tr>
+<tr>
+<td><code>use_ghost</code></td>
+<td>bool</td>
+<td><code>True</code></td>
+<td>Whether the ghost takes part. With <code>False</code>, only the agent moves and cannot be caught.</td>
+</tr>
+<tr>
 <td><code>vision_model_path</code></td>
 <td>str</td>
 <td><code>None</code></td>
@@ -1700,6 +1740,27 @@
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">pf_num_particles</span><span class="o">=</span><span class="mi">500</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
 </code></pre></div>
+<h2 id="reproducible-runs-seed">Reproducible Runs (Seed)<a class="headerlink" href="#reproducible-runs-seed" title="Permanent link">&para;</a></h2>
+<p>With a seed in <code>reset()</code>, an experiment runs the same way every time. This helps to compare results or to reproduce a bug:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">interface</span> <span class="o">=</span> <span class="n">AgentInterface</span><span class="p">(</span><span class="n">render</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">obs</span> <span class="o">=</span> <span class="n">interface</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+</code></pre></div>
+<p>The seed controls:  </p>
+<ul>
+<li>slipping and the color sensor of the environment,  </li>
+<li>the particle filter (initial particles, motion model, resampling),  </li>
+<li><code>action_space.sample()</code>, which <code>RandomPlayerAgent</code> and <code>RandomGhostAgent</code> use.  </li>
+</ul>
+<p>Later <code>reset()</code> calls without a seed continue the random sequences. Training over many episodes is therefore reproducible if only the first <code>reset()</code> gets a seed.</p>
+<p>The <code>QLearningAgent</code> has its own random generator for exploration. You set it with <code>seed</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">custom_grid_env.agents.q_learning_agent</span><span class="w"> </span><span class="kn">import</span> <span class="n">QLearningAgent</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">agent</span> <span class="o">=</span> <span class="n">QLearningAgent</span><span class="p">(</span><span class="n">interface</span><span class="o">.</span><span class="n">get_action_space</span><span class="p">(),</span> <span class="n">env</span><span class="o">=</span><span class="n">interface</span><span class="o">.</span><span class="n">env</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The environment, the particle filter and the agents do not use NumPy's global random state. <code>np.random.seed()</code> therefore has no effect on them; use the seeds above.</p>
+</div>
 
 
 
@@ -1761,6 +1822,10 @@
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

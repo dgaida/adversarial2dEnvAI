@@ -324,7 +324,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../tutorial/cnn/" class="md-tabs__link">
+        <a href="../../tutorial/value_iteration/" class="md-tabs__link">
           
   
   
@@ -661,6 +661,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../../tutorial/value_iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Value Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q-Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/adversarial_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../tutorial/cnn/" class="md-nav__link">
         
   
@@ -717,34 +801,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tutorial/adversarial_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adversarial Search
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../tutorial/task_planning/" class="md-nav__link">
         
   
@@ -753,62 +809,6 @@
     
   
     Task Planning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorial/value_iteration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Value Iteration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorial/q_learning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Q-Learning
   
 
     
@@ -1633,12 +1633,19 @@
 
 <h1 id="observations">Observations<a class="headerlink" href="#observations" title="Permanent link">&para;</a></h1>
 <h2 id="structure">Structure<a class="headerlink" href="#structure" title="Permanent link">&para;</a></h2>
-<p>The observation is a nested dictionary:</p>
-<ul>
-<li><code>current_cell</code>: Info about the current cell (colour, items, goal status, text).  </li>
-<li><code>neighbors</code>: Accessibility and colour of the 4 neighboring cells.  </li>
-<li><code>ghost_relative_pos</code>: Relative position of the ghost to the agent <code>[row_diff, col_diff]</code>.  </li>
-</ul>
+<p>The observation returned by <code>reset()</code> and <code>step()</code> is a nested dictionary. On the start cell it looks like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="s2">"current_cell"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"colour"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"has_item"</span><span class="p">:</span> <span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="s2">"is_goal"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Start"</span><span class="p">},</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="s2">"neighbors"</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        <span class="s2">"up"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"accessible"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"colour"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="s2">"right"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"accessible"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"colour"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="s2">"down"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"accessible"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"colour"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="s2">"left"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"accessible"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"colour"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="p">},</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">"ghost_relative_pos"</span><span class="p">:</span> <span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s2">"ghost_distance"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">}</span>
+</code></pre></div>
 <h2 id="details">Details<a class="headerlink" href="#details" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1650,30 +1657,66 @@
 </thead>
 <tbody>
 <tr>
-<td><code>colour</code></td>
+<td><code>current_cell["colour"]</code></td>
 <td>int</td>
-<td>0=white, 1=red, 2=green</td>
+<td>Ground color of the cell: 0=white, 1=red, 2=green</td>
 </tr>
 <tr>
-<td><code>is_goal</code></td>
-<td>int</td>
-<td>1 if goal cell, else 0</td>
+<td><code>current_cell["has_item"]</code></td>
+<td>array of 3 values (0/1)</td>
+<td>Items on the cell in the order <code>[dog, flower, notes]</code>. "flower" also covers two flowers, "notes" one or two notes.</td>
 </tr>
 <tr>
-<td><code>accessible</code></td>
+<td><code>current_cell["is_goal"]</code></td>
 <td>int</td>
-<td>1 if traversable, 0 if blocked by wall or boundary</td>
+<td>1 if the cell is a goal, else 0</td>
+</tr>
+<tr>
+<td><code>current_cell["text"]</code></td>
+<td>str</td>
+<td>Label of the cell: <code>"Start"</code>, <code>"Ziel"</code>, <code>"Stopp"</code> or empty</td>
+</tr>
+<tr>
+<td><code>neighbors[direction]["accessible"]</code></td>
+<td>int</td>
+<td>1 if the neighboring cell can be entered, 0 if a wall or the boundary is in the way. Directions: <code>"up"</code>, <code>"right"</code>, <code>"down"</code>, <code>"left"</code></td>
+</tr>
+<tr>
+<td><code>neighbors[direction]["colour"]</code></td>
+<td>int</td>
+<td>Ground color of the neighboring cell (0 outside the grid)</td>
+</tr>
+<tr>
+<td><code>ghost_relative_pos</code></td>
+<td>array <code>[row, col]</code></td>
+<td>Position of the ghost minus position of the agent. <code>[1, 0]</code> means: the ghost is one cell below the agent.</td>
+</tr>
+<tr>
+<td><code>ghost_distance</code></td>
+<td>int</td>
+<td>Length of the shortest path to the ghost in steps, taking walls into account</td>
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title"><code>colour</code> and <code>color</code></p>
+<p>The observation and the grid use the British spelling <code>colour</code> (e.g. <code>obs["current_cell"]["colour"]</code>, <code>env.grid[r, c]["colour"]</code>). The color sensor uses the American spelling <code>color</code> (<code>color_sensor_quality</code>, <code>info["color_measurement"]</code>). Both mean the same; the names are kept for compatibility.</p>
+</div>
 <h2 id="info-dictionary">Info Dictionary<a class="headerlink" href="#info-dictionary" title="Permanent link">&para;</a></h2>
-<p>In addition to the observations, the environment returns an <code>info</code> dictionary that may contain the following additional information:</p>
+<p>In addition, <code>interface.step()</code> returns an <code>info</code> dictionary as its fourth value (after <code>reset()</code> it is available as <code>interface.last_info</code>). It can contain the following entries:</p>
 <ul>
+<li><code>current_turn</code>: Who moves next (<code>"agent"</code> or <code>"ghost"</code>). As long as the episode continues, this is always <code>"agent"</code> after <code>interface.step()</code>, because the ghost moves automatically there.  </li>
+<li><code>mover</code>: Who moved last (<code>"agent"</code> or <code>"ghost"</code>).  </li>
+<li><code>ghost_distance</code>: As in the observation.  </li>
+<li><code>intended_action</code>: The action intended by the agent as text (<code>"left"</code>, <code>"down"</code>, <code>"right"</code> or <code>"up"</code>).  </li>
+<li><code>actual_action</code>: The movement actually performed. It differs when slipping, e.g. <code>"stay"</code> (did not move), <code>"down, down"</code> (two steps) or a sideways direction.  </li>
+<li><code>slipped</code>: <code>True</code> if the agent slipped in this step.  </li>
+<li><code>color_measurement</code>: A noisy measurement of the ground color (0=white, 1=red, 2=green). It is correct with probability <code>color_sensor_quality</code> (default 0.8).  </li>
 <li><code>cnn_prediction</code>: A tuple <code>(class_name, probability)</code> with the CNN's prediction for the current cell (<code>dog</code>, <code>flower</code>, or <code>background</code>). It is computed in <strong>every step</strong>, also on cells without an item, but <strong>only if the particle filter is active</strong> (<code>use_particle_filter=True</code>, the default) and a model is loaded.  </li>
 <li><code>cnn_probs</code>: The probabilities of all three classes in the order <code>[dog, flower, background]</code> (same conditions as <code>cnn_prediction</code>).  </li>
-<li><code>color_measurement</code>: A noisy measurement of the ground color (0=white, 1=red, 2=green). The sensor is 80% accurate.  </li>
-<li><code>intended_action</code>: The action intended by the agent.  </li>
-<li><code>actual_action</code>: The action actually performed (may differ if slipping occurs).  </li>
+<li><code>estimated_pos</code>: The particle filter's estimate (only with <code>use_particle_filter=True</code>): <code>cell_pos</code> is the most likely cell <code>[row, col]</code>, <code>float_pos</code> the weighted mean of all particles.  </li>
+<li><code>particles</code> and <code>show_particles</code>: The particle positions for drawing (only with <code>render=True</code> and <code>show_particles=True</code>).  </li>
+<li><code>reached_goal</code> and <code>caught_by_ghost</code>: <code>True</code> if the episode ends because of it. These keys only exist in that case.  </li>
 </ul>
 
 
@@ -1736,6 +1779,10 @@
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

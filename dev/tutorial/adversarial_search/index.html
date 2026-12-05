@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://dgaida.github.io/adversarial2dEnvAI/dev/tutorial/adversarial_search/">
       
       
-        <link rel="prev" href="../particle_filter/">
+        <link rel="prev" href="../q_learning/">
       
       
-        <link rel="next" href="../task_planning/">
+        <link rel="next" href="../cnn/">
       
       
         
@@ -324,7 +324,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../cnn/" class="md-tabs__link">
+        <a href="../value_iteration/" class="md-tabs__link">
           
   
   
@@ -662,14 +662,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../cnn/" class="md-nav__link">
+      <a href="../value_iteration/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    CNN Training
+    Value Iteration
   
 
     
@@ -690,14 +690,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../particle_filter/" class="md-nav__link">
+      <a href="../q_learning/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Particle Filter
+    Q-Learning
   
 
     
@@ -949,6 +949,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../cnn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CNN Training
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../particle_filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../task_planning/" class="md-nav__link">
         
   
@@ -957,62 +1013,6 @@
     
   
     Task Planning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../value_iteration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Value Iteration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../q_learning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Q-Learning
   
 
     
@@ -1940,15 +1940,15 @@
 - <strong>Distanz zum Ziel</strong>: Bestraft große Distanzen.<br />
 - <strong>Distanz zum Geist</strong>: Belohnt Sicherheitsabstände.  </p>
 <h3 id="interaktives-ausprobieren">Interaktives Ausprobieren<a class="headerlink" href="#interaktives-ausprobieren" title="Permanent link">&para;</a></h3>
-<p>Nutzen Sie das <code>Colab_GUI_Demo</code> Notebook, um die Agenten live zu vergleichen:
+<p>Nutze das <code>Colab_GUI_Demo</code> Notebook, um die Agenten live zu vergleichen:
 <a href="https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Colab_GUI_Demo.ipynb"><img alt="Open In Colab" src="../../assets/colab-badge.svg" /></a></p>
-<p>Erkunden Sie die Auswirkungen von Lokalisierungsunsicherheit auf die adversarielle Suche mit dem spezialisierten Notebook:
+<p>Erkunde die Auswirkungen von Lokalisierungsunsicherheit auf die adversarielle Suche mit dem spezialisierten Notebook:
 <a href="https://colab.research.google.com/github/dgaida/adversarial2dEnvAI/blob/master/notebooks/Adversarial_Search_Demo.ipynb"><img alt="Open In Colab" src="../../assets/colab-badge.svg" /></a></p>
 <h3 id="ubungen-fur-studierende">Übungen für Studierende:<a class="headerlink" href="#ubungen-fur-studierende" title="Permanent link">&para;</a></h3>
 <ol>
-<li><strong>Vergleich</strong>: Stellen Sie die Suchtiefe auf 3 und vergleichen Sie das Überlebensvermögen von Minimax und Expectimax gegen einen <code>ChaseGhostAgent</code>.  </li>
-<li><strong>Geist-Verhalten</strong>: Ändern Sie das Verhalten des Geistes auf <code>Minimax</code>. Welcher Agent (Minimax vs. Expectimax) schneidet nun besser ab?  </li>
-<li><strong>Sichtbarkeit</strong>: Aktivieren Sie "Estimated State" in der GUI. Wie beeinflusst die Unsicherheit der Lokalisierung (Partikelfilter) die Qualität der Spielzüge der adversarialen Agenten?  </li>
+<li><strong>Vergleich</strong>: Stelle die Suchtiefe auf 3 und vergleiche das Überlebensvermögen von Minimax und Expectimax gegen einen <code>ChaseGhostAgent</code>.  </li>
+<li><strong>Geist-Verhalten</strong>: Ändere das Verhalten des Geistes auf <code>Minimax</code>. Welcher Agent (Minimax vs. Expectimax) schneidet nun besser ab?  </li>
+<li><strong>Sichtbarkeit</strong>: Aktiviere "Estimated State" in der GUI. Wie beeinflusst die Unsicherheit der Lokalisierung (Partikelfilter) die Qualität der Spielzüge der adversarialen Agenten?  </li>
 </ol>
 
 
@@ -2011,6 +2011,10 @@
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

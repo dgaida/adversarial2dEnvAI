@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://dgaida.github.io/adversarial2dEnvAI/dev/en/tutorial/value_iteration/">
       
       
-        <link rel="prev" href="../task_planning/">
+        <link rel="prev" href="../../installation/">
       
       
         <link rel="next" href="../q_learning/">
@@ -326,7 +326,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../cnn/" class="md-tabs__link">
+        <a href="./" class="md-tabs__link">
           
   
   
@@ -661,118 +661,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../cnn/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CNN Training
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../particle_filter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Particle Filter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../adversarial_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adversarial Search
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../task_planning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Task Planning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -909,6 +797,118 @@
     
   
     Q-Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adversarial_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cnn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CNN Training
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../particle_filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../task_planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Task Planning
   
 
     
@@ -1666,19 +1666,19 @@
 
 
 <h1 id="value-iteration-tutorial">Value Iteration Tutorial<a class="headerlink" href="#value-iteration-tutorial" title="Permanent link">&para;</a></h1>
-<p>Value Iteration is a classic dynamic programming algorithm used to find the optimal value function ^*$. In this project, we use it for precise path planning.</p>
+<p>Value Iteration is a classic dynamic programming algorithm used to find the optimal value function <span class="arithmatex">\(v^*\)</span>. In this project, we use it for precise path planning.</p>
 <h2 id="concept">Concept<a class="headerlink" href="#concept" title="Permanent link">&para;</a></h2>
 <p>In Value Iteration, we iteratively calculate the value of each state (cell) based on the rewards of neighboring states and their own values.</p>
 <p>The Bellman equation is at its core:
-$$V(s) \leftarrow \max_a \sum_{s', r} p(s', r | s, a) [r + \gamma V(s')]$$</p>
+$<span class="arithmatex">\(V(s) \leftarrow \max_a \sum_{s', r} p(s', r | s, a) [r + \gamma V(s')]\)</span>$</p>
 <p>In our grid, this means:<br />
 - <strong>Goal</strong>: High positive value (100).<br />
 - <strong>Normal Step</strong>: Small negative value (-1).<br />
 - <strong>Obstacles/Walls</strong>: Prevent movement (state value remains low).  </p>
 <h3 id="simplifications-in-the-implementation">Simplifications in the Implementation<a class="headerlink" href="#simplifications-in-the-implementation" title="Permanent link">&para;</a></h3>
 <p>The function <code>TaskPlanner.value_iteration()</code> in <code>planner.py</code> deliberately uses a simplified model. Keep this in mind when comparing it with the general Bellman equation above:<br />
-- <strong>Deterministic transitions</strong>: Slipping is ignored. Every action leads to the neighboring cell with probability 1 (or to the same cell if there is a wall). The sum over $s'$ therefore disappears: $V(s) \leftarrow \max_a \left[-1 + \gamma V(s')\right]$ with $\gamma = 0.9$.<br />
-- <strong>Goal value instead of goal reward</strong>: The goal's value is fixed to $V(\text{goal}) = 100$. In the textbook formulation, entering the goal would instead yield a reward of +100 and the terminal state would have value 0. The numbers differ, but the best action in every cell is the same. Note: in the textbook variant, the action must be chosen by $r + \gamma V(s')$, i.e. including the reward; here, the largest neighbor value $V(s')$ is sufficient.<br />
+- <strong>Deterministic transitions</strong>: Slipping is ignored. Every action leads to the neighboring cell with probability 1 (or to the same cell if there is a wall). The sum over <span class="arithmatex">\(s'\)</span> therefore disappears: <span class="arithmatex">\(V(s) \leftarrow \max_a \left[-1 + \gamma V(s')\right]\)</span> with <span class="arithmatex">\(\gamma = 0.9\)</span>.<br />
+- <strong>Goal value instead of goal reward</strong>: The goal's value is fixed to <span class="arithmatex">\(V(\text{goal}) = 100\)</span>. In the textbook formulation, entering the goal would instead yield a reward of +100 and the terminal state would have value 0. The numbers differ, but the best action in every cell is the same. Note: in the textbook variant, the action must be chosen by <span class="arithmatex">\(r + \gamma V(s')\)</span>, i.e. including the reward; here, the largest neighbor value <span class="arithmatex">\(V(s')\)</span> is sufficient.<br />
 - <strong>No ghost</strong>: The ghost is not part of the model.<br />
 - <strong>Single goal</strong>: Only the given goal cell is terminal. Another goal cell such as (3,4) "Stopp" is an ordinary cell for value iteration, but ends the episode in the real environment.  </p>
 <p>Under these assumptions, greedily choosing the action with the highest successor value always follows a shortest path to the goal. With <code>slip_probability &gt; 0</code>, however, the policy is not guaranteed to be optimal for the real, stochastic environment.</p>
@@ -1750,6 +1750,10 @@ $$V(s) \leftarrow \max_a \sum_{s', r} p(s', r | s, a) [r + \gamma V(s')]$$</p>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

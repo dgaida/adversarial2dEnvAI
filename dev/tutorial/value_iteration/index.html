@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://dgaida.github.io/adversarial2dEnvAI/dev/tutorial/value_iteration/">
       
       
-        <link rel="prev" href="../task_planning/">
+        <link rel="prev" href="../../installation/">
       
       
         <link rel="next" href="../q_learning/">
@@ -324,7 +324,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../cnn/" class="md-tabs__link">
+        <a href="./" class="md-tabs__link">
           
   
   
@@ -659,118 +659,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../cnn/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CNN Training
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../particle_filter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Particle Filter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../adversarial_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adversarial Search
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../task_planning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Task Planning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -907,6 +795,118 @@
     
   
     Q-Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adversarial_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cnn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CNN Training
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../particle_filter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle Filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../task_planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Task Planning
   
 
     
@@ -1664,19 +1664,19 @@
 
 
 <h1 id="value-iteration-tutorial">Value Iteration Tutorial<a class="headerlink" href="#value-iteration-tutorial" title="Permanent link">&para;</a></h1>
-<p>Value Iteration ist ein klassischer Dynamic Programming Algorithmus, der verwendet wird, um die optimale Value Function $v^*$ zu finden. In diesem Projekt nutzen wir ihn zur präzisen Pfadplanung.</p>
+<p>Value Iteration ist ein klassischer Dynamic Programming Algorithmus, der verwendet wird, um die optimale Value Function <span class="arithmatex">\(v^*\)</span> zu finden. In diesem Projekt nutzen wir ihn zur präzisen Pfadplanung.</p>
 <h2 id="konzept">Konzept<a class="headerlink" href="#konzept" title="Permanent link">&para;</a></h2>
 <p>Bei der Value Iteration berechnen wir iterativ den Wert jedes Zustands (Zelle), basierend auf den Belohnungen der benachbarten Zustände und deren eigenen Werten.</p>
 <p>Die Bellman-Gleichung ist das Herzstück:
-$$V(s) \leftarrow \max_a \sum_{s', r} p(s', r | s, a) [r + \gamma V(s')]$$</p>
+$<span class="arithmatex">\(V(s) \leftarrow \max_a \sum_{s', r} p(s', r | s, a) [r + \gamma V(s')]\)</span>$</p>
 <p>In unserem Grid bedeutet das:<br />
 - <strong>Ziel</strong>: Hoher positiver Wert (100).<br />
 - <strong>Normaler Schritt</strong>: Kleiner negativer Wert (-1).<br />
 - <strong>Hindernisse/Wände</strong>: Verhindern Bewegung (Zustandswert bleibt niedrig).  </p>
 <h3 id="vereinfachungen-in-der-implementierung">Vereinfachungen in der Implementierung<a class="headerlink" href="#vereinfachungen-in-der-implementierung" title="Permanent link">&para;</a></h3>
 <p>Die Funktion <code>TaskPlanner.value_iteration()</code> in <code>planner.py</code> rechnet bewusst mit einem vereinfachten Modell. Das solltest du kennen, wenn du sie mit der allgemeinen Bellman-Gleichung oben vergleichst:<br />
-- <strong>Deterministische Übergänge</strong>: Rutschen wird ignoriert. Jede Aktion führt mit Wahrscheinlichkeit 1 zum Nachbarfeld (oder bei einer Wand zum selben Feld). Die Summe über $s'$ fällt damit weg: $V(s) \leftarrow \max_a \left[-1 + \gamma V(s')\right]$ mit $\gamma = 0.9$.<br />
-- <strong>Zielwert statt Zielbelohnung</strong>: Der Wert des Zielfelds wird fest auf $V(\text{Ziel}) = 100$ gesetzt. In der Lehrbuch-Formulierung bekäme man stattdessen beim Betreten des Ziels die Belohnung +100, und der Endzustand hätte den Wert 0. Die Zahlenwerte unterscheiden sich dadurch, die beste Aktion in jedem Feld ist aber dieselbe. Achtung: In der Lehrbuch-Variante muss man die Aktion über $r + \gamma V(s')$ wählen, also mit Belohnung; hier genügt der größte Wert $V(s')$ des Nachbarfelds.<br />
+- <strong>Deterministische Übergänge</strong>: Rutschen wird ignoriert. Jede Aktion führt mit Wahrscheinlichkeit 1 zum Nachbarfeld (oder bei einer Wand zum selben Feld). Die Summe über <span class="arithmatex">\(s'\)</span> fällt damit weg: <span class="arithmatex">\(V(s) \leftarrow \max_a \left[-1 + \gamma V(s')\right]\)</span> mit <span class="arithmatex">\(\gamma = 0.9\)</span>.<br />
+- <strong>Zielwert statt Zielbelohnung</strong>: Der Wert des Zielfelds wird fest auf <span class="arithmatex">\(V(\text{Ziel}) = 100\)</span> gesetzt. In der Lehrbuch-Formulierung bekäme man stattdessen beim Betreten des Ziels die Belohnung +100, und der Endzustand hätte den Wert 0. Die Zahlenwerte unterscheiden sich dadurch, die beste Aktion in jedem Feld ist aber dieselbe. Achtung: In der Lehrbuch-Variante muss man die Aktion über <span class="arithmatex">\(r + \gamma V(s')\)</span> wählen, also mit Belohnung; hier genügt der größte Wert <span class="arithmatex">\(V(s')\)</span> des Nachbarfelds.<br />
 - <strong>Kein Geist</strong>: Der Geist kommt im Modell nicht vor.<br />
 - <strong>Nur ein Ziel</strong>: Nur das übergebene Zielfeld ist ein Endzustand. Ein weiteres Zielfeld wie (3,4) „Stopp“ ist für die Value Iteration ein normales Feld, beendet in der echten Umgebung aber die Episode.  </p>
 <p>Unter diesen Annahmen führt die gierige Wahl der Aktion mit dem höchsten Nachfolgerwert immer auf einem kürzesten Weg zum Ziel. Bei <code>slip_probability &gt; 0</code> ist die Strategie für die echte, stochastische Umgebung allerdings nicht garantiert optimal.</p>
@@ -1748,6 +1748,10 @@ $$V(s) \leftarrow \max_a \sum_{s', r} p(s', r | s, a) [r + \gamma V(s')]$$</p>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

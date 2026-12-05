@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://dgaida.github.io/adversarial2dEnvAI/dev/tutorial/task_planning/">
       
       
-        <link rel="prev" href="../adversarial_search/">
+        <link rel="prev" href="../particle_filter/">
       
       
-        <link rel="next" href="../value_iteration/">
+        <link rel="next" href="../../usage/environment/">
       
       
         
@@ -324,7 +324,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../cnn/" class="md-tabs__link">
+        <a href="../value_iteration/" class="md-tabs__link">
           
   
   
@@ -662,6 +662,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../value_iteration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Value Iteration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../q_learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q-Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adversarial_search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adversarial Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../cnn/" class="md-nav__link">
         
   
@@ -698,34 +782,6 @@
     
   
     Particle Filter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../adversarial_search/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Adversarial Search
   
 
     
@@ -810,6 +866,17 @@
     <span class="md-ellipsis">
       
         Übersicht des Workflows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#api-key-einrichten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API-Key einrichten
       
     </span>
   </a>
@@ -937,62 +1004,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../value_iteration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Value Iteration
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../q_learning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Q-Learning
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1670,6 +1681,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#api-key-einrichten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API-Key einrichten
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-zielidentifikation-mit-llms" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1826,6 +1848,14 @@
 1. <strong>Zielidentifikation</strong>  : Ein LLM (Large Language Model) extrahiert Koordinaten aus einer natürlichsprachlichen Beschreibung.<br />
 2. <strong>Reihenfolge-Optimierung</strong>  : Ein TSP-Solver (Traveling Salesperson Problem) bestimmt die kürzeste Route, um alle Ziele zu besuchen.<br />
 3. <strong>Pfadplanung</strong>  : Value Iteration berechnet die optimalen Bewegungen, um jedes Ziel nacheinander zu erreichen.  </p>
+<h2 id="api-key-einrichten">API-Key einrichten<a class="headerlink" href="#api-key-einrichten" title="Permanent link">&para;</a></h2>
+<p>Für die Zielidentifikation braucht der <code>TaskPlanner</code> einen API-Key, standardmäßig für Groq (mit kostenlosem Kontingent). Wie du einen Key erstellst, steht in der <a href="https://dgaida.github.io/llm_client/dev/tutorials/rag-chatbot/#groq-api-key-erstellen">Anleitung von llm_client</a>. Hinterlegen kannst du ihn auf drei Wegen:  </p>
+<ul>
+<li><strong>Google Colab</strong>: als Secret mit dem Namen <code>GROQ_API_KEY</code> (Schlüssel-Symbol in der linken Leiste, Notebook-Zugriff erlauben).  </li>
+<li><strong>Datei <code>secrets.env</code></strong> in dem Ordner, in dem Python läuft (bei Jupyter der Ordner des Notebooks), mit der Zeile <code>GROQ_API_KEY=dein_key</code>. Die Datei steht in <code>.gitignore</code>, damit der Key nicht versehentlich in Git landet.  </li>
+<li><strong>Umgebungsvariable</strong> <code>GROQ_API_KEY</code>, z. B. <code>export GROQ_API_KEY=dein_key</code> (Linux/macOS) oder <code>$env:GROQ_API_KEY="dein_key"</code> (PowerShell).  </li>
+</ul>
+<p>Ohne Key schlägt nur die Zielidentifikation aus Text fehl; TSP-Solver und Value Iteration brauchen keinen Key.</p>
 <h2 id="1-zielidentifikation-mit-llms">1. Zielidentifikation mit LLMs<a class="headerlink" href="#1-zielidentifikation-mit-llms" title="Permanent link">&para;</a></h2>
 <p>Die Klasse <code>TaskPlanner</code> nutzt ein LLM (standardmäßig über Groq), um Benutzeranweisungen wie <em>"Besuche erst den Hund und dann die Blumen"</em> zu interpretieren.</p>
 <h3 id="grid-beschreibung">Grid-Beschreibung<a class="headerlink" href="#grid-beschreibung" title="Permanent link">&para;</a></h3>
@@ -1859,9 +1889,9 @@
 2. <strong>Execute</strong>  : Der Agent arbeitet die Liste der Ziele nacheinander ab, wobei der Fortschritt in Echtzeit in der GUI markiert wird.  </p>
 <h3 id="ubung-fur-studierende">Übung für Studierende<a class="headerlink" href="#ubung-fur-studierende" title="Permanent link">&para;</a></h3>
 <ol>
-<li><strong>Mehrdeutigkeit</strong>  : Geben Sie eine unklare Anweisung ein (z. B. "Gehe zu etwas Schönem"). Wie reagiert das LLM basierend auf der Grid-Beschreibung?  </li>
-<li><strong>Komplexität</strong>  : Erstellen Sie eine Aufgabe mit 4-5 Zielen. Beobachten Sie, wie der TSP-Solver die Reihenfolge im Vergleich zur Nennung im Text ändert.  </li>
-<li><strong>Hindernisse</strong>  : Platzieren Sie Wände so, dass ein direkter Weg blockiert ist (wie das geht, steht unter <a href="../../usage/environment/#wande-andern">Wände ändern</a>). Verifizieren Sie, dass die Value Iteration dennoch den optimalen Umweg findet.  </li>
+<li><strong>Mehrdeutigkeit</strong>  : Gib eine unklare Anweisung ein (z. B. "Gehe zu etwas Schönem"). Wie reagiert das LLM basierend auf der Grid-Beschreibung?  </li>
+<li><strong>Komplexität</strong>  : Erstelle eine Aufgabe mit 4-5 Zielen. Beobachte, wie der TSP-Solver die Reihenfolge im Vergleich zur Nennung im Text ändert.  </li>
+<li><strong>Hindernisse</strong>  : Platziere Wände so, dass ein direkter Weg blockiert ist (wie das geht, steht unter <a href="../../usage/environment/#wande-andern">Wände ändern</a>). Überprüfe, ob die Value Iteration dennoch den optimalen Umweg findet.  </li>
 </ol>
 
 
@@ -1924,6 +1954,10 @@
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>
