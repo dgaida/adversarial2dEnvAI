@@ -1,5 +1,6 @@
 """GUI for the CustomGrid environment in Google Colab."""
 
+import html
 import os
 import time
 import threading
@@ -19,7 +20,7 @@ from .agents.q_learning_agent import QLearningAgent
 from .agents.random_ghost_agent import RandomGhostAgent
 from .agents.random_player_agent import RandomPlayerAgent
 from .agents.value_iteration_agent import ValueIterationAgent
-from .planner import TaskPlanner
+from .planner import API_KEY_GUIDE_URL, DEFAULT_API_CHOICE, DEFAULT_LLM, TaskPlanner
 
 logger = get_logger(__name__)
 
@@ -34,12 +35,18 @@ class ColabGUI:
         self,
         agent_class: Type[Agent] = RandomPlayerAgent,
         slip_probability: float = 0.1,
+        api_choice: str = DEFAULT_API_CHOICE,
+        llm: str = DEFAULT_LLM,
     ):
         """Initializes the ColabGUI.
 
         Args:
             agent_class (Type[Agent]): The agent class to use for the agent.
             slip_probability (float): Probability of slipping.
+            api_choice (str): LLM provider for task planning, e.g. ``"kiconnect"``
+                (default), ``"groq"``, ``"openai"`` or ``"gemini"``.
+            llm (str): Model name as listed by that provider, e.g.
+                ``"openai-gpt5.5"`` (default).
         """
         self.interface = AgentInterface(
             render=True,
@@ -52,7 +59,7 @@ class ColabGUI:
             self.interface.get_action_space(), env=self.interface.env
         )
         self.obs = self.interface.reset()
-        self.planner = TaskPlanner(self.interface.env)
+        self.planner = TaskPlanner(self.interface.env, api_choice=api_choice, llm=llm)
 
         # Planning & Execution State
         self.lock = threading.RLock()
@@ -70,6 +77,7 @@ class ColabGUI:
             disabled=True,
             layout=widgets.Layout(width="100%", height="100px"),
         )
+        self.llm_status_label = widgets.HTML(value=self._llm_status_html())
         self.target_status_area = widgets.VBox(
             [widgets.Label(value="No plan yet.")],
             layout=widgets.Layout(border="1px solid gray", padding="5px", width="100%"),
@@ -216,6 +224,7 @@ class ColabGUI:
                 widgets.VBox(
                     [
                         widgets.HTML("<b>Task Planning</b>"),
+                        self.llm_status_label,
                         self.task_input,
                         widgets.HBox(
                             [self.plan_button, self.execute_button, self.pause_button]
@@ -247,6 +256,20 @@ class ColabGUI:
         )
         self.knowledge_dropdown.observe(self._on_knowledge_change, names="value")
 
+    def _llm_status_html(self) -> str:
+        """Builds the status line that names the LLM used for task planning.
+
+        Returns:
+            str: HTML snippet with the provider and model, or the reason why no
+                LLM is available.
+        """
+        if self.planner.llm_client is not None:
+            return f"LLM: <code>{html.escape(self.planner.llm_description)}</code>"
+        reason = html.escape(self.planner.llm_error or "unknown error")
+        link = f"<a href='{API_KEY_GUIDE_URL}' target='_blank'>{API_KEY_GUIDE_URL}</a>"
+        reason = reason.replace(API_KEY_GUIDE_URL, link)
+        return f"<span style='color: #b00020'>LLM not available: {reason}</span>"
+
     def _on_knowledge_change(self, change):
         """Callback for the agent knowledge dropdown."""
         self._update_display()
@@ -263,14 +286,24 @@ class ColabGUI:
 
     def _on_plan_click(self, b):
         """Callback for the 'Plan' button."""
-        task = self.task_input.value
+        # Drop the previous plan so that 'Execute' never runs an outdated one.
+        self.planned_targets = []
+        self.visited_mask = []
+        self.target_status_area.children = [widgets.Label(value="Planning...")]
         self.llm_output_area.value = "Planning... please wait."
 
-        # Identify targets using LLM
-        targets, response = self.planner.identify_targets(task)
+        # Identify targets using LLM; block further clicks while it runs.
+        self.plan_button.disabled = True
+        try:
+            targets, response = self.planner.identify_targets(self.task_input.value)
+        finally:
+            self.plan_button.disabled = False
         self.llm_output_area.value = response
 
         if not targets:
+            self.target_status_area.children = [
+                widgets.Label(value="No targets identified. See the LLM answer above.")
+            ]
             return
 
         # Solve TSP
