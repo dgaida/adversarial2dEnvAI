@@ -8,10 +8,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 import ipywidgets as widgets
 from IPython.display import display, clear_output
-from sklearn.neighbors import KernelDensity
 from typing import Type, List, Tuple
 from .interface import AgentInterface
 from .logger import get_logger
+from .plotting import plot_position_distribution
 
 from .agents.adversarial_agents import AdversarialAgent, ExpectimaxAgent, MinimaxAgent
 from .agents.base_agent import Agent
@@ -664,62 +664,26 @@ class ColabGUI:
             ax1.axis("off")
             ax1.set_title("Environment Grid")
 
-            # Plot 2: Multimodal Probability Distribution (KDE)
+            # Plot 2: Belief of the particle filter as a contour plot
             if self.interface.pf:
-                rows, cols = self.interface.env.rows, self.interface.env.cols
-                particles = np.array(self.interface.pf.get_particles())
-                weights = self.interface.pf.weights
-
-                # Fit KDE to particles
-                # Use a small bandwidth for localized distribution
-                kde = KernelDensity(kernel="gaussian", bandwidth=0.3).fit(
-                    particles, sample_weight=weights
+                env = self.interface.env
+                plot_position_distribution(
+                    ax2,
+                    particles=np.array(self.interface.pf.get_particles()),
+                    weights=self.interface.pf.weights,
+                    rows=env.rows,
+                    cols=env.cols,
+                    walls_horizontal=env.walls_horizontal,
+                    walls_vertical=env.walls_vertical,
+                    # The most likely cell, as shown in "Est. Pos" and used by
+                    # agents with "Agent Knowledge: estimated".
+                    estimated_pos=self.interface.pf.get_estimated_position()[
+                        "cell_pos"
+                    ],
+                    true_pos=env.agent_pos,
                 )
-
-                # Create a fine grid for KDE evaluation
-                res = 100
-                x_lin = np.linspace(0, rows, res)
-                y_lin = np.linspace(0, cols, res)
-                Y_grid, X_grid = np.meshgrid(y_lin, x_lin)
-                grid_coords = np.vstack([X_grid.ravel(), Y_grid.ravel()]).T
-
-                # Evaluate log-density
-                log_dens = kde.score_samples(grid_coords)
-                dens = np.exp(log_dens).reshape(X_grid.shape)
-
-                # Plotting the contour plot
-                im = ax2.contourf(Y_grid, X_grid, dens, levels=20, cmap="viridis")
-                # Add contour lines for better visualization of the "elevation"
-                ax2.contour(Y_grid, X_grid, dens, levels=10, colors="white", alpha=0.3)
-                ax2.set_aspect("equal")
-                ax2.set_xlim(0, cols)
-                ax2.set_ylim(rows, 0)  # Inverted for grid coordinates (row 0 at top)
-
-                # Set explicit ticks for rows and columns
-                ax2.set_xticks(np.arange(0, cols))
-                ax2.set_yticks(np.arange(0, rows))
-
-                ax2.set_title("Estimated Probability Distribution (KDE)")
-                ax2.set_xlabel("Column")
-                ax2.set_ylabel("Row")
-                ax2.grid(True, linestyle="--", alpha=0.5)
-                fig.colorbar(im, ax2, label="Probability Density")
-
-                # Draw estimated position as a small filled circle
-                est_pos = self.interface.pf.get_estimated_position()
-                float_pos = est_pos["float_pos"]  # [row, col]
-                ax2.scatter(
-                    float_pos[1],
-                    float_pos[0],
-                    color="red",
-                    marker="X",
-                    s=150,
-                    edgecolors="white",
-                    linewidths=2,
-                    label="Estimated Position",
-                    zorder=5,
-                )
-                ax2.legend()
+            else:
+                ax2.axis("off")
 
             plt.tight_layout()
 
