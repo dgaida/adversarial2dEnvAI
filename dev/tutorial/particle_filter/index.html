@@ -906,6 +906,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#die-wahrscheinlichkeitsverteilung-lesen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Die Wahrscheinlichkeitsverteilung lesen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ubung-fur-studierende" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1714,6 +1725,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#die-wahrscheinlichkeitsverteilung-lesen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Die Wahrscheinlichkeitsverteilung lesen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ubung-fur-studierende" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1812,6 +1834,41 @@ Der Partikelfilter nutzt diese Vorhersagen als Messwerte:<br />
 <p>Wir nehmen an, dass die Sensoren bedingt unabhängig sind. Die Gesamtwahrscheinlichkeit <span class="arithmatex">\(P\)</span> für ein Partikel ergibt sich aus dem Produkt der Einzelwahrscheinlichkeiten:</p>
 <div class="arithmatex">\[p(z_{\text{color}}, z_{\text{cnn}} | s) = p(z_{\text{color}} | s) \cdot p(z_{\text{cnn}} | s)\]</div>
 <p>Durch diese Kombination kann der Agent seine Position auch dann bestimmen, wenn ein einzelner Sensor sehr verrauscht ist. Wenn z.B. das CNN unsicher ist, kann der Farbsensor oft helfen, die Position auf dem Gitter einzugrenzen.</p>
+<h2 id="die-wahrscheinlichkeitsverteilung-lesen">Die Wahrscheinlichkeitsverteilung lesen<a class="headerlink" href="#die-wahrscheinlichkeitsverteilung-lesen" title="Permanent link">&para;</a></h2>
+<p>Die Colab-GUIs zeigen rechts neben dem Grid, wo der Partikelfilter den Agenten vermutet, als Höhenliniendiagramm:</p>
+<p><img alt="Verteilung des Partikelfilters am Start, nach 3 und nach 9 Schritten" src="../../assets/pf_belief_contour.png" /></p>
+<ul>
+<li><strong>Farbe</strong>: Je dunkler, desto wahrscheinlicher ist der Agent dort. Über jeder Zelle steht ein Hügel, dessen Gipfel die Wahrscheinlichkeit der Zelle angibt (Summe der Partikelgewichte). Die Skala ist fest von 0 bis 1; eine unsichere Verteilung bleibt deshalb blass.  </li>
+<li><strong>Grüner Kreis</strong>: die echte Position des Agenten. Der Partikelfilter kennt sie nicht, sie dient nur zum Vergleich.  </li>
+<li><strong>Rotes X</strong>: die geschätzte Position, also die Zelle mit der höchsten Wahrscheinlichkeit. Es ist dieselbe Position wie „Est. Pos“ im Infofeld unter dem Grid, und genau diese Zelle nutzt der Agent bei <em>Agent Knowledge: estimated</em>.  </li>
+<li><strong>Schwarze Linien</strong>: die Wände.  </li>
+</ul>
+<p>Im Beispiel ist die Verteilung am Start (<em>Step 0</em>) noch über das ganze Grid verteilt, das X ist praktisch zufällig. Nach drei Schritten bleiben drei Hypothesen übrig, nach neun im Wesentlichen zwei: Der Agent ist entweder auf (1, 2) oder auf (3, 4), weil beide Felder für die Sensoren gleich aussehen. Der Filter hält (3, 4) für wahrscheinlicher und liegt damit falsch. Ein Agent mit <em>Agent Knowledge: estimated</em> würde jetzt von der falschen Zelle aus planen, bis neue Messungen die Hypothesen trennen. Den gewichteten Mittelwert der Partikel (<code>float_pos</code>) nutzt die GUI bewusst nicht: Er läge hier zwischen den beiden Hügeln, an einer Stelle, an der der Agent gar nicht sein kann.</p>
+<p>Das Diagramm kannst du auch in eigenen Notebooks zeichnen:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">custom_grid_env.interface</span><span class="w"> </span><span class="kn">import</span> <span class="n">AgentInterface</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">custom_grid_env.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_position_distribution</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">interface</span> <span class="o">=</span> <span class="n">AgentInterface</span><span class="p">(</span><span class="n">render</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">use_particle_filter</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">interface</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">interface</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># Aktion "down"</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">env</span><span class="p">,</span> <span class="n">pf</span> <span class="o">=</span> <span class="n">interface</span><span class="o">.</span><span class="n">env</span><span class="p">,</span> <span class="n">interface</span><span class="o">.</span><span class="n">pf</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">plot_position_distribution</span><span class="p">(</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">ax</span><span class="p">,</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">pf</span><span class="o">.</span><span class="n">get_particles</span><span class="p">()),</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">pf</span><span class="o">.</span><span class="n">weights</span><span class="p">,</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">env</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">env</span><span class="o">.</span><span class="n">cols</span><span class="p">,</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">walls_horizontal</span><span class="o">=</span><span class="n">env</span><span class="o">.</span><span class="n">walls_horizontal</span><span class="p">,</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">walls_vertical</span><span class="o">=</span><span class="n">env</span><span class="o">.</span><span class="n">walls_vertical</span><span class="p">,</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">estimated_pos</span><span class="o">=</span><span class="n">pf</span><span class="o">.</span><span class="n">get_estimated_position</span><span class="p">()[</span><span class="s2">"cell_pos"</span><span class="p">],</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">true_pos</span><span class="o">=</span><span class="n">env</span><span class="o">.</span><span class="n">agent_pos</span><span class="p">,</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="p">)</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
 <h2 id="ubung-fur-studierende">Übung für Studierende<a class="headerlink" href="#ubung-fur-studierende" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Einfluss der Sensoren</strong>: Teste in der <code>Colab_GUI_Demo</code> den Partikelfilter nur mit dem Farbsensor, nur mit dem CNN und mit beiden. Beobachte, wie schnell die Partikelwolke konvergiert.  </li>
