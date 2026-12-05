@@ -47,10 +47,10 @@ Die Colab-GUIs zeigen rechts neben dem Grid, wo der Partikelfilter den Agenten v
 
 - **Farbe**: Je dunkler, desto wahrscheinlicher ist der Agent dort. Über jeder Zelle steht ein Hügel, dessen Gipfel die Wahrscheinlichkeit der Zelle angibt (Summe der Partikelgewichte). Die Skala ist fest von 0 bis 1; eine unsichere Verteilung bleibt deshalb blass.  
 - **Grüner Kreis**: die echte Position des Agenten. Der Partikelfilter kennt sie nicht, sie dient nur zum Vergleich.  
-- **Rotes X**: die geschätzte Position, der gewichtete Mittelwert aller Partikel.  
+- **Rotes X**: die geschätzte Position, also die Zelle mit der höchsten Wahrscheinlichkeit. Es ist dieselbe Position wie „Est. Pos“ im Infofeld unter dem Grid, und genau diese Zelle nutzt der Agent bei *Agent Knowledge: estimated*.  
 - **Schwarze Linien**: die Wände.  
 
-Im Beispiel ist die Verteilung am Start (*Step 0*) noch über das ganze Grid verteilt. Nach drei Schritten bleiben drei Hypothesen übrig, nach neun im Wesentlichen zwei. Das rote X liegt dann *zwischen* den beiden Hügeln, also an einer Stelle, an der der Agent sehr unwahrscheinlich ist. Bei mehreren Hügeln ist der Mittelwert keine gute Schätzung; die GUI nutzt für den Agenten deshalb die Zelle mit der höchsten Wahrscheinlichkeit (`cell_pos`).
+Im Beispiel ist die Verteilung am Start (*Step 0*) noch über das ganze Grid verteilt, das X ist praktisch zufällig. Nach drei Schritten bleiben drei Hypothesen übrig, nach neun im Wesentlichen zwei: Der Agent ist entweder auf (1, 2) oder auf (3, 4), weil beide Felder für die Sensoren gleich aussehen. Der Filter hält (3, 4) für wahrscheinlicher und liegt damit falsch. Ein Agent mit *Agent Knowledge: estimated* würde jetzt von der falschen Zelle aus planen, bis neue Messungen die Hypothesen trennen. Den gewichteten Mittelwert der Partikel (`float_pos`) nutzt die GUI bewusst nicht: Er läge hier zwischen den beiden Hügeln, an einer Stelle, an der der Agent gar nicht sein kann.
 
 Das Diagramm kannst du auch in eigenen Notebooks zeichnen:
 
@@ -74,7 +74,7 @@ plot_position_distribution(
     env.cols,
     walls_horizontal=env.walls_horizontal,
     walls_vertical=env.walls_vertical,
-    estimated_pos=pf.get_estimated_position()["float_pos"],
+    estimated_pos=pf.get_estimated_position()["cell_pos"],
     true_pos=env.agent_pos,
 )
 plt.show()
