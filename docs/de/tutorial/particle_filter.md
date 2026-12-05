@@ -39,6 +39,47 @@ $$p(z_{\text{color}}, z_{\text{cnn}} | s) = p(z_{\text{color}} | s) \cdot p(z_{\
 
 Durch diese Kombination kann der Agent seine Position auch dann bestimmen, wenn ein einzelner Sensor sehr verrauscht ist. Wenn z.B. das CNN unsicher ist, kann der Farbsensor oft helfen, die Position auf dem Gitter einzugrenzen.
 
+## Die Wahrscheinlichkeitsverteilung lesen
+
+Die Colab-GUIs zeigen rechts neben dem Grid, wo der Partikelfilter den Agenten vermutet, als Höhenliniendiagramm:
+
+![Verteilung des Partikelfilters am Start, nach 3 und nach 9 Schritten](../../assets/pf_belief_contour.png)
+
+- **Farbe**: Je dunkler, desto wahrscheinlicher ist der Agent dort. Über jeder Zelle steht ein Hügel, dessen Gipfel die Wahrscheinlichkeit der Zelle angibt (Summe der Partikelgewichte). Die Skala ist fest von 0 bis 1; eine unsichere Verteilung bleibt deshalb blass.  
+- **Grüner Kreis**: die echte Position des Agenten. Der Partikelfilter kennt sie nicht, sie dient nur zum Vergleich.  
+- **Rotes X**: die geschätzte Position, der gewichtete Mittelwert aller Partikel.  
+- **Schwarze Linien**: die Wände.  
+
+Im Beispiel ist die Verteilung am Start (*Step 0*) noch über das ganze Grid verteilt. Nach drei Schritten bleiben drei Hypothesen übrig, nach neun im Wesentlichen zwei. Das rote X liegt dann *zwischen* den beiden Hügeln, also an einer Stelle, an der der Agent sehr unwahrscheinlich ist. Bei mehreren Hügeln ist der Mittelwert keine gute Schätzung; die GUI nutzt für den Agenten deshalb die Zelle mit der höchsten Wahrscheinlichkeit (`cell_pos`).
+
+Das Diagramm kannst du auch in eigenen Notebooks zeichnen:
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+from custom_grid_env.interface import AgentInterface
+from custom_grid_env.plotting import plot_position_distribution
+
+interface = AgentInterface(render=False, use_particle_filter=True)
+interface.reset(seed=3)
+interface.step(1)  # Aktion "down"
+
+env, pf = interface.env, interface.pf
+fig, ax = plt.subplots()
+plot_position_distribution(
+    ax,
+    np.array(pf.get_particles()),
+    pf.weights,
+    env.rows,
+    env.cols,
+    walls_horizontal=env.walls_horizontal,
+    walls_vertical=env.walls_vertical,
+    estimated_pos=pf.get_estimated_position()["float_pos"],
+    true_pos=env.agent_pos,
+)
+plt.show()
+```
+
 ## Übung für Studierende
 
 1.  **Einfluss der Sensoren**: Teste in der `Colab_GUI_Demo` den Partikelfilter nur mit dem Farbsensor, nur mit dem CNN und mit beiden. Beobachte, wie schnell die Partikelwolke konvergiert.  
