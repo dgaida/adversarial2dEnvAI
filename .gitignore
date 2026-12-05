@@ -14,6 +14,10 @@ ENV/
 .idea/
 data/
 results/
+# Models trained by students via cnn_tutorial/train.py (the shipped model lives in src/)
+/model.keras
 *.log
 site/
 *.log
+# Personal review notes (not part of the project)
+TODO_REVIEW.md

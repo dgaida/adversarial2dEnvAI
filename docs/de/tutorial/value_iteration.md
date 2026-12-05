@@ -14,6 +14,16 @@ In unserem Grid bedeutet das:
 - **Normaler Schritt**: Kleiner negativer Wert (-1).  
 - **Hindernisse/Wände**: Verhindern Bewegung (Zustandswert bleibt niedrig).  
 
+### Vereinfachungen in der Implementierung
+
+Die Funktion `TaskPlanner.value_iteration()` in `planner.py` rechnet bewusst mit einem vereinfachten Modell. Das solltest du kennen, wenn du sie mit der allgemeinen Bellman-Gleichung oben vergleichst:  
+- **Deterministische Übergänge**: Rutschen wird ignoriert. Jede Aktion führt mit Wahrscheinlichkeit 1 zum Nachbarfeld (oder bei einer Wand zum selben Feld). Die Summe über $s'$ fällt damit weg: $V(s) \leftarrow \max_a \left[-1 + \gamma V(s')\right]$ mit $\gamma = 0.9$.  
+- **Zielwert statt Zielbelohnung**: Der Wert des Zielfelds wird fest auf $V(\text{Ziel}) = 100$ gesetzt. In der Lehrbuch-Formulierung bekäme man stattdessen beim Betreten des Ziels die Belohnung +100, und der Endzustand hätte den Wert 0. Die Zahlenwerte unterscheiden sich dadurch, die beste Aktion in jedem Feld ist aber dieselbe. Achtung: In der Lehrbuch-Variante muss man die Aktion über $r + \gamma V(s')$ wählen, also mit Belohnung; hier genügt der größte Wert $V(s')$ des Nachbarfelds.  
+- **Kein Geist**: Der Geist kommt im Modell nicht vor.  
+- **Nur ein Ziel**: Nur das übergebene Zielfeld ist ein Endzustand. Ein weiteres Zielfeld wie (3,4) „Stopp“ ist für die Value Iteration ein normales Feld, beendet in der echten Umgebung aber die Episode.  
+
+Unter diesen Annahmen führt die gierige Wahl der Aktion mit dem höchsten Nachfolgerwert immer auf einem kürzesten Weg zum Ziel. Bei `slip_probability > 0` ist die Strategie für die echte, stochastische Umgebung allerdings nicht garantiert optimal.
+
 ## Interaktives Notebook
 
 Du kannst den Algorithmus Schritt für Schritt in unserem interaktiven Jupyter Notebook nachvollziehen und trainieren:

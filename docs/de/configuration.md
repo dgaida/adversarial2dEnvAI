@@ -13,11 +13,12 @@ Beim Initialisieren des `AgentInterface` können folgende Parameter übergeben w
 | `step_delay` | int | `100` | Verzögerung in Millisekunden zwischen den Schritten bei der Anzeige. |
 | `slip_probability` | float | `0.2` | Wahrscheinlichkeit (0.0 bis 1.0), dass der Agent rutscht. |
 | `slip_type` | str | `"longitudinal"` | Art des Rutschens ("longitudinal" oder "perpendicular"). |
-| `ghost_agent_class` | Type | `ChaseGhostAgent` | Klasse, die das Verhalten des Geistes steuert. |
+| `ghost_agent_class` | Type | `ChaseGhostAgent` | Klasse, die das Verhalten des Geistes steuert. Sie wird als `klasse(action_space, env=env)` erzeugt; eigene Klassen erben daher am besten von `BaseAgent`. |
 | `use_particle_filter` | bool | `True` | Ob der Partikelfilter zur Zustandsschätzung verwendet werden soll. |
 | `pf_num_particles` | int | `200` | Anzahl der Partikel im Filter. |
 | `pf_sensor_mode` | str | `"both"` | Sensormodus für den PF ("color", "cnn" oder "both"). |
 | `show_particles` | bool | `True` | Ob Partikel im Renderer angezeigt werden sollen. |
+| `vision_model_path` | str | `None` | Pfad zu einem eigenen CNN-Modell (`.keras`). Standardmäßig wird das mitgelieferte, vortrainierte Modell genutzt. |
 
 ## Beispiel Konfiguration
 

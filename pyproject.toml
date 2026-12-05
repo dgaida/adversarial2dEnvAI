@@ -10,9 +10,15 @@ authors = [
 ]
 description = "A custom grid environment with an agent and a ghost"
 readme = "README.md"
-requires-python = ">=3.8"
+# Upper bound: pygame 2.6.1 ships no wheels for Python 3.14 yet (the source build
+# fails without SDL dev headers). Raise it once pygame publishes 3.14 wheels.
+requires-python = ">=3.10,<3.14"
 classifiers = [
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]

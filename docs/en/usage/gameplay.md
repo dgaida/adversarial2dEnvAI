@@ -21,7 +21,7 @@ You can use different types of agents to navigate the grid:
 
 The behavior of the ghost can be adjusted via the `AgentInterface` or the GUI. The following implementations are available:
 
-- **ChaseGhostAgent (Default)**: The ghost calculates the shortest path to the agent (considering walls) and moves one step in that direction.  
+- **ChaseGhostAgent (Default)**: The ghost moves *greedily* toward the agent: it prefers the axis (row or column) with the larger distance and falls back to the other axis if a wall is in the way. It does not plan a path and can therefore get stuck behind walls. For example, if the agent stands on (0,0), a ghost on (0,1) oscillates between (0,1) and (0,2).  
 - **RandomGhostAgent**: The ghost randomly selects one of the four possible actions in each turn.  
 - **MinimaxAgent (as Ghost)**: The ghost can also use Minimax to actively corner the agent.  
 

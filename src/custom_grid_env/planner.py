@@ -140,6 +140,12 @@ class TaskPlanner:
     ) -> np.ndarray:
         """Computes optimal values for each cell using value iteration.
 
+        Simplifications compared to the general Bellman update: transitions are
+        deterministic (slipping is ignored), the ghost is ignored, every step costs
+        -1 with discount 0.9, and the goal's value is fixed to 100 instead of
+        receiving a reward when it is entered. The resulting greedy policy
+        follows a shortest path to the goal.
+
         Args:
             goal_pos (Tuple[int, int]): The target position.
             theta (float): Convergence threshold.

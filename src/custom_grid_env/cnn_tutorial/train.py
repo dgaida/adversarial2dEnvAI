@@ -1,5 +1,16 @@
-"""CNN training script for the vision sensor."""
+"""CNN training script for the vision sensor.
 
+Usage (from the repository root, after running ``data_generation.py``)::
+
+    python src/custom_grid_env/cnn_tutorial/train.py
+
+The trained model is saved as ``model.keras`` in the current directory. Use it via
+``AgentInterface(vision_model_path="model.keras")``. To replace the pre-trained
+model shipped with the package, pass
+``--output src/custom_grid_env/cnn_tutorial/model.keras``.
+"""
+
+import argparse
 import os
 import matplotlib.pyplot as plt
 import numpy as np
@@ -43,12 +54,16 @@ def load_data(data_dir: str = "data") -> Tuple[np.ndarray, np.ndarray, List[str]
     return images, labels, class_names
 
 
-def train_model(epochs: int = 10, batch_size: int = 32) -> Optional[keras.Model]:
+def train_model(
+    epochs: int = 10, batch_size: int = 32, model_path: str = "model.keras"
+) -> Optional[keras.Model]:
     """Trains a simple CNN and saves performance visualizations.
 
     Args:
         epochs (int): Number of training epochs. Defaults to 10.
         batch_size (int): Training batch size. Defaults to 32.
+        model_path (str): Where to save the trained model. Defaults to
+            "model.keras" in the current directory.
 
     Returns:
         Optional[keras.Model]: The trained model or None if training failed.
@@ -135,7 +150,6 @@ def train_model(epochs: int = 10, batch_size: int = 32) -> Optional[keras.Model]
     print("Saved confusion matrix to results/confusion_matrix.png")
 
     # Save the model
-    model_path = os.path.join(os.path.dirname(__file__), "model.keras")
     model.save(model_path)
     print(f"Saved model to {model_path}")
 
@@ -143,8 +157,16 @@ def train_model(epochs: int = 10, batch_size: int = 32) -> Optional[keras.Model]
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--output",
+        default="model.keras",
+        help="Path of the saved model (default: model.keras in the current directory).",
+    )
+    args = parser.parse_args()
+
     # Ensure data exists
     if not os.path.exists("data"):
         print("Error: 'data' directory not found. Run data_generation.py first.")
     else:
-        train_model(epochs=15)
+        train_model(epochs=15, model_path=args.output)

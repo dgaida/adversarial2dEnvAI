@@ -3,7 +3,7 @@
 ![CustomGrid Environment](../Umgebung.png)
 
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://dgaida.github.io/adversarial2dEnvAI/)
-[![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Python](https://img.shields.io/badge/python-3.10--3.13-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![interrogate](../assets/interrogate.svg)](metrics.md)
 
@@ -28,7 +28,7 @@ Eine zentrale Herausforderung ist die Integration mehrerer Module – wie **Spee
 *   **Interaktive Visualisierung**:  
     *   Umfangreicher Pygame-basierter Renderer.  
     *   Interaktive Google Colab GUI mit Echtzeit-2D-Wahrscheinlichkeitsverteilung.  
-*   **Anpassbare Geister-KI**: Wechseln Sie zwischen kürzestem Pfad (Chase), Zufallsbewegung und Minimax.  
+*   **Anpassbare Geister-KI**: Wechseln Sie zwischen einem gierig verfolgenden Geist (Chase), Zufallsbewegung und Minimax.  
 
 ## 📓 Interaktive Notebooks
 

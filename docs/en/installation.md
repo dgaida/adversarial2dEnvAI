@@ -4,7 +4,13 @@ This section explains how to install the `custom_grid_env` library on your syste
 
 ## Prerequisites
 
-Make sure you have Python 3.8 or newer installed. It is recommended to use a virtual environment.
+You need **Python 3.10 to 3.13**; **Python 3.12** is recommended. Python 3.14 is not supported yet because `pygame` does not provide pre-built packages for it (see [Troubleshooting](troubleshooting.md)). It is recommended to use a virtual environment.
+
+Check your Python version with:
+
+```bash
+python --version
+```
 
 ## Installation from Source
 

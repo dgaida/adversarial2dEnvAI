@@ -56,4 +56,4 @@ In der `ColabGUI` ist dieser Prozess in zwei Schritte unterteilt:
 ### Übung für Studierende  
 1. **Mehrdeutigkeit**  : Geben Sie eine unklare Anweisung ein (z. B. "Gehe zu etwas Schönem"). Wie reagiert das LLM basierend auf der Grid-Beschreibung?  
 2. **Komplexität**  : Erstellen Sie eine Aufgabe mit 4-5 Zielen. Beobachten Sie, wie der TSP-Solver die Reihenfolge im Vergleich zur Nennung im Text ändert.  
-3. **Hindernisse**  : Platzieren Sie Wände so, dass ein direkter Weg blockiert ist. Verifizieren Sie, dass die Value Iteration dennoch den optimalen Umweg findet.  
+3. **Hindernisse**  : Platzieren Sie Wände so, dass ein direkter Weg blockiert ist (wie das geht, steht unter [Wände ändern](../usage/environment.md#wande-andern)). Verifizieren Sie, dass die Value Iteration dennoch den optimalen Umweg findet.  

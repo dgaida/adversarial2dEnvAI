@@ -23,7 +23,7 @@ Bevor wir ein Modell trainieren können, benötigen wir Daten. Wir nutzen `src/c
 ### Funktionsweise:  
 - **Verschiedene Hintergründe**: Um das Modell robust zu machen, generieren wir die Objekte auf weißem, rot-schraffiertem und grün-schraffiertem Hintergrund.  
 - **Zufälligkeit**: Wir fügen kleine zufällige Verschiebungen der Position des Hundes oder der Blume hinzu.  
-- **Ausgabe**: Die Bilder werden in den Verzeichnissen `data/dog/` und `data/flower/` gespeichert.  
+- **Ausgabe**: Die Bilder werden in den Verzeichnissen `data/dog/`, `data/flower/` und `data/background/` gespeichert. Die Klasse `background` enthält leere Felder sowie Felder mit Noten oder Text.  
 
 Um die Daten zu generieren, führen Sie folgenden Befehl aus:
 ```bash
@@ -50,6 +50,8 @@ Um das Training zu starten, führen Sie aus:
 python src/custom_grid_env/cnn_tutorial/train.py
 ```
 
+Das Skript speichert das trainierte Modell als `model.keras` im aktuellen Verzeichnis. Mit `--output <pfad>` wählen Sie einen anderen Speicherort.
+
 ## 3. Bewertung der Ergebnisse
 
 Nach dem Training speichert das Skript zwei Diagramme im Verzeichnis `results/`:  
@@ -58,13 +60,23 @@ Nach dem Training speichert das Skript zwei Diagramme im Verzeichnis `results/`:
 
 ## 4. Integration in die Umgebung
 
-Das trainierte Modell wird als `model.keras` gespeichert. Der `PygameRenderer` in `src/custom_grid_env/renderer.py` sucht automatisch nach dieser Datei.
+Die Vorhersage übernimmt der `VisionSensor` in `src/custom_grid_env/sensors.py`. Das `AgentInterface` ruft ihn in jedem Schritt auf, solange der Partikelfilter aktiv ist (`use_particle_filter=True`, Standard):  
+1. Der Sensor zeichnet das aktuelle Feld (Hintergrundfarbe und, falls vorhanden, Hund oder Blume) in ein 64x64-Pixel-Bild.  
+2. Er übergibt dieses Bild an das CNN.  
+3. Das CNN liefert Wahrscheinlichkeiten für alle drei Klassen (`dog`, `flower`, `background`). Sie landen in `info["cnn_probs"]`, die wahrscheinlichste Klasse in `info["cnn_prediction"]`.  
+4. Der Partikelfilter nutzt die Wahrscheinlichkeiten als Messung (Sensormodus `cnn` oder `both`), und der Renderer zeigt die Vorhersage im Info-Panel an.  
 
-Der Renderer führt die Vorhersage in jedem Schritt aus:  
-1. Erstellt einen 64x64 Pixel "Schnappschuss" des aktuellen Feldes.  
-2. Übergibt diesen an das CNN.  
-3. Das CNN liefert Wahrscheinlichkeiten für alle drei Klassen (`dog`, `flower`, `background`).  
-4. Die Klasse mit der höchsten Wahrscheinlichkeit wird als Vorhersage im Info-Panel angezeigt.  
+### Eigenes Modell verwenden
+
+Ohne weitere Angabe nutzt die Umgebung das vortrainierte Modell, das mit dem Paket ausgeliefert wird. Ihr selbst trainiertes Modell übergeben Sie mit `vision_model_path`:
+
+```python
+from custom_grid_env.interface import AgentInterface
+
+interface = AgentInterface(vision_model_path="model.keras")
+```
+
+Das Modell muss genau drei Ausgaben in der Reihenfolge `dog`, `flower`, `background` haben. Existiert die Datei nicht oder passt die Anzahl der Ausgaben nicht, bricht das `AgentInterface` mit einer Fehlermeldung ab, statt still ohne Ihr Modell weiterzulaufen.
 
 ---
 

@@ -20,7 +20,8 @@ The observation is a nested dictionary:
 
 In addition to the observations, the environment returns an `info` dictionary that may contain the following additional information:
 
-- `cnn_prediction`: A tuple `(class_name, probability)` if the agent is on a cell with a dog or flower and a trained model is loaded.  
+- `cnn_prediction`: A tuple `(class_name, probability)` with the CNN's prediction for the current cell (`dog`, `flower`, or `background`). It is computed in **every step**, also on cells without an item, but **only if the particle filter is active** (`use_particle_filter=True`, the default) and a model is loaded.  
+- `cnn_probs`: The probabilities of all three classes in the order `[dog, flower, background]` (same conditions as `cnn_prediction`).  
 - `color_measurement`: A noisy measurement of the ground color (0=white, 1=red, 2=green). The sensor is 80% accurate.  
 - `intended_action`: The action intended by the agent.  
 - `actual_action`: The action actually performed (may differ if slipping occurs).  

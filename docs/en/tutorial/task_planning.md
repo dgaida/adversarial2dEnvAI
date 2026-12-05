@@ -56,4 +56,4 @@ In the `ColabGUI`, this process is split into two steps:
 ### Exercise for Students  
 1. **Ambiguity**  : Enter an unclear instruction (e.g., "Go to something beautiful"). How does the LLM react based on the grid description?  
 2. **Complexity**  : Create a task with 4-5 targets. Observe how the TSP solver changes the sequence compared to the order of mention in the text.  
-3. **Obstacles**  : Place walls so that a direct path is blocked. Verify that Value Iteration still finds the optimal detour.  
+3. **Obstacles**  : Place walls so that a direct path is blocked (see [Changing walls](../usage/environment.md#changing-walls) for how). Verify that Value Iteration still finds the optimal detour.  

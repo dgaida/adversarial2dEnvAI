@@ -51,6 +51,7 @@ class AgentInterface:
         color_sensor_quality: float = 0.8,
         deterministic: bool = False,
         use_ghost: bool = True,
+        vision_model_path: Optional[str] = None,
     ):
         """Initializes the AgentInterface.
 
@@ -60,12 +61,23 @@ class AgentInterface:
                 Defaults to "rgb_array" if render is True and no mode is provided.
             step_delay (int): Milliseconds to wait between steps when rendering. Defaults to 100.
             slip_probability (float): Probability of slipping. Defaults to 0.2.
-            ghost_agent_class (type, optional): Class for ghost agent. Defaults to ChaseGhostAgent.
+            ghost_agent_class (type, optional): Class for ghost agent. It is created like
+                in ``set_ghost_agent``, i.e. it must accept ``env`` as keyword argument
+                (as every ``BaseAgent`` subclass does). Defaults to ChaseGhostAgent.
             color_sensor_quality (float): Probability of the color sensor measuring the correct color.
                 Defaults to 0.8.
+            vision_model_path (str, optional): Path to an own trained CNN (.keras) for the
+                vision sensor. Defaults to the pre-trained model shipped with the package.
+
+        Raises:
+            FileNotFoundError: If ``vision_model_path`` is given but does not exist.
+            ValueError: If the given model does not have one output per CNN class.
         """
         if render_mode is None:
             render_mode = "rgb_array" if render else None
+
+        # Created first so that an invalid model path fails before a window opens.
+        self.vision_sensor = VisionSensor(model_path=vision_model_path)
 
         self.env = CustomGridEnv(
             render_mode=render_mode,
@@ -83,11 +95,7 @@ class AgentInterface:
         self.episode_steps = 0
         self.last_info = {}
 
-        if ghost_agent_class is None:
-            self._ghost_agent = ChaseGhostAgent(self.env.action_space)
-        else:
-            self._ghost_agent = ghost_agent_class(self.env.action_space)
-        self.vision_sensor = VisionSensor()
+        self.set_ghost_agent(ghost_agent_class or ChaseGhostAgent)
 
         self.use_particle_filter = use_particle_filter
         self.pf_sensor_mode = pf_sensor_mode
@@ -299,6 +307,9 @@ class AgentInterface:
 
     def set_ghost_agent(self, agent_class: Type[Agent]):
         """Sets the ghost agent.
+
+        The class is instantiated as ``agent_class(action_space, env=env)``, so
+        agents that need the environment (e.g. MinimaxAgent) work as ghosts too.
 
         Args:
             agent_class (Type[Agent]): The class of the new ghost agent.

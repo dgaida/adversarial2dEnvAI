@@ -19,7 +19,11 @@ class ValueIterationAgent(BaseAgent):
         self._last_goal: Optional[Tuple[int, int]] = None
 
     def _find_goal(self) -> Optional[Tuple[int, int]]:
-        """Finds the goal position in the environment."""
+        """Finds the goal position in the environment.
+
+        If several cells are goals, the first one in row-major order is used
+        (in the default grid (3, 1) "Ziel", not (3, 4) "Stopp").
+        """
         if self.env is None:
             return None
         for r in range(self.env.rows):

@@ -4,9 +4,13 @@ from .base_agent import BaseAgent
 
 
 class ChaseGhostAgent(BaseAgent):
-    """Ghost agent that chases the player using simple pathfinding.
+    """Ghost agent that greedily moves toward the player.
 
-    This replicates the original built-in ghost behavior.
+    The ghost prefers the axis (row or column) with the larger distance to the
+    player and falls back to the other axis if a wall blocks the way. It does not
+    plan a path, so it can get stuck behind walls (e.g. oscillating between
+    (0, 1) and (0, 2) while the player stands on (0, 0)). This replicates the
+    original built-in ghost behavior.
     """
 
     def get_action(self, observation: dict) -> int:

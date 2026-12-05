@@ -26,6 +26,12 @@ In stochastic environments (like CustomGrid with slip probability), Minimax is o
 ### Probabilities
 Expectimax calculates the weighted average of the values of all possible successor states based on the slip probability.
 
+In our implementation, the expectation nodes model two sources of randomness:  
+- **Agent slipping**: The possible outcomes of an action are weighted using the environment's `slip_probability` and `slip_type`.  
+- **Ghost move**: The ghost is assumed to act **uniformly at random**; each of its four actions has probability 1/4.  
+
+The default ghost (`ChaseGhostAgent`), however, deliberately moves toward the agent. Expectimax therefore plans against a weaker opponent than it actually faces.
+
 ```python
 from custom_grid_env.agents.adversarial_agents import ExpectimaxAgent
 

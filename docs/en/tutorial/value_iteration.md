@@ -14,6 +14,16 @@ In our grid, this means:
 - **Normal Step**: Small negative value (-1).  
 - **Obstacles/Walls**: Prevent movement (state value remains low).  
 
+### Simplifications in the Implementation
+
+The function `TaskPlanner.value_iteration()` in `planner.py` deliberately uses a simplified model. Keep this in mind when comparing it with the general Bellman equation above:  
+- **Deterministic transitions**: Slipping is ignored. Every action leads to the neighboring cell with probability 1 (or to the same cell if there is a wall). The sum over $s'$ therefore disappears: $V(s) \leftarrow \max_a \left[-1 + \gamma V(s')\right]$ with $\gamma = 0.9$.  
+- **Goal value instead of goal reward**: The goal's value is fixed to $V(\text{goal}) = 100$. In the textbook formulation, entering the goal would instead yield a reward of +100 and the terminal state would have value 0. The numbers differ, but the best action in every cell is the same. Note: in the textbook variant, the action must be chosen by $r + \gamma V(s')$, i.e. including the reward; here, the largest neighbor value $V(s')$ is sufficient.  
+- **No ghost**: The ghost is not part of the model.  
+- **Single goal**: Only the given goal cell is terminal. Another goal cell such as (3,4) "Stopp" is an ordinary cell for value iteration, but ends the episode in the real environment.  
+
+Under these assumptions, greedily choosing the action with the highest successor value always follows a shortest path to the goal. With `slip_probability > 0`, however, the policy is not guaranteed to be optimal for the real, stochastic environment.
+
 ## Interactive Notebook
 
 You can follow and train the algorithm step-by-step in our interactive Jupyter notebook:
